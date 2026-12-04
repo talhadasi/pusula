@@ -477,12 +477,6 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 .confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
 .confetti-piece{position:absolute;top:-10px;width:8px;height:14px;opacity:.9;animation:confettiFall 1.6s ease-out forwards}
 @keyframes confettiFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
-.tour-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
-.tour-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;width:min(420px,100%);box-shadow:0 18px 48px rgba(0,0,0,.3)}
-.tour-box h3{margin:0 0 8px}
-.tour-steps{display:flex;gap:6px;margin:10px 0}
-.tour-dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
-.tour-dot.on{background:var(--acc)}
 .heatmap{display:grid;gap:2px;margin-top:8px}
 .heatmap .hm-row{display:grid;grid-template-columns:80px repeat(7,1fr);gap:2px;align-items:center}
 .heatmap .hm-cell{height:18px;border-radius:4px;background:var(--bg);border:1px solid var(--line)}
@@ -562,7 +556,7 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 <div id="sharePwBox" hidden><div class="stack"><input id="sharePw" type="password" maxlength="72" autocomplete="new-password" placeholder="Paylaşım şifresi (en az 6 karakter)" aria-label="Paylaşım şifresi"><input id="sharePw2" type="password" maxlength="72" autocomplete="new-password" placeholder="Şifreyi tekrar yaz" aria-label="Paylaşım şifresi tekrar"></div><div class="row"><button type="button" class="add" id="shareSet">Şifreyi kaydet ve aç</button></div></div>
 <p class="note" id="shareMsg" role="alert"></p></div>
 <div class="panel"><h2>Hesap</h2><p class="empty" id="setwho"></p><div class="row"><button class="ghost" id="chpw">Şifre değiştir</button><button class="ghost" id="lo">Çıkış yap</button><button class="ghost danger" id="da">Hesabı sil</button></div></div>
-<div class="panel"><h2>Veriler</h2><div class="row"><button class="ghost" id="bkp">Yedek al (.json)</button><button class="ghost" id="bkpr">Yedekten geri yükle</button></div><div class="row"><button class="ghost" id="imp">CSV'den içe aktar</button><button class="ghost" id="exp">CSV olarak dışa aktar</button><button class="ghost danger" id="rsa">Tüm verileri sıfırla</button></div><p class="note">JSON yedeği tüm verilerini ve tema ayarını tek dosyada saklar. CSV ise okunabilir tablo yedeğidir. <b>Sürüm: v15</b></p></div>
+<div class="panel"><h2>Veriler</h2><div class="row"><button class="ghost" id="bkp">Yedek al (.json)</button><button class="ghost" id="bkpr">Yedekten geri yükle</button></div><div class="row"><button class="ghost" id="imp">CSV'den içe aktar</button><button class="ghost" id="exp">CSV olarak dışa aktar</button><button class="ghost danger" id="rsa">Tüm verileri sıfırla</button></div><p class="note">JSON yedeği tüm verilerini ve tema ayarını tek dosyada saklar. CSV ise okunabilir tablo yedeğidir. <b>Sürüm: v16</b></p></div>
 </section>
 <div class="modal" id="pinm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Şifre"><h2>Şifre</h2><input id="pint" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Şifre" aria-label="Şifre"><p class="note" id="pins"></p><div class="row"><button class="add" id="pinok">Aç</button><button class="ghost" id="pinx">Vazgeç</button></div></div></div>
 <form name="yorum" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="yorum"><input name="name"><textarea name="message"></textarea><input name="bot-field"></form>
@@ -621,8 +615,8 @@ var SUBJECT_KEYS=Object.keys(SUBJECT_VAR);
 function ukey(x){return (x||"").toLocaleUpperCase("tr-TR")}
 function isHex(v){return /^#[0-9a-f]{6}$/i.test(v||"")}
 function objectId(v){return OBJECT_IDS[v]?v:"pusula"}
-function cleanPrefs(s){var o={quote:true,subjectColor:false,ding:true,sound:"ding",object:"pusula",dasReport:false,themeOpen:false,colorOpen:false,colorEditorOpen:false,colors:{},bgPattern:"none",confetti:true,iconSet:"emoji",heatOpen:false,tourDone:false,progressBox:true,tipsOpen:false};if(!s||typeof s!=="object")return o;
- ["quote","subjectColor","ding","dasReport","themeOpen","colorOpen","colorEditorOpen","confetti","heatOpen","tourDone","progressBox","tipsOpen"].forEach(function(k){if(typeof s[k]==="boolean")o[k]=s[k]});
+function cleanPrefs(s){var o={quote:true,subjectColor:false,ding:true,sound:"ding",object:"pusula",dasReport:false,themeOpen:false,colorOpen:false,colorEditorOpen:false,colors:{},bgPattern:"none",confetti:true,iconSet:"emoji",heatOpen:false,progressBox:false,tipsOpen:false};if(!s||typeof s!=="object")return o;
+ ["quote","subjectColor","ding","dasReport","themeOpen","colorOpen","colorEditorOpen","confetti","heatOpen","progressBox","tipsOpen"].forEach(function(k){if(typeof s[k]==="boolean")o[k]=s[k]});
  if(typeof s.sound==="string"&&["off","ding","bell","soft"].indexOf(s.sound)>-1)o.sound=s.sound;else if(s.ding===false)o.sound="off";
  if(typeof s.bgPattern==="string"&&["none","dots","grid","wave"].indexOf(s.bgPattern)>-1)o.bgPattern=s.bgPattern;
  if(typeof s.iconSet==="string"&&["emoji","line"].indexOf(s.iconSet)>-1)o.iconSet=s.iconSet;
@@ -1800,6 +1794,8 @@ function bulkStepMain(){
    bulkActBtn("×","Sil",function(){bulkStepDelete()},true))
  }else{
   bulkBody.append(
+   bulkActBtn("⎘","Seçilenleri kopyala",bulkDailyCopy),
+   bulkActBtn("⇄","Arkadaşa aktar",bulkStepTransfer),
    bulkActBtn("➜","Başka bir güne taşı",bulkStepDay),
    bulkActBtn("◉","Bugüne taşı",function(){bulkDailyMove(dkey(new Date()))}),
    bulkActBtn("✓","Yapıldı olarak işaretle",function(){bulkDailyDone(true)}),
@@ -1883,6 +1879,69 @@ function bulkDailyDelete(){
  var n=0,arr=dailyList();
  for(var i=arr.length-1;i>=0;i--){if(bulk.ids[arr[i].id]){arr.splice(i,1);n++}}
  bulkDailyFinish(n+" görev silindi.")
+}
+function bulkSelectedTasks(){return dailyList().filter(function(t){return bulkHas(t.id)})}
+function bulkCopyFallback(txt,cb){
+ try{
+  var ta=document.createElement("textarea");ta.value=txt;ta.readOnly=true;
+  ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";document.body.append(ta);ta.select();
+  var ok=document.execCommand("copy");ta.remove();cb(ok)
+ }catch(e){cb(false)}
+}
+function bulkDailyCopy(){
+ var arr=bulkSelectedTasks();if(!arr.length)return;
+ var txt=arr.map(function(t){return t.text}).join("\n");
+ function done(ok){bulkClose();nn.textContent=ok?(arr.length+" görev panoya kopyalandı."):"Panoya kopyalanamadı; tarayıcı izin vermedi."}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){done(true)},function(){bulkCopyFallback(txt,done)});
+ else bulkCopyFallback(txt,done)
+}
+function bulkStepTransfer(){
+ if(!REMOTE||!tok){bulkMsg.textContent="Arkadaşına aktarmak için bulut hesabına giriş yap.";return}
+ bulkMsg.textContent="";bulkTitle.textContent="Arkadaşa aktar";bulkDesc.textContent=bulkCount()+" görev seçildi. Hedef kişiyi seç.";bulkBody.textContent="Arkadaşların yükleniyor…";
+ fetchChatBase().then(function(r){
+  if(!bulkModal||bulkModal.hidden||!bulkActive("daily"))return;
+  bulkBody.textContent="";
+  var frs=(r&&r.friends)||[];
+  if(!frs.length)bulkBody.append(el("p","empty","Henüz arkadaşın yok. Önce Arkadaşlar sayfasından arkadaş ekle."));
+  frs.forEach(function(x){bulkBody.append(bulkActBtn("➜",(x.fn||x.u)+" (@"+x.u+")",function(){bulkTransferPick(x)}))});
+  if(dailyEdit)bulkBody.append(bulkActBtn("↩","Kendi planıma aktar",function(){bulkTransferPick(null)}));
+  var back=el("button","ghost","‹ Geri");back.onclick=bulkStepMain;bulkBody.append(back)
+ })
+}
+function bulkTransferPick(x){
+ var own=!x,same=!own&&dailyEdit&&dailyEdit.owner===x.u;
+ bulkMsg.textContent="";bulkTitle.textContent=own?"Kendi planıma aktar":((x.fn||x.u)+" kullanıcısına aktar");
+ bulkDesc.textContent=bulkCount()+" görev seçildi. Yapılmadı olarak eklenecek.";bulkBody.textContent="";
+ var pw=null;
+ if(!own&&!same){
+  pw=document.createElement("input");pw.type="password";pw.maxLength=72;pw.autocomplete="off";
+  pw.placeholder="Arkadaşının paylaşım şifresi";pw.setAttribute("aria-label","Paylaşım şifresi");bulkBody.append(pw)
+ }
+ var d=document.createElement("input");d.type="date";
+ var first=bulkSelectedTasks()[0];d.value=(first&&first.day)||dailyActiveDay();d.setAttribute("aria-label","Hedef gün");
+ bulkBody.append(d);
+ var ok=el("button","add","Aktar"),back=el("button","ghost","‹ Geri"),row=el("div","row");
+ ok.onclick=function(){
+  var pass=own?null:(same?dailyEdit.password:((pw&&pw.value)||""));
+  if(!own&&!same&&!pass){bulkMsg.textContent="Paylaşım şifresini gir.";return}
+  if(!d.value){bulkMsg.textContent="Bir gün seç.";return}
+  ok.disabled=true;
+  bulkTransferTo(x,d.value,pass).then(function(){ok.disabled=false},function(){ok.disabled=false})
+ };
+ back.onclick=bulkStepMain;row.append(ok,back);bulkBody.append(row)
+}
+function bulkTransferTo(x,day,pw){
+ var src=bulkSelectedTasks(),n=src.length;if(!n)return Promise.resolve(false);
+ var items=src.map(function(t){return {id:uid(),day:day,text:t.text,done:false,ts:Date.now()}});
+ function finish(msg){bulkClear();bulkClose();renderGunlukPlan();if(msg)nn.textContent=msg}
+ if(!x){items.forEach(function(i){S.daily.push(i)});save();finish(n+" görev kendi planına aktarıldı.");return Promise.resolve(true)}
+ return rpc("kt_daily_get",{p_token:tok,p_owner:x.u,p_password:pw}).then(function(r){
+  if(!r||!r.ok){bulkMsg.textContent=shareErr(r);return false}
+  return rpc("kt_daily_save",{p_token:tok,p_owner:x.u,p_password:pw,p_tasks:(r.tasks||[]).concat(items),p_base_rev:r.rev}).then(function(s){
+   if(s&&s.ok){finish(n+" görev "+x.u+" kullanıcısının planına aktarıldı.");return true}
+   bulkMsg.textContent=s&&s.error==="conflict"?"Plan başka yerde değişti; tekrar dene.":shareErr(s);return false
+  },function(e){bulkMsg.textContent=netErr(e);return false})
+ },function(e){bulkMsg.textContent=netErr(e);return false})
 }
 if(bulkCloseBtn)bulkCloseBtn.onclick=bulkClose;
 if(bulkModal)bulkModal.addEventListener("click",function(e){if(e.target===bulkModal)bulkClose()});
@@ -2803,31 +2862,7 @@ function bootRemote(){var s=rsGet();if(!s){authShow(true);return}
   var cached=null,prof=null;try{cached=localStorage.getItem(userKey(s.u));prof=JSON.parse(localStorage.getItem(KEY+"-prof-"+s.u)||"null")}catch(e){}
   if(cached&&prof){cu=s.u;tok=s.t;DATAKEY=userKey(cu);RP=prof;S={habits:[],spend:[],budget:0,goals:[],study:[],das:[],daily:[],v2:1};load();rev=getMeta().rev||0;authShow(false);updProfile();go("home");setSync("Çevrimdışı · bağlanınca senkronize edilir")}
   else authShow(true,netErr(e))})}
-function showTour(){
- if(PREFS.tourDone)return;
- var steps=[
-  {title:"Hoş geldin!",text:"Pusula ders planlayıcı, ilerleme ve D.A.S deneme analizi uygulamasıdır."},
-  {title:"Ders menüsü",text:"Sol üstteki menüden Ders başlığı altında Planlayıcı, İlerleme ve D.A.S'e ulaş."},
-  {title:"Planlayıcı",text:"Günler veya Dersler modunda haftalık plan yap, konuları sürükle-bırak ile taşı."},
-  {title:"İlerleme",text:"Konu havuzundan tamamladıklarını işaretle; seçtiğin obje ilerler."},
-  {title:"Ayarlar",text:"Tema, ders renkleri, ses, arka plan deseni ve obje buradan özelleştirilir."}
- ];
- var idx=0,ov=document.createElement("div");ov.className="tour-overlay";
- var box=document.createElement("div");box.className="tour-box";
- var h=document.createElement("h3");var p=document.createElement("p");var dots=document.createElement("div");dots.className="tour-steps";
- var prev=document.createElement("button");prev.className="ghost";prev.textContent="Geri";
- var next=document.createElement("button");next.className="add";next.textContent="İleri";
- var skip=document.createElement("button");skip.className="ghost";skip.textContent="Atla";
- function render(){h.textContent=steps[idx].title;p.textContent=steps[idx].text;dots.textContent="";
-  steps.forEach(function(s,i){var d=document.createElement("span");d.className="tour-dot"+(i===idx?" on":"");dots.append(d)});
-  prev.disabled=idx===0;next.textContent=idx===steps.length-1?"Bitir":"İleri"}
- prev.onclick=function(){if(idx>0){idx--;render()}};
- next.onclick=function(){if(idx<steps.length-1){idx++;render()}else{PREFS.tourDone=true;savePrefs();ov.remove()}};
- skip.onclick=function(){PREFS.tourDone=true;savePrefs();ov.remove()};
- var row=document.createElement("div");row.className="row";row.append(prev,skip,next);
- box.append(h,p,dots,row);ov.append(box);document.body.append(ov);render();
-}
-function boot(){cur="home";lastTab="home";if(REMOTE)bootRemote();else bootLocal();setTimeout(showTour,400)}
+function boot(){cur="home";lastTab="home";if(REMOTE)bootRemote();else bootLocal()}
 
 /* ---------- ortak arayüz ---------- */
 var authEl=document.getElementById("auth"),aerr=document.getElementById("aerr"),afn=document.getElementById("afn"),aln=document.getElementById("aln"),au=document.getElementById("au"),ap=document.getElementById("ap"),ap2=document.getElementById("ap2"),arem=document.getElementById("arem"),asub=document.getElementById("asub"),regf=document.getElementById("regf"),tabLogin=document.getElementById("tabl"),tabReg=document.getElementById("tabr"),amode="login";
