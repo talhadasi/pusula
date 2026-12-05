@@ -210,8 +210,37 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
 .home-preview{margin-top:14px;border:1px dashed var(--line);border-radius:14px;padding:12px;background:var(--bg)}
 .home-preview>small{display:block;color:var(--mute);font-weight:700;margin-bottom:8px}
 .home-preview-list{display:flex;flex-direction:column;gap:8px}
-.home-preview-item{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.88rem;display:flex;justify-content:space-between;gap:8px}
+.home-preview-item{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--bg2,var(--card));display:flex;flex-direction:column;gap:8px;font-weight:700}
 .home-preview-item.off{opacity:.45}
+.home-preview-item.off .hp-block{filter:grayscale(.3)}
+.hp-tag{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px}
+.hp-tag span:first-child{font-weight:800}
+.hp-state{color:var(--muted);font-weight:700}
+.hp-block{border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:12px;padding:10px;background:var(--card);min-height:42px}
+.hp-topline{font-size:13px;font-weight:800;margin-bottom:6px}
+.hp-mini-box{font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:8px}
+.hp-quote-text{font-size:12px;font-weight:800;line-height:1.35}
+.hp-muted{font-size:11px;color:var(--muted);margin-top:6px}
+.hp-head{font-size:12px;font-weight:800;margin-bottom:8px}
+.hp-stats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.hp-pill{font-size:10px;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 10%,var(--bg));border:1px solid var(--line);color:var(--txt)}
+.hp-line{height:8px;border-radius:999px;background:color-mix(in srgb,var(--txt) 10%,transparent);margin-top:6px}
+.hp-line.short{width:65%}
+.hp-graph{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:72px}
+.hp-col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.hp-col i{width:100%;max-width:14px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 85%,white),var(--acc));display:block}
+.hp-col span{font-size:9px;color:var(--muted);white-space:nowrap}
+.hp-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hp-link-card{font-size:11px;padding:10px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--acc) 6%,var(--card));font-weight:800;text-align:center}
+.home-preview-screen{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--bg),var(--bg2,var(--bg)));padding:12px;overflow:auto;max-height:62vh}
+.home-preview-canvas{display:flex;flex-direction:column;gap:10px;min-width:0}
+.home-preview-block{position:relative}
+.home-preview-block.off .hp-live{opacity:.35;filter:grayscale(.25)}
+.home-preview-block .hp-tag{margin-bottom:6px}
+.hp-live{pointer-events:none}
+.hp-live .panel,.hp-live .valiz-panel,.hp-live .quote-panel,.hp-live .homegrid,.hp-live .report-panel{margin:0 !important}
+.hp-live .homecard{cursor:default}
+.hp-off-note{margin-top:6px;font-size:11px;color:var(--muted);font-weight:700}
 .home-preview-item span{color:var(--mute);font-weight:600;font-size:.78rem}
 .report-chart svg{height:220px}
 .report-chart .line{stroke:var(--ok,var(--acc))}
@@ -221,7 +250,8 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
 .report-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card2,var(--card))}
 .report-item b{font-size:.9rem}
 .report-item small{color:var(--mute)}
-.report-open-btn{font-weight:800;padding:10px 16px;border-radius:12px;box-shadow:0 6px 16px var(--shadow)}
+.report-open-btn{font-weight:900;padding:12px 18px;border-radius:14px;box-shadow:0 8px 18px var(--shadow);font-size:1rem;letter-spacing:.2px}
+.report-open-btn::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:middle;opacity:.9}
 
 .prefrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .prefrow>span:first-child{display:block;min-width:0}
@@ -580,7 +610,7 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 <div id="sharePwBox" hidden><div class="stack"><input id="sharePw" type="password" maxlength="72" autocomplete="new-password" placeholder="Paylaşım şifresi (en az 6 karakter)" aria-label="Paylaşım şifresi"><input id="sharePw2" type="password" maxlength="72" autocomplete="new-password" placeholder="Şifreyi tekrar yaz" aria-label="Paylaşım şifresi tekrar"></div><div class="row"><button type="button" class="add" id="shareSet">Şifreyi kaydet ve aç</button></div></div>
 <p class="note" id="shareMsg" role="alert"></p></div>
 <div class="panel"><h2>Hesap</h2><p class="empty" id="setwho"></p><div class="row"><button class="ghost" id="chpw">Şifre değiştir</button><button class="ghost" id="lo">Çıkış yap</button><button class="ghost danger" id="da">Hesabı sil</button></div></div>
-<div class="panel"><h2>Veriler</h2><div class="row"><button class="ghost" id="bkp">Yedek al (.json)</button><button class="ghost" id="bkpr">Yedekten geri yükle</button></div><div class="row"><button class="ghost" id="imp">CSV'den içe aktar</button><button class="ghost" id="exp">CSV olarak dışa aktar</button><button class="ghost danger" id="rsa">Tüm verileri sıfırla</button></div><p class="note">JSON yedeği tüm verilerini ve tema ayarını tek dosyada saklar. CSV ise okunabilir tablo yedeğidir. <b>S?r?m: v17</b></p></div>
+<div class="panel"><h2>Veriler</h2><div class="row"><button class="ghost" id="bkp">Yedek al (.json)</button><button class="ghost" id="bkpr">Yedekten geri yükle</button></div><div class="row"><button class="ghost" id="imp">CSV'den içe aktar</button><button class="ghost" id="exp">CSV'yi dışa aktar</button><button class="ghost danger" id="rsa">Tüm verileri sıfırla</button></div><p class="note">JSON yedeği tüm verilerini ve tema ayarını tek dosyada saklar. CSV ise okunabilir tablo yedeğidir. <b>Sürüm: v17</b></p></div>
 </section>
 <div class="modal" id="pinm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Şifre"><h2>Şifre</h2><input id="pint" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Şifre" aria-label="Şifre"><p class="note" id="pins"></p><div class="row"><button class="add" id="pinok">Aç</button><button class="ghost" id="pinx">Vazgeç</button></div></div></div>
 <form name="yorum" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="yorum"><input name="name"><textarea name="message"></textarea><input name="bot-field"></form>
@@ -590,7 +620,7 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 <div class="modal" id="taddm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Konu ekle"><h2>Konu ekle</h2><p class="note" id="taddday" style="margin:0"></p><div class="seg"><button type="button" id="te-tyt" aria-pressed="false">TYT</button><button type="button" id="te-ayt" aria-pressed="false">AYT</button></div><div class="seg mode"><button type="button" id="tm-konu" aria-pressed="false">Konu</button><button type="button" id="tm-metin" aria-pressed="false">Metin</button></div><div class="stack"><select id="tadd-sub" aria-label="Ders Adı" disabled><option value="">Ders seç</option></select><select id="tadd-pick" aria-label="Konu seç" hidden disabled><option value="">Konu seç</option></select><input id="tadd-topic" placeholder="Ders seçince konuyu yaz" autocomplete="off" maxlength="120" aria-label="Konu" hidden disabled></div><p class="note" id="tadd-msg" role="alert"></p><div class="row"><button class="add" id="tadd-save">Kaydet</button><button class="ghost" id="tadd-cancel">Vazgeç</button><button class="ghost" id="tadd-close" style="margin-left:auto">Kapat</button></div></div></div>
 <div class="modal" id="dailym" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Görev ekle"><h2>Görev ekle</h2><p class="note" id="dailyModalDay" style="margin:0"></p><textarea id="dailytext" maxlength="2000" placeholder="Bugün yapacaklarını buraya yaz... Örn: Paragraf soruları çöz, 30 dk İngilizce dinle, AYT fizik tekrar" aria-label="Günlük plan görev metni"></textarea><p class="empty" style="margin:6px 0">Konu, TYT/AYT veya başka bir seçim gerekmez; dilediğin gibi yaz. Kaydettiğin görev yalnızca bu güne aittir. <b>Enter</b> ile kaydet, <b>Shift+Enter</b> ile satır ekle.</p><p class="note" id="dailyMsg" role="alert"></p><div class="row"><button class="add" id="dailySave">Görev ekle</button><button class="ghost" id="dailyCancel">Vazgeç</button><button class="ghost" id="dailyClose" style="margin-left:auto">Kapat</button></div></div></div>
 <div class="modal" id="shareaccessm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Günlük plan şifresi"><h2>Günlük plan şifresi</h2><p class="empty" id="shareOwner" style="margin:0"></p><p class="note" style="margin:6px 0">Arkadaşının paylaşım için belirlediği şifreyi gir.</p><input id="shareAccessPw" type="password" maxlength="72" autocomplete="off" placeholder="Paylaşım şifresi" aria-label="Paylaşım şifresi"><p class="note" id="shareAccessMsg" role="alert"></p><div class="row"><button class="add" id="shareAccessOk">Planı aç</button><button class="ghost" id="shareAccessCancel">Vazgeç</button></div></div></div>
-<div class="modal" id="homem" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Ana ekranı düzenle"><h2>Ana ekranı düzenle</h2><p class="empty" style="margin:0">Kartları aç/kapat ve sırayı değiştir. Önizleme aşağıda güncellenir.</p><div id="homeLayout" class="home-layout"></div><div class="home-preview"><small>Önizleme</small><div id="homePreview" class="home-preview-list"></div></div><div class="row"><button class="add" id="homeLayoutDone">Tamam</button><button class="ghost" id="homeLayoutReset">Varsayılan</button></div></div></div>
+<div class="modal" id="homem" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Ana ekranı düzenle"><h2>Ana ekranı düzenle</h2><p class="empty" style="margin:0">Kartların sırasını ve görünürlüğünü değiştir. Önizleme açılır.</p><div id="homeLayout" class="home-layout"></div><div class="row" style="margin-top:10px"><button class="ghost" id="homeLayoutReset" type="button">Varsayılan düzen</button></div><div class="home-preview-wrap"><div class="subhd"><b>Şu anki ana ekran görünümü</b><small>Birebir önizleme</small></div><div id="homePreview" class="home-preview"></div></div><div class="row" style="margin-top:12px"><button class="ghost" id="homeLayoutDone" type="button">Bitti</button></div></div></div>
 <div class="modal" id="reportm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Çalışma raporu ekle"><h2>Çalışma raporu ekle</h2><p class="empty" style="margin:0">Tarih seç ve o gün kaç saat çalıştığını yaz (virgüllü olabilir, örn. 6,5).</p><div class="stack"><label>Tarih<input id="reportDate" type="date" aria-label="Tarih"></label><label>Saat<input id="reportHours" type="text" inputmode="decimal" placeholder="örn. 6,5" aria-label="Çalışma saati" maxlength="8"></label></div><p class="note" id="reportMsg" role="alert"></p><div class="row"><button class="add" id="reportSave">Kaydet</button><button class="ghost" id="reportCancel">Vazgeç</button></div></div></div>
 <div class="modal" id="dasm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Yeni deneme"><h2 id="dasm-title">Yeni deneme</h2><p class="note" id="dasm-cat" style="margin:0"></p><div class="das-form"><div class="das-side"><label>Yayın Adı<input id="das-pub" autocomplete="off" maxlength="60" placeholder="örn. Deneme 1"></label><label>Sınav Süresi (dk)<input id="das-dur" type="number" min="1" max="600" placeholder="örn. 135"></label><p class="note" style="margin:0">Boş kutusuna dokunmadıysan kalan soru sayısı otomatik yazılır. Net = Doğru − Yanlış / 4.</p></div><div id="das-subjects"></div></div><p class="note" id="das-msg" role="alert"></p><div class="row"><button class="add" id="das-save">Kaydet</button><button class="ghost" id="das-cancel">Vazgeç</button><button class="ghost" id="das-close" style="margin-left:auto">Kapat</button></div></div></div>
 <div class="modal" id="bulkm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Toplu işlemler"><h2 id="bulkTitle">Toplu işlemler</h2><p class="empty" id="bulkDesc" style="margin:0"></p><div class="bulkacts" id="bulkBody"></div><p class="note" id="bulkMsg" role="alert"></p><div class="row"><button class="ghost" id="bulkClose">Kapat</button></div></div></div>
@@ -1375,24 +1405,24 @@ function openReportModal(date){
 function closeReportModal(){if(reportm)reportm.hidden=true;if(reportMsg)reportMsg.textContent=""}
 function saveReport(){
  var date=(reportDate.value||"").trim();
- if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){reportMsg.textContent="Ge?erli bir tarih se?.";return}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){reportMsg.textContent="Geçerli bir tarih seç.";return}
  var h=parseHoursInput(reportHours.value);
- if(!isFinite(h)||h<=0){reportMsg.textContent="Saat de?eri gir (?rn. 6,5).";return}
- if(h>24){reportMsg.textContent="Bir g?n i?in en fazla 24 saat girebilirsin.";return}
+ if(!isFinite(h)||h<=0){reportMsg.textContent="Saat değeri gir (örn. 6,5).";return}
+ if(h>24){reportMsg.textContent="Bir gün için en fazla 24 saat girebilirsin.";return}
  setReport(date,h); save(); closeReportModal(); renderHome();
- nn.textContent=fmtDate(date)+" i?in "+fmtHours(h)+" saat kaydedildi.";
+ nn.textContent=fmtDate(date)+" için "+fmtHours(h)+" saat kaydedildi.";
 }
 function renderReportChart(){
  var p=el("div","panel report-panel");
  var top=el("div"); top.style.display="flex"; top.style.justifyContent="space-between"; top.style.alignItems="flex-start"; top.style.gap="10px"; top.style.flexWrap="wrap";
- var left=el("div"); left.append(el("h2",null,"?al??ma raporu"),el("p","empty","Bu hafta ka? saat ?al??t???n? gir. Grafik 7 g?ne sabittir."));
- var add=el("button","add report-open-btn","? Rapor"); add.onclick=function(){openReportModal()};
+ var left=el("div"); left.append(el("h2",null,"Çalışma raporu"),el("p","empty","Bu hafta kaç saat çalıştığını gir. Grafik 7 güne sabittir."));
+ var add=el("button","add report-open-btn","+ Rapor ekle"); add.onclick=function(){openReportModal()};
  top.append(left,add); p.append(top);
 
  var days=reportWeekDays(reportWeekOff);
  var nav=el("div","wkhd");
- var pv=el("button","ghost","< ?nceki hafta"); pv.onclick=function(){reportWeekOff--;renderHome()};
- var nx=el("button","ghost","Sonraki hafta >"); nx.onclick=function(){reportWeekOff++;renderHome()};
+ var pv=el("button","ghost","‹ Önceki hafta"); pv.onclick=function(){reportWeekOff--;renderHome()};
+ var nx=el("button","ghost","Sonraki hafta ›"); nx.onclick=function(){reportWeekOff++;renderHome()};
  var bthis=el("button","ghost","Bu hafta"); bthis.onclick=function(){reportWeekOff=0;renderHome()};
  nav.append(pv,el("b",null,fmtDate(days[0].key)+" - "+fmtDate(days[6].key)),nx);
  if(reportWeekOff!==0)nav.append(bthis);
@@ -1407,7 +1437,7 @@ function renderReportChart(){
  var svgNS="http://www.w3.org/2000/svg";
  function sx(i){return padL + (data.length===1?innerW/2:(i*(innerW/(data.length-1))))}
  function sy(v){return padT + innerH - (Math.max(0,Math.min(max,v))/max)*innerH}
- var svg=document.createElementNS(svgNS,"svg"); svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Haftal?k ?al??ma saati grafi?i");
+ var svg=document.createElementNS(svgNS,"svg"); svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Haftalık çalışma saati grafiği");
  for(var g=0;g<=4;g++){
   var gv=max*g/4, yy=sy(gv);
   var ln=document.createElementNS(svgNS,"line"); ln.setAttribute("x1",padL); ln.setAttribute("x2",W-padR); ln.setAttribute("y1",yy); ln.setAttribute("y2",yy); ln.setAttribute("class","grid"); svg.append(ln);
@@ -1431,17 +1461,17 @@ function renderReportChart(){
   }
  });
  box.append(svg);
- box.append(el("p","note","Noktaya dokunarak o g?n?n saatini ekleyebilir veya de?i?tirebilirsin."));
+ box.append(el("p","note","Noktaya dokunarak o günün saatini ekleyebilir veya değiştirebilirsin."));
  p.append(box);
 
  var list=el("div","report-list");
  var filled=data.filter(function(d){return d.has});
- if(!filled.length)list.append(el("p","empty","Bu hafta hen?z saat girilmedi."));
+ if(!filled.length)list.append(el("p","empty","Bu hafta henüz saat girilmedi."));
  else filled.forEach(function(d){
   var row=el("div","report-item");
   var lft=el("div"); lft.append(el("b",null,fmtHours(d.hours)+" saat"),el("small",null," ? "+d.day.name+" ? "+fmtDate(d.date)));
   var acts=el("div","row"); acts.style.margin="0";
-  var ed=el("button","ghost","D?zenle"); ed.onclick=function(){openReportModal(d.date)};
+  var ed=el("button","ghost","Düzenle"); ed.onclick=function(){openReportModal(d.date)};
   var del=el("button","dangerbtn","Sil"); del.onclick=function(){ if(!confirm(fmtDate(d.date)+" raporunu silmek istiyor musun?"))return; deleteReport(d.date); save(); renderHome(); nn.textContent="Rapor silindi."; };
   acts.append(ed,del); row.append(lft,acts); list.append(row);
  });
@@ -1450,24 +1480,24 @@ function renderReportChart(){
 }
 function homeBlock(id){
  if(id==="valiz") return valizPanel(prof());
- if(id==="quote"){ var qp=el("div","quote-panel");qp.append(el("b",null,"?"+QUOTES[quoteIdx]+"?"),el("small",null,"Bug?n bir ad?m daha."));return qp; }
+ if(id==="quote"){ var qp=el("div","quote-panel");qp.append(el("b",null,"“"+QUOTES[quoteIdx]+"”"),el("small",null,"Bugün bir adım daha."));return qp; }
  if(id==="today"){
   var tk=dkey(new Date()),plans=S.study.filter(function(t){return t.day===tk&&!t.bank});
   var openN=plans.filter(function(t){return !t.done}).length,repN=plans.filter(function(t){return !!t.repeat}).length,doneN=plans.filter(function(t){return !!t.done}).length;
-  var tp=el("div","panel today-panel"),th=el("div","hdr");th.append(el("h2",null,"Bug?nk? planlar"),el("span","date",fmtDate(tk)));tp.append(th);
-  var fo=el("div","focus"),fohd=el("div","subhd");fohd.append(el("b",null,"Bug?n Oda??"),el("small",null,plans.length?(doneN+"/"+plans.length+" tamamland?"):"Plan yok"));fo.append(fohd);
+  var tp=el("div","panel today-panel"),th=el("div","hdr");th.append(el("h2",null,"Bugünkü planlar"),el("span","date",fmtDate(tk)));tp.append(th);
+  var fo=el("div","focus"),fohd=el("div","subhd");fohd.append(el("b",null,"Bugün Odağı"),el("small",null,plans.length?(doneN+"/"+plans.length+" tamamlandı"):"Plan yok"));fo.append(fohd);
   var st=el("div","stats");st.append(mk(String(openN),"Yeni","var(--wk,var(--acc))"),mk(String(repN),"Tekrar (T)","var(--warn)"),mk(String(doneN),"Bitti","var(--done,var(--ok))"));fo.append(st);
   if(plans.length){var bar=el("div","bar"),bi=el("i");bi.style.width=(doneN/plans.length*100)+"%";bar.append(bi);fo.append(bar)}
   if(plans.length&&openN===0&&confettiLast!==tk){confettiLast=tk;showConfetti()}tp.append(fo);
-  if(!plans.length){tp.append(el("p","empty","Bug?n i?in planlanm?? konu yok. Planlay?c?'dan ekleyebilirsin."));var gp=el("button","ghost","Planlay?c?ya git");gp.onclick=function(){go("planlayici")};tp.append(gp)}
-  else{var list=el("div");plans.forEach(function(t){list.append(topicRow(t,!!t.done,{noDrag:true,dayLabel:"Bug?n"}))});tp.append(list);var gl=el("button","lnk","Planlay?c?da a?");gl.onclick=function(){go("planlayici")};tp.append(gl)}
+  if(!plans.length){tp.append(el("p","empty","Bugün için planlanmış konu yok. Planlayıcı'dan ekleyebilirsin."));var gp=el("button","ghost","Planlayıcı'ya git");gp.onclick=function(){go("planlayici")};tp.append(gp)}
+  else{var list=el("div");plans.forEach(function(t){list.append(topicRow(t,!!t.done,{noDrag:true,dayLabel:"Bugün"}))});tp.append(list);var gl=el("button","lnk","Planlayıcıda aç");gl.onclick=function(){go("planlayici")};tp.append(gl)}
   return tp;
  }
  if(id==="report") return renderReportChart();
  if(id==="links"){
   var g=el("div","homegrid");
-  [["planlayici","??","Ders Planlay?c?","Haftal?k konu plan?n","var(--wk)"],
-   ["das","??","D.A.S","Deneme analizleri","var(--done)"]]
+  [["planlayici","📋","Ders Planlayıcı","Haftalık konu planın","var(--wk)"],
+   ["das","?","D.A.S","Deneme analizleri","var(--done)"]]
    .forEach(function(x){var b=el("button","homecard");b.style.setProperty("--hc",x[4]);b.append(el("span",null,x[1]),el("b",null,x[2]),el("small",null,x[3]));b.onclick=function(){go(x[0])};g.append(b)});
   return g;
  }
@@ -1479,13 +1509,18 @@ function renderHome(){
  PREFS.progressBox=!!PREFS.home.show.valiz;
  PREFS.quote=!!PREFS.home.show.quote;
  var order=PREFS.home.order;
+ // always render greeting/valiz panel at its position? greeting should remain visible; progress box inside follows PREFS.home.show.valiz
+ var hasAny=false;
  order.forEach(function(id){
   var show=PREFS.home.show[id]!==false;
+  if(id==="valiz"){
+    root.append(valizPanel(prof())); hasAny=true; return;
+  }
   if(!show) return;
   var node=homeBlock(id);
-  if(node) root.append(node);
+  if(node){ root.append(node); hasAny=true; }
  });
- if(!root.children.length){var p=el("div","panel");p.append(el("p","empty","Ana ekranda g?sterilecek kart yok. Ayarlar > Ana ekran? d?zenle b?l?m?nden a?abilirsin."));var b=el("button","ghost","Ana ekran? d?zenle");b.onclick=openHomeLayout;p.append(b);root.append(p)}
+ if(!hasAny){var p=el("div","panel");p.append(el("p","empty","Ana ekranda gösterilecek kart yok. Ayarlar > Ana ekranı düzenle bölümünden açabilirsin."));var b=el("button","ghost","Ana ekranı düzenle");b.onclick=openHomeLayout;p.append(b);root.append(p)}
 }
 
 var TIPS=["Konuyu bitirince (T) ile tekrar günleri ekle; 1 gün, 1 hafta, 1 ay ve 3 ay sonrasına otomatik eklenir.","Zor konuları önce yap; sabah odak daha yüksekken zor konuları bitir.","Günlük planı tamamen bitirince konfeti kutlaması açıksa kısa bir kutlama görürsün.","D.A.S'te deneme netini doğru-yanlış-boş girerek anında hesapla.","Planlayıcıda konuları sürükle-bırak ile başka güne taşıyabilirsin.","Isı haritası hangi günlerde hangi derse ağırlık verdiğini gösterir.","Ders bazlı renkleri açıp her derse ayrı renk seçebilirsin.","Arka plan desenini nokta/ızgara/dalga olarak değiştir.","Menü ikonlarını emoji veya çizgi ikon olarak seç.","Tamamlanma sesini ding, zil, yumuşak veya sessiz yap."];
@@ -1523,15 +1558,35 @@ function renderHomeLayout(){
   var row=el("div","home-layout-row");
   var main=el("div","hl-main"); main.append(el("b",null,meta.name),el("small",null,meta.desc));
   var btns=el("div","hl-btns");
-  var up=el("button","ghost hl-move","?"); up.type="button"; up.title="Yukar?"; up.disabled=idx===0; up.onclick=function(){moveHomeBlock(id,-1)};
-  var dn=el("button","ghost hl-move","?"); dn.type="button"; dn.title="A?a??"; dn.disabled=idx===h.order.length-1; dn.onclick=function(){moveHomeBlock(id,1)};
+  var up=el("button","ghost hl-move","↑"); up.type="button"; up.title="Yukarı"; up.disabled=idx===0; up.onclick=function(){moveHomeBlock(id,-1)};
+  var dn=el("button","ghost hl-move","↓"); dn.type="button"; dn.title="Aşağı"; dn.disabled=idx===h.order.length-1; dn.onclick=function(){moveHomeBlock(id,1)};
   var tog=el("label","sw"); var inp=document.createElement("input"); inp.type="checkbox"; inp.checked=!!h.show[id]; inp.onchange=function(){setHomeBlockVisible(id,inp.checked)}; var sl=el("i"); tog.append(inp,sl);
   btns.append(up,dn,tog); row.append(main,btns); homeLayoutBox.append(row);
-
-  var pv=el("div","home-preview-item"+(h.show[id]?"":" off"));
-  pv.append(document.createTextNode(meta.name), el("span",null,h.show[id]?"A??k":"Kapal?"));
-  homePreviewBox.append(pv);
  });
+
+ var screen=el("div","home-preview-screen");
+ var inner=el("div","home-preview-canvas");
+ h.order.forEach(function(id){
+  var show=h.show[id]!==false;
+  var wrap=el("div","home-preview-block"+(show?"":" off"));
+  var meta=HOME_BLOCKS.find(function(b){return b.id===id});
+  var label=el("div","hp-tag"); label.append(el("span",null,meta?meta.name:id), el("span","hp-state",show?"Açık":"Kapalı"));
+  wrap.append(label);
+
+  var prevProgress=PREFS.progressBox;
+  var prevQuote=PREFS.quote;
+  if(id==="valiz") PREFS.progressBox=!!show;
+  if(id==="quote") PREFS.quote=!!show;
+  var node = (id==="valiz") ? valizPanel(prof()) : homeBlock(id);
+  PREFS.progressBox=prevProgress;
+  PREFS.quote=prevQuote;
+
+  if(node){ var slot=el("div","hp-live"); slot.append(node); wrap.append(slot); }
+  if(!show){ wrap.append(el("div","hp-off-note","Bu kart ana ekranda gizli.")); }
+  inner.append(wrap);
+ });
+ screen.append(inner);
+ homePreviewBox.append(screen);
 }
 
 function updSettings(){var e=document.getElementById("setwho"),r=prof();if(e&&r)e.textContent=r.fn+" "+r.ln+" (@"+r.u+")";applyPrefs();renderTips();if(cur==="ayarlar")loadShare();else if(!REMOTE)syncShareUI(false)}
@@ -1608,7 +1663,7 @@ var homeEditBtn=document.getElementById("homeEditBtn"),homeLayoutBox=document.ge
 var reportm=document.getElementById("reportm"),reportDate=document.getElementById("reportDate"),reportHours=document.getElementById("reportHours"),reportMsg=document.getElementById("reportMsg"),reportSaveBtn=document.getElementById("reportSave"),reportCancelBtn=document.getElementById("reportCancel");
 if(homeEditBtn) homeEditBtn.onclick=openHomeLayout;
 if(homeLayoutDone) homeLayoutDone.onclick=closeHomeLayout;
-if(homeLayoutReset) homeLayoutReset.onclick=function(){PREFS.home=homeDef();PREFS.progressBox=PREFS.home.show.valiz;PREFS.quote=PREFS.home.show.quote;savePrefs();renderHomeLayout();renderHome();if(prefProgressBox)prefProgressBox.checked=PREFS.progressBox;if(prefQuote)prefQuote.checked=PREFS.quote;if(prefObject)prefObject.disabled=!PREFS.progressBox;nn.textContent="Ana ekran d?zeni varsay?lana d?nd?.";};
+if(homeLayoutReset) homeLayoutReset.onclick=function(){PREFS.home=homeDef();PREFS.progressBox=PREFS.home.show.valiz;PREFS.quote=PREFS.home.show.quote;savePrefs();renderHomeLayout();renderHome();if(prefProgressBox)prefProgressBox.checked=PREFS.progressBox;if(prefQuote)prefQuote.checked=PREFS.quote;if(prefObject)prefObject.disabled=!PREFS.progressBox;nn.textContent="Ana ekran düzeni varsayılana döndü.";};
 if(homem) homem.addEventListener("click",function(e){if(e.target===homem)closeHomeLayout()});
 if(reportSaveBtn) reportSaveBtn.onclick=saveReport;
 if(reportCancelBtn) reportCancelBtn.onclick=closeReportModal;
@@ -1694,7 +1749,7 @@ if(prefConfetti)prefConfetti.onchange=function(){PREFS.confetti=this.checked;sav
 if(prefPattern)prefPattern.onchange=function(){PREFS.bgPattern=this.value;savePrefs();applyBgPattern()};
 if(prefIcons)prefIcons.onchange=function(){PREFS.iconSet=this.value;savePrefs();applyIconSet()};
 if(prefObject)prefObject.onchange=function(){PREFS.object=objectId(this.value);savePrefs();renderHome()};
-if(prefProgressBox)if(prefProgressBox)prefProgressBox.onchange=function(){PREFS.progressBox=this.checked;PREFS.home=cleanHome(PREFS.home,PREFS);PREFS.home.show.valiz=this.checked;PREFS.progressBox=PREFS.home.show.valiz;savePrefs();if(prefObject)prefObject.disabled=!this.checked;renderHome();if(typeof renderHomeLayout==="function"&&homem&&!homem.hidden)renderHomeLayout();nn.textContent=this.checked?"?lerleme kutusu a??ld?.":"?lerleme kutusu gizlendi.";};
+if(prefProgressBox)prefProgressBox.onchange=function(){PREFS.progressBox=this.checked;PREFS.home=cleanHome(PREFS.home,PREFS);PREFS.home.show.valiz=this.checked;PREFS.progressBox=PREFS.home.show.valiz;savePrefs();if(prefObject)prefObject.disabled=!this.checked;renderHome();if(typeof renderHomeLayout==="function"&&homem&&!homem.hidden)renderHomeLayout();nn.textContent=this.checked?"İlerleme kutusu açıldı.":"İlerleme kutusu gizlendi.";};
 if(colorEdit)colorEdit.onclick=function(){PREFS.colorEditorOpen=!PREFS.colorEditorOpen;savePrefs();updateColorControls()};
 if(colorReset)colorReset.onclick=function(){PREFS.colors={};savePrefs();renderColorEditor();refreshSubjectStyles();nn.textContent="Ders renkleri varsayılana döndü."};
 applyPrefs();
@@ -2351,7 +2406,7 @@ function renderPlanlayici(){
  pv.onclick=function(){studyWeek--;renderPlanlayici()};nx.onclick=function(){studyWeek++;renderPlanlayici()};wb.onclick=openWeeks;
  hd.append(pv,wb,el("b",null,fmtDate(days[0].key)+" – "+fmtDate(days[6].key)),nx);
  if(studyWeek!==0){var bw=el("button","ghost","Bu hafta");bw.onclick=function(){studyWeek=0;renderPlanlayici()};hd.append(bw)}
- var rpBtn=el("button","add report-open-btn","?? Rapor");rpBtn.id="planReportBtn";rpBtn.title="G?nl?k ?al??ma saati raporu ekle";rpBtn.onclick=function(){openReportModal()};
+ var rpBtn=el("button","add report-open-btn","📊 Rapor");rpBtn.id="planReportBtn";rpBtn.title="Günlük çalışma saati raporu ekle";rpBtn.onclick=function(){openReportModal()};
  hd.append(rpBtn);
  hd.append(bulkTools("plan"));
  root.append(hd);
