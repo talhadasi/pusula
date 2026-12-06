@@ -657,7 +657,7 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 <div id="sharePwBox" hidden><div class="stack"><input id="sharePw" type="password" maxlength="72" autocomplete="new-password" placeholder="Paylaşım şifresi (en az 6 karakter)" aria-label="Paylaşım şifresi"><input id="sharePw2" type="password" maxlength="72" autocomplete="new-password" placeholder="Şifreyi tekrar yaz" aria-label="Paylaşım şifresi tekrar"></div><div class="row"><button type="button" class="add" id="shareSet">Şifreyi kaydet ve aç</button></div></div>
 <p class="note" id="shareMsg" role="alert"></p></div>
 <div class="panel"><h2>Hesap</h2><p class="empty" id="setwho"></p><div class="row"><button class="ghost" id="chpw">Şifre değiştir</button><button class="ghost" id="lo">Çıkış yap</button><button class="ghost danger" id="da">Hesabı sil</button></div></div>
-<div class="panel"><h2>Veriler</h2><div class="row"><button class="ghost" id="bkp">Yedek al (.json)</button><button class="ghost" id="bkpr">Yedekten geri yükle</button></div><div class="row"><button class="ghost" id="imp">CSV'den içe aktar</button><button class="ghost" id="exp">CSV'yi dışa aktar</button><button class="ghost danger" id="rsa">Tüm verileri sıfırla</button></div><p class="note">JSON yedeği tüm verilerini ve tema ayarını tek dosyada saklar. CSV ise okunabilir tablo yedeğidir. <b>Sürüm: v22</b></p></div>
+<div class="panel"><h2>Veriler</h2><div class="row"><button class="ghost" id="bkp">Yedek al (.json)</button><button class="ghost" id="bkpr">Yedekten geri yükle</button></div><div class="row"><button class="ghost" id="imp">CSV'den içe aktar</button><button class="ghost" id="exp">CSV'yi dışa aktar</button><button class="ghost danger" id="rsa">Tüm verileri sıfırla</button></div><p class="note">JSON yedeği tüm verilerini ve tema ayarını tek dosyada saklar. CSV ise okunabilir tablo yedeğidir. <b>Sürüm: v23</b></p></div>
 </section>
 <div class="modal" id="pinm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Şifre"><h2>Şifre</h2><input id="pint" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Şifre" aria-label="Şifre"><p class="note" id="pins"></p><div class="row"><button class="add" id="pinok">Aç</button><button class="ghost" id="pinx">Vazgeç</button></div></div></div>
 <form name="yorum" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="yorum"><input name="name"><textarea name="message"></textarea><input name="bot-field"></form>
@@ -2854,13 +2854,13 @@ function go(v){
   if(typeof tabs!=="undefined" && tabs) tabs.forEach(function(b){ b.setAttribute("aria-selected", b.dataset && b.dataset.t===v ? "true":"false"); });
   if(typeof rs!=="undefined" && rs) rs.hidden=!isTab; if(typeof disRst==="function") disRst();
   var title=document.getElementById("vtitle"); if(title) title.textContent=(VTITLE&&VTITLE[v])||"Pusula";
-  function call(n,args){ try{ if(typeof window[n]==="function") return window[n].apply(null,args||[]); }catch(e){ try{ if(typeof console!=="undefined") console.error(e); }catch(_){} } }
-  call("bulkReset"); 
-  call("renderHome"); call("renderHabits"); call("renderMoney"); call("renderGoals"); call("renderSummary"); call("renderHistory"); call("renderFx"); call("renderFeedback"); call("renderInbox"); call("updBal");
-  call("renderPlanlayici"); call("renderGunlukPlan"); call("renderDersPlan"); call("renderIlerleme"); call("renderKayiSoru"); call("renderDas"); call("renderSohbetler"); call("loadSohbetler"); call("updSettings");
-  if(v==="arkadaslar"){ call("renderSohbetler"); call("loadSohbetler"); }
+  function call(fn){ try{ if(typeof fn==="function") fn(); }catch(e){ try{ if(typeof console!=="undefined") console.error(e); }catch(_){} } }
+  call(typeof bulkReset==="function"?bulkReset:null);
+  call(typeof renderHome==="function"?renderHome:null); call(typeof renderHabits==="function"?renderHabits:null); call(typeof renderMoney==="function"?renderMoney:null); call(typeof renderGoals==="function"?renderGoals:null); call(typeof renderSummary==="function"?renderSummary:null); call(typeof renderHistory==="function"?renderHistory:null); call(typeof renderFx==="function"?renderFx:null); call(typeof renderFeedback==="function"?renderFeedback:null); call(typeof renderInbox==="function"?renderInbox:null); call(typeof updBal==="function"?updBal:null);
+  call(typeof renderPlanlayici==="function"?renderPlanlayici:null); call(typeof renderGunlukPlan==="function"?renderGunlukPlan:null); call(typeof renderDersPlan==="function"?renderDersPlan:null); call(typeof renderIlerleme==="function"?renderIlerleme:null); call(typeof renderKayiSoru==="function"?renderKayiSoru:null); call(typeof renderDas==="function"?renderDas:null); call(typeof renderSohbetler==="function"?renderSohbetler:null); call(typeof loadSohbetler==="function"?loadSohbetler:null); call(typeof updSettings==="function"?updSettings:null);
+  if(v==="arkadaslar"){ call(typeof renderSohbetler==="function"?renderSohbetler:null); call(typeof loadSohbetler==="function"?loadSohbetler:null); }
   document.querySelectorAll(".mi[data-v]").forEach(function(b){ if(b.dataset.v===(isTab?"tab":v)) b.setAttribute("aria-current","true"); else b.removeAttribute("aria-current"); });
-  call("closeMenu"); window.scrollTo(0,0);
+  call(typeof closeMenu==="function"?closeMenu:null); window.scrollTo(0,0);
  }catch(e){ try{ if(typeof console!=="undefined") console.error("go error",e); }catch(_){} }
 }
 
