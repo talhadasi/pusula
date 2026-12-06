@@ -2635,9 +2635,9 @@ function renderDersPlan(){
  root.textContent="";
  var days=weekDays(studyWeek),today=dkey(new Date());
  // week nav
- var hd=el("div","wkhd"),pv=el("button","ghost","? önceki hafta"),nx=el("button","ghost","Sonraki hafta ›"),wb=el("button","add","Hafta seç");
+ var hd=el("div","wkhd"),pv=el("button","ghost","< önceki hafta"),nx=el("button","ghost","Sonraki hafta >"),wb=el("button","add","Hafta seç");
  pv.onclick=function(){studyWeek--;renderDersPlan()};nx.onclick=function(){studyWeek++;renderDersPlan()};wb.onclick=function(){ if(typeof openWeeks==='function') openWeeks(); };
- hd.append(pv,wb,el("b",null,fmtDate(days[0].key)+" ? "+fmtDate(days[6].key)),nx);
+ hd.append(pv,wb,el("b",null,fmtDate(days[0].key)+" - "+fmtDate(days[6].key)),nx);
  if(studyWeek!==0){var bw=el("button","ghost","Bu hafta");bw.onclick=function(){studyWeek=0;renderDersPlan()};hd.append(bw)}
   root.append(hd);
  renderSchedulePlanner(root,days);
