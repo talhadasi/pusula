@@ -1883,8 +1883,7 @@ function closeMenu(){if(dr.hidden)return;dr.hidden=true;ov.hidden=true;bg.setAtt
 bg.onclick=function(){if(dr.hidden)openMenu();else closeMenu()};
 ov.onclick=closeMenu;dc.onclick=function(){closeMenu();bg.focus()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!dr.hidden){closeMenu();bg.focus()}});
-if(v==="kayipsorular"){try{renderKayiSoru()}catch(e){if(typeof console!=="undefined")console.error(e)}}
- document.querySelectorAll(".mi[data-v]").forEach(function(b){b.onclick=function(){if(b.dataset.v==="summary")resetSm();go(b.dataset.v)}});
+document.querySelectorAll(".mi[data-v]").forEach(function(b){b.onclick=function(){if(b.dataset.v==="summary")resetSm();go(b.dataset.v)}});
 imp.addEventListener("click",closeMenu);ex.addEventListener("click",closeMenu);
 
 var TH_KEY=KEY+"-theme";
@@ -2079,6 +2078,7 @@ function go(v){
  document.getElementById("vtitle").textContent=VTITLE[v]||"Pusula";
  renderHome();renderHabits();renderMoney();renderGoals();renderSummary();renderHistory();renderFx();renderFeedback();renderInbox();renderPlanlayici();renderGunlukPlan();renderDersPlan();renderIlerleme();renderDas();updSettings();if(v==="arkadaslar"){renderSohbetler();loadSohbetler()}
  document.querySelectorAll(".mi[data-v]").forEach(function(b){if(b.dataset.v===(isTab?"tab":v))b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+ if(v==="kayipsorular"){try{renderKayiSoru()}catch(e){if(typeof console!=="undefined")console.error(e)}}
  closeMenu();window.scrollTo(0,0);
   var dersm=document.getElementById("dersm");if(dersm)dersm.setAttribute("aria-current",(v==="planlayici"||v==="gunlukplan"||v==="ilerleme"||v==="das")?"true":"false")}
 /* ---------- Ders / Planlayıcı ---------- */
