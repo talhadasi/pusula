@@ -657,7 +657,7 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 <div id="sharePwBox" hidden><div class="stack"><input id="sharePw" type="password" maxlength="72" autocomplete="new-password" placeholder="Paylaşım şifresi (en az 6 karakter)" aria-label="Paylaşım şifresi"><input id="sharePw2" type="password" maxlength="72" autocomplete="new-password" placeholder="Şifreyi tekrar yaz" aria-label="Paylaşım şifresi tekrar"></div><div class="row"><button type="button" class="add" id="shareSet">Şifreyi kaydet ve aç</button></div></div>
 <p class="note" id="shareMsg" role="alert"></p></div>
 <div class="panel"><h2>Hesap</h2><p class="empty" id="setwho"></p><div class="row"><button class="ghost" id="chpw">Şifre değiştir</button><button class="ghost" id="lo">Çıkış yap</button><button class="ghost danger" id="da">Hesabı sil</button></div></div>
-<div class="panel"><h2>Veriler</h2><div class="row"><button class="ghost" id="bkp">Yedek al (.json)</button><button class="ghost" id="bkpr">Yedekten geri yükle</button></div><div class="row"><button class="ghost" id="imp">CSV'den içe aktar</button><button class="ghost" id="exp">CSV'yi dışa aktar</button><button class="ghost danger" id="rsa">Tüm verileri sıfırla</button></div><p class="note">JSON yedeği tüm verilerini ve tema ayarını tek dosyada saklar. CSV ise okunabilir tablo yedeğidir. <b>Sürüm: v23</b></p></div>
+<div class="panel"><h2>Veriler</h2><div class="row"><button class="ghost" id="bkp">Yedek al (.json)</button><button class="ghost" id="bkpr">Yedekten geri yükle</button></div><div class="row"><button class="ghost" id="imp">CSV'den içe aktar</button><button class="ghost" id="exp">CSV'yi dışa aktar</button><button class="ghost danger" id="rsa">Tüm verileri sıfırla</button></div><p class="note">JSON yedeği tüm verilerini ve tema ayarını tek dosyada saklar. CSV ise okunabilir tablo yedeğidir. <b>Sürüm: v24</b></p></div>
 </section>
 <div class="modal" id="pinm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Şifre"><h2>Şifre</h2><input id="pint" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Şifre" aria-label="Şifre"><p class="note" id="pins"></p><div class="row"><button class="add" id="pinok">Aç</button><button class="ghost" id="pinx">Vazgeç</button></div></div></div>
 <form name="yorum" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="yorum"><input name="name"><textarea name="message"></textarea><input name="bot-field"></form>
@@ -2811,30 +2811,34 @@ if(REMOTE){
  window.addEventListener("online",function(){if(getMeta().dirty)schedulePush();else syncDown()});
  setInterval(function(){if(!document.hidden&&cu){if(getMeta().dirty&&!pushing)schedulePush();else syncDown()}},300000)}
 if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})})}function renderHome(){
- var root=document.getElementById("home");root.textContent="";
- var r=prof();root.append(valizPanel(r));
- if(PREFS.quote){var qp=el("div","quote-panel");qp.append(el("b",null,"“"+QUOTES[quoteIdx]+"”"),el("small",null,"Bugün bir adım daha."));root.append(qp)}
- var tk=dkey(new Date()),plans=S.study.filter(function(t){return t.day===tk&&!t.bank});
- var openN=plans.filter(function(t){return !t.done}).length,repN=plans.filter(function(t){return !!t.repeat}).length,doneN=plans.filter(function(t){return !!t.done}).length;
- var tp=el("div","panel today-panel"),th=el("div","hdr");th.append(el("h2",null,"Bugünkü planlar"),el("span","date",fmtDate(tk)));tp.append(th);
- var fo=el("div","focus"),fohd=el("div","subhd");fohd.append(el("b",null,"Bugün Odağı"),el("small",null,plans.length?(doneN+"/"+plans.length+" tamamlandı"):"Plan yok"));fo.append(fohd);
- var st=el("div","stats");st.append(mk(String(openN),"Yeni","var(--wk,var(--acc))"),mk(String(repN),"Tekrar (T)","var(--warn)"),mk(String(doneN),"Bitti","var(--done,var(--ok))"));fo.append(st);
- if(plans.length){var bar=el("div","bar"),bi=el("i");bi.style.width=(doneN/plans.length*100)+"%";bar.append(bi);fo.append(bar)}
-  if(plans.length&&openN===0&&confettiLast!==tk){confettiLast=tk;showConfetti()}tp.append(fo);
- if(!plans.length){tp.append(el("p","empty","Bugün için planlanmış konu yok. Planlayıcı'dan ekleyebilirsin."));var gp=el("button","ghost","Planlayıcıya git");gp.onclick=function(){go("planlayici")};tp.append(gp)}
- else{var list=el("div");plans.forEach(function(t){list.append(topicRow(t,!!t.done,{noDrag:true,dayLabel:"Bugün"}))});tp.append(list);var gl=el("button","lnk","Planlayıcıda aç");gl.onclick=function(){go("planlayici")};tp.append(gl)}
+ var root=document.getElementById("home"); if(!root) return; root.textContent="";
+ var r=prof();
+ try{ root.append(valizPanel(r)); }catch(e){}
+ if(PREFS.quote){ var qp=el("div","quote-panel"); qp.append(el("b",null,"\u201c"+(QUOTES[quoteIdx]||"")+"\u201d"), el("small",null,"Bug\u00fcn bir ad\u0131m daha.")); root.append(qp); }
+ var tk=dkey(new Date()), study=(S && Array.isArray(S.study))?S.study:[], plans=study.filter(function(t){ return t && t.day===tk && !t.bank; });
+ var openN=plans.filter(function(t){return !t.done;}).length, repN=plans.filter(function(t){return !!t.repeat;}).length, doneN=plans.filter(function(t){return !!t.done;}).length;
+ var tp=el("div","panel today-panel"), th=el("div","hdr"); th.append(el("h2",null,"Bug\u00fcnk\u00fc planlar"), el("span","date",fmtDate(tk))); tp.append(th);
+ var fo=el("div","focus"), fohd=el("div","subhd"); fohd.append(el("b",null,"Bug\u00fcn Oda\u011f\u0131"), el("small",null,plans.length?(doneN+"/"+plans.length+" tamamland\u0131"):"Plan yok")); fo.append(fohd);
+ var st=el("div","stats"); st.append(mk(String(openN),"Yeni","var(--wk,var(--acc))"), mk(String(repN),"Tekrar (T)","var(--warn)"), mk(String(doneN),"Bitti","var(--done,var(--ok))")); fo.append(st);
+ if(plans.length){ var bar=el("div","bar"), bi=el("i"); bi.style.width=(doneN/plans.length*100)+"%"; bar.append(bi); fo.append(bar); }
+ tp.append(fo);
+ if(!plans.length){ tp.append(el("p","empty","Bug\u00fcn i\u00e7in planlanm\u0131\u015f konu yok. Planlay\u0131c\u0131'dan ekleyebilirsin.")); var gp=el("button","ghost","Planlay\u0131c\u0131ya git"); gp.onclick=function(){ if(typeof go==="function") go("planlayici"); }; tp.append(gp); }
+ else {
+   var list=el("div");
+   plans.forEach(function(t){ var row=el("div","trow"); var ti=el("div","tinfo"); ti.append(el("span","ttag",(t.exam||"")+" "+(t.subject||"")), el("span","ttopic",t.topic||"")); row.append(ti); list.append(row); });
+   tp.append(list);
+   var gl=el("button","lnk","Planlay\u0131c\u0131da a\u00e7"); gl.onclick=function(){ if(typeof go==="function") go("planlayici"); }; tp.append(gl);
+ }
  root.append(tp);
  var g=el("div","homegrid");
- [["planlayici","📚","Ders Planlayıcı","Haftalık konu planın","var(--wk)"],
-  ["das","🎯","D.A.S","Deneme analizleri","var(--done)"]]
-  .forEach(function(x){
-   var b=el("button","homecard");b.style.setProperty("--hc",x[4]);
-   b.append(el("span",null,x[1]),el("b",null,x[2]),el("small",null,x[3]));
-   b.onclick=function(){go(x[0])};g.append(b)});
- root.append(g)}
+ [["planlayici","\uD83D\uDCDA","Ders Planlay\u0131c\u0131","Haftal\u0131k konu plan\u0131n","var(--wk)"],["das","\uD83C\uDFAF","D.A.S","Deneme analizleri","var(--done)"]].forEach(function(x){
+   var b=el("button","homecard"); b.style.setProperty("--hc",x[4]); b.append(el("span",null,x[1]), el("b",null,x[2]), el("small",null,x[3])); b.onclick=function(){ if(typeof go==="function") go(x[0]); }; g.append(b);
+ });
+ root.append(g);
+}
 
-function applyPrefs(){ try{ if(typeof applyTheme==="function") applyTheme(); if(typeof applyIconSet==="function") applyIconSet(); }catch(e){} }
 
+function openMenu(){ try{ if(typeof dr!=="undefined"&&dr) dr.hidden=false; if(typeof ov!=="undefined"&&ov) ov.hidden=false; if(typeof bg!=="undefined"&&bg) bg.setAttribute("aria-expanded","true"); }catch(e){} }
 /* --- safe navigation restore --- */
 var VTITLE={home:"Ana Sayfa",arkadaslar:"Arkadaşlar",fx:"Döviz ve altın",feedback:"Yorum yap",inbox:"Yorumlar",planlayici:"Planlayıcı",gunlukplan:"Günlük Plan",dersplan:"Çalışma Saatleri",ilerleme:"İlerleme",kayipsorular:"Kayıp Sorular",das:"D.A.S",ayarlar:"Ayarlar"};
 function disRst(){ try{ if(typeof rs!=="undefined" && rs){ if(typeof twoStep!=="function" || !rs._twoStepBound){ /* safe noop */ } } }catch(e){} }
@@ -2863,6 +2867,10 @@ function go(v){
   call(typeof closeMenu==="function"?closeMenu:null); window.scrollTo(0,0);
  }catch(e){ try{ if(typeof console!=="undefined") console.error("go error",e); }catch(_){} }
 }
+
+document.getElementById("bg").onclick=openMenu;
+if(document.getElementById("dc")) document.getElementById("dc").onclick=closeMenu;
+if(document.getElementById("ov")) document.getElementById("ov").onclick=closeMenu;
 
 boot();
 })();

@@ -1,4 +1,4 @@
-var CACHE = "pusula-v23";
+var CACHE = "pusula-v24";
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
