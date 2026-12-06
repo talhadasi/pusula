@@ -657,7 +657,7 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 <div id="sharePwBox" hidden><div class="stack"><input id="sharePw" type="password" maxlength="72" autocomplete="new-password" placeholder="Paylaşım şifresi (en az 6 karakter)" aria-label="Paylaşım şifresi"><input id="sharePw2" type="password" maxlength="72" autocomplete="new-password" placeholder="Şifreyi tekrar yaz" aria-label="Paylaşım şifresi tekrar"></div><div class="row"><button type="button" class="add" id="shareSet">Şifreyi kaydet ve aç</button></div></div>
 <p class="note" id="shareMsg" role="alert"></p></div>
 <div class="panel"><h2>Hesap</h2><p class="empty" id="setwho"></p><div class="row"><button class="ghost" id="chpw">Şifre değiştir</button><button class="ghost" id="lo">Çıkış yap</button><button class="ghost danger" id="da">Hesabı sil</button></div></div>
-<div class="panel"><h2>Veriler</h2><div class="row"><button class="ghost" id="bkp">Yedek al (.json)</button><button class="ghost" id="bkpr">Yedekten geri yükle</button></div><div class="row"><button class="ghost" id="imp">CSV'den içe aktar</button><button class="ghost" id="exp">CSV'yi dışa aktar</button><button class="ghost danger" id="rsa">Tüm verileri sıfırla</button></div><p class="note">JSON yedeği tüm verilerini ve tema ayarını tek dosyada saklar. CSV ise okunabilir tablo yedeğidir. <b>Sürüm: v24</b></p></div>
+<div class="panel"><h2>Veriler</h2><div class="row"><button class="ghost" id="bkp">Yedek al (.json)</button><button class="ghost" id="bkpr">Yedekten geri yükle</button></div><div class="row"><button class="ghost" id="imp">CSV'den içe aktar</button><button class="ghost" id="exp">CSV'yi dışa aktar</button><button class="ghost danger" id="rsa">Tüm verileri sıfırla</button></div><p class="note">JSON yedeği tüm verilerini ve tema ayarını tek dosyada saklar. CSV ise okunabilir tablo yedeğidir. <b>Sürüm: v30</b></p></div>
 </section>
 <div class="modal" id="pinm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Şifre"><h2>Şifre</h2><input id="pint" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Şifre" aria-label="Şifre"><p class="note" id="pins"></p><div class="row"><button class="add" id="pinok">Aç</button><button class="ghost" id="pinx">Vazgeç</button></div></div></div>
 <form name="yorum" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="yorum"><input name="name"><textarea name="message"></textarea><input name="bot-field"></form>
@@ -1277,6 +1277,7 @@ fi.onchange=function(){
  rd.onerror=function(){nn.textContent="Dosya okunamadı."};
  rd.readAsText(file);fi.value="";
 };
+var planMode="gunler",studyWeek=0,dersFilter="all";
 var cur="home",lastTab="home",VIEWS=["home","arkadaslar","fx","feedback","inbox","planlayici","gunlukplan","dersplan","ilerleme","kayipsorular","das","ayarlar"],TABV=[];
 var rs=document.getElementById("rst"),dr=document.getElementById("drawer"),ov=document.getElementById("ov"),bg=document.getElementById("bg"),dc=document.getElementById("dc");
 rs.hidden=true;
@@ -1692,7 +1693,7 @@ function renderDersPlan(){
  var root=document.getElementById("dersplan");
  if(!root) return;
  root.textContent="";
- var days=weekDays(studyWeek),today=dkey(new Date());
+ var days=weekDays(studyWeek).map(function(d){ return {key:dkey(d),name:DAYS[d.getDay()]}; }),today=dkey(new Date());
  // week nav
  var hd=el("div","wkhd"),pv=el("button","ghost","? önceki hafta"),nx=el("button","ghost","Sonraki hafta ?"),wb=el("button","add","Hafta se?");
  pv.onclick=function(){studyWeek--;renderDersPlan()};nx.onclick=function(){studyWeek++;renderDersPlan()};wb.onclick=function(){ if(typeof openWeeks==='function') openWeeks(); };
@@ -1703,42 +1704,40 @@ function renderDersPlan(){
  renderSchedulePlanner(root,days);
 }
 function renderPlanlayici(){
- hideTMenu();
- var root=document.getElementById("planlayici");root.textContent="";
- var seg=el("div","planseg"),bd=el("button",null,"Dersler"),bg=el("button",null,"Günler"),bs=el("button",null,"Çalışma saatleri");
- bd.setAttribute("aria-pressed",planMode==="dersler"?"true":"false");bg.setAttribute("aria-pressed",planMode==="gunler"?"true":"false");bs.setAttribute("aria-pressed",planMode==="saatler"?"true":"false");
- bd.onclick=function(){planMode="dersler";renderPlanlayici()};bg.onclick=function(){planMode="gunler";renderPlanlayici()};bs.onclick=function(){planMode="saatler";renderPlanlayici()};
- seg.append(bd,bg,bs);root.append(seg);
- var days=weekDays(studyWeek),keys=days.map(function(d){return d.key}),today=dkey(new Date());
- var hd=el("div","wkhd"),pv=el("button","ghost","‹ Önceki hafta"),nx=el("button","ghost","Sonraki hafta ›"),wb=el("button","add","Hafta seç");
-  pv.id="weekPrev";nx.id="weekNext";
- pv.onclick=function(){studyWeek--;renderPlanlayici()};nx.onclick=function(){studyWeek++;renderPlanlayici()};wb.onclick=openWeeks;
- hd.append(pv,wb,el("b",null,fmtDate(days[0].key)+" – "+fmtDate(days[6].key)),nx);
- if(studyWeek!==0){var bw=el("button","ghost","Bu hafta");bw.onclick=function(){studyWeek=0;renderPlanlayici()};hd.append(bw)}
- var rpBtn=el("button","add report-open-btn","📊 Rapor");rpBtn.id="planReportBtn";rpBtn.title="Günlük çalışma saati raporu ekle";rpBtn.onclick=function(){openReportModal()};
- hd.append(rpBtn);
- hd.append(bulkTools("plan"));
- root.append(hd);
- if(planMode==="saatler"){renderSchedulePlanner(root,days);return}
- if(planMode==="dersler"){renderDersler(root,days,keys);renderHeatmap(root);return}
+ var root=document.getElementById("planlayici"); if(!root) return; root.textContent="";
+ var seg=el("div","planseg"), bd=el("button",null,"Dersler"), bg=el("button",null,"G\u00fcnler"), bs=el("button",null,"\u00c7al\u0131\u015fma saatleri");
+ bd.type="button"; bg.type="button"; bs.type="button";
+ bd.setAttribute("aria-pressed",planMode==="dersler"?"true":"false"); bg.setAttribute("aria-pressed",planMode==="gunler"?"true":"false"); bs.setAttribute("aria-pressed",planMode==="saatler"?"true":"false");
+ bd.onclick=function(){ planMode="dersler"; renderPlanlayici(); }; bg.onclick=function(){ planMode="gunler"; renderPlanlayici(); }; bs.onclick=function(){ planMode="saatler"; renderPlanlayici(); };
+ seg.append(bd,bg,bs); root.append(seg);
+ var days=weekDays(studyWeek).map(function(d){ return {key:dkey(d),name:DAYS[d.getDay()]}; }), keys=days.map(function(d){return d.key;}), today=dkey(new Date());
+ var hd=el("div","wkhd"), pv=el("button","ghost","\u2039 \u00d6nceki hafta"), nx=el("button","ghost","Sonraki hafta \u203a"), wb=el("button","add","Hafta se\u00e7");
+ pv.type="button"; nx.type="button"; wb.type="button"; pv.id="weekPrev"; nx.id="weekNext";
+ pv.onclick=function(){ studyWeek--; renderPlanlayici(); }; nx.onclick=function(){ studyWeek++; renderPlanlayici(); }; wb.onclick=function(){ if(typeof openWeeks==="function") openWeeks(); };
+ hd.append(pv,wb,el("b",null,fmtDate(days[0].key)+" \u2013 "+fmtDate(days[6].key)),nx);
+ if(studyWeek!==0){ var bw=el("button","ghost","Bu hafta"); bw.type="button"; bw.onclick=function(){ studyWeek=0; renderPlanlayici(); }; hd.append(bw); }
+ var rpBtn=el("button","add report-open-btn","\uD83D\uDCCA Rapor"); rpBtn.id="planReportBtn"; rpBtn.type="button"; rpBtn.title="G\u00fcnl\u00fck \u00e7al\u0131\u015fma saati raporu ekle"; rpBtn.onclick=function(){ if(typeof openReportModal==="function") openReportModal(); };
+ hd.append(rpBtn); root.append(hd);
+ if(planMode==="saatler"){ try{ renderSchedulePlanner(root,days); }catch(e){} return; }
+ if(planMode==="dersler"){ try{ renderDersler(root,days,keys); }catch(e){} try{ renderHeatmap(root); }catch(e){} return; }
+ var study=(S && Array.isArray(S.study))?S.study:[];
  days.forEach(function(d){
-  var card=el("div","day"+(d.key===today?" today":"")),h=el("div","dayhd"),l=el("div");card.dataset.day=d.key;
-  l.append(el("b",null,d.name),el("small",null," · "+fmtDate(d.key)));
-  var items=S.study.filter(function(t){return !t.bank&&t.day===d.key&&!t.done});
-  var add=el("button","dayadd","+ Konu ekle");add.onclick=function(){openTopic(d.key)};
-  h.append(l);
-  if(bulkActive("plan"))h.append(bulkSelectBtn(items.map(function(t){return t.id}),"Bu günün tüm konularını seç"));
-  h.append(add);card.append(h);
-  if(!items.length)card.append(el("p","dayempty","Henüz konu eklenmedi."));
-  else items.forEach(function(t){card.append(topicRow(t,false))});
-  root.append(card)});
- var done=S.study.filter(function(t){return !t.bank&&keys.indexOf(t.day)>-1&&t.done}),dp=el("div","panel compl");
- if(bulkActive("plan")){var chd=el("div","subhd");chd.append(el("h2",null,"Tamamlandı ("+done.length+")"),bulkSelectBtn(done.map(function(t){return t.id}),"Bu haftaki tamamlananları seç"));dp.append(chd)}
- else dp.append(el("h2",null,"Tamamlandı ("+done.length+")"));
- if(!done.length)dp.append(el("p","empty","Bu hafta tamamlanan konu yok."));
- else done.forEach(function(t){dp.append(topicRow(t,true))});
- root.append(dp);renderHeatmap(root)}
-/* ---------- İlerleme ---------- */
+  var card=el("div","day"+(d.key===today?" today":"")), h=el("div","dayhd"), l=el("div"); card.dataset.day=d.key;
+  l.append(el("b",null,d.name), el("small",null," \u00b7 "+fmtDate(d.key)));
+  var items=study.filter(function(t){ return t && !t.bank && t.day===d.key && !t.done; });
+  var add=el("button","dayadd","+ Konu ekle"); add.type="button"; add.onclick=function(){ if(typeof openTopic==="function") openTopic(d.key); };
+  h.append(l,add); card.append(h);
+  if(!items.length) card.append(el("p","dayempty","Hen\u00fcz konu eklenmedi."));
+  else items.forEach(function(t){ try{ card.append(topicRow(t,false)); }catch(e){} });
+  root.append(card);
+ });
+ var done=study.filter(function(t){ return t && !t.bank && keys.indexOf(t.day)>-1 && t.done; }), dp=el("div","panel compl");
+ dp.append(el("h2",null,"Tamamlananlar"), el("p","empty",done.length?String(done.length)+" konu tamamland\u0131.":"Hen\u00fcz tamamlanan konu yok."));
+ done.forEach(function(t){ try{ dp.append(topicRow(t,true)); }catch(e){} });
+ root.append(dp); try{ renderHeatmap(root); }catch(e){}
+}
+
+
 function ilerArt(s){
   var g='style="position:absolute;right:10px;bottom:6px;width:74px;height:74px;opacity:.16"';
   var p={
@@ -2838,12 +2837,44 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventLi
 }
 
 
-function openMenu(){ try{ if(typeof dr!=="undefined"&&dr) dr.hidden=false; if(typeof ov!=="undefined"&&ov) ov.hidden=false; if(typeof bg!=="undefined"&&bg) bg.setAttribute("aria-expanded","true"); }catch(e){} }
+function openMenu(){ try{ var dr=document.getElementById("drawer"),ov=document.getElementById("ov"),bg=document.getElementById("bg"); if(dr)dr.hidden=false; if(ov)ov.hidden=false; if(bg)bg.setAttribute("aria-expanded","true"); }catch(e){} }
+
+
+function setTopicDone(t,on){
+ try{
+  if(!t) return;
+  t.done=!!on; t.ts=Date.now();
+  if(on){ if(t.source&&(!S.study||[]).some(function(x){return x.source===t.source})){} }
+  if(typeof save==="function") save();
+  if(typeof renderPlanlayici==="function") renderPlanlayici();
+  if(typeof renderIlerleme==="function") renderIlerleme();
+  if(typeof renderHome==="function") renderHome();
+ }catch(e){}
+}
+function finishTopic(t){
+ try{ var on=!t.done; if(typeof setTopicDone==="function") setTopicDone(t,on); else { t.done=on; if(typeof save==="function")save(); if(typeof renderPlanlayici==="function")renderPlanlayici(); } }catch(e){}
+}
+function topicRow(t,done,opt){
+ opt=opt||{};
+ var r=el("div","trow"+(done?" tdone":""));
+ if(!t) return r;
+ var c=el("button","tchk"+(done?" on":""),done?"\u2713":"");
+ c.type="button"; c.setAttribute("aria-pressed",done?"true":"false"); c.setAttribute("aria-label",done?"Tamamlanmadan geri al":"Tamamland\u0131 olarak i\u015faretle");
+ c.onclick=function(ev){ if(ev)ev.stopPropagation(); if(typeof finishTopic==="function") finishTopic(t); };
+ var info=el("div","tinfo"), tp=el("span","ttopic",t.topic||"");
+ if(t.repeat) tp.append(el("span","tmark"," (T)"));
+ info.append(el("span","ttag",(opt.dayLabel?opt.dayLabel+" \u00b7 ":"")+((t.exam||"")+" "+(t.subject||"")).trim()), tp);
+ var del=el("button","tdel","\u00d7"); del.type="button"; del.setAttribute("aria-label","Konuyu sil"); del.title="Sil";
+ del.onclick=function(ev){ if(ev)ev.stopPropagation(); if(!confirm("Konu silinsin mi?")) return; if(Array.isArray(S.study)) S.study=S.study.filter(function(x){return x.id!==t.id;}); if(typeof save==="function")save(); if(typeof renderPlanlayici==="function")renderPlanlayici(); };
+ r.append(c,info,del); return r;
+}
+
+function hideTMenu(){ try{ var m=document.getElementById("tmenu"); if(m)m.hidden=true; }catch(e){} }
 /* --- safe navigation restore --- */
 var VTITLE={home:"Ana Sayfa",arkadaslar:"Arkadaşlar",fx:"Döviz ve altın",feedback:"Yorum yap",inbox:"Yorumlar",planlayici:"Planlayıcı",gunlukplan:"Günlük Plan",dersplan:"Çalışma Saatleri",ilerleme:"İlerleme",kayipsorular:"Kayıp Sorular",das:"D.A.S",ayarlar:"Ayarlar"};
 function disRst(){ try{ if(typeof rs!=="undefined" && rs){ if(typeof twoStep!=="function" || !rs._twoStepBound){ /* safe noop */ } } }catch(e){} }
 function bulkReset(){ try{ /* noop safe */ }catch(e){} }
-function closeMenu(){ try{ if(typeof dr!=="undefined" && dr) dr.hidden=true; if(typeof ov!=="undefined" && ov) ov.hidden=true; if(typeof bg!=="undefined" && bg) bg.setAttribute("aria-expanded","false"); }catch(e){} }
+function closeMenu(){ try{ var dr=document.getElementById("drawer"),ov=document.getElementById("ov"),bg=document.getElementById("bg"); if(dr)dr.hidden=true; if(ov)ov.hidden=true; if(bg)bg.setAttribute("aria-expanded","false"); }catch(e){} }
 function applyIconSet(){ try{ /* noop */ }catch(e){} }
 function updSettings(){ try{ if(typeof applyPrefs==="function") applyPrefs(); if(typeof applyIconSet==="function") applyIconSet(); }catch(e){} }
 function renderGunlukPlan(){ try{ if(typeof renderDersPlan==="function") return renderDersPlan(); }catch(e){} }
@@ -2871,6 +2902,12 @@ function go(v){
 document.getElementById("bg").onclick=openMenu;
 if(document.getElementById("dc")) document.getElementById("dc").onclick=closeMenu;
 if(document.getElementById("ov")) document.getElementById("ov").onclick=closeMenu;
+
+
+document.querySelectorAll(".mi[data-v]").forEach(function(b){
+ if(b._menuBound) return; b._menuBound=true;
+ b.addEventListener("click", function(){ var v=b.dataset.v||"home"; if(v==="summary"&&typeof resetSm==="function") resetSm(); if(typeof go==="function") go(v); });
+});
 
 boot();
 })();
