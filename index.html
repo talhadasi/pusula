@@ -571,7 +571,12 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 .sched-block span{display:block;font-size:11px;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sched-block.preview{opacity:.55;outline:2px dashed rgba(255,255,255,.8);pointer-events:none}
 .sched-block.dragging{opacity:.72;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.sched-block.selected{outline:2px solid #fff;box-shadow:0 0 0 2px var(--acc),0 8px 20px rgba(0,0,0,.25);z-index:2}
 .sched-edit-hint{font-size:12px;color:var(--muted)}
+.sched-colors{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.sched-color{width:28px;height:28px;border-radius:999px;border:2px solid transparent;cursor:pointer;padding:0}
+.sched-color[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--panel) inset}
+.sched-color.custom{display:inline-flex;align-items:center;justify-content:center;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:12px;width:auto;padding:0 10px}
 .sched-empty{padding:12px;color:var(--muted);font-size:13px}
 @media (max-width:700px){.sched-grid{grid-template-columns:52px repeat(7,minmax(96px,1fr));min-width:760px}.sched-time{font-size:10px}}
 </style>
@@ -635,7 +640,7 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 <div id="sharePwBox" hidden><div class="stack"><input id="sharePw" type="password" maxlength="72" autocomplete="new-password" placeholder="Paylaşım şifresi (en az 6 karakter)" aria-label="Paylaşım şifresi"><input id="sharePw2" type="password" maxlength="72" autocomplete="new-password" placeholder="Şifreyi tekrar yaz" aria-label="Paylaşım şifresi tekrar"></div><div class="row"><button type="button" class="add" id="shareSet">Şifreyi kaydet ve aç</button></div></div>
 <p class="note" id="shareMsg" role="alert"></p></div>
 <div class="panel"><h2>Hesap</h2><p class="empty" id="setwho"></p><div class="row"><button class="ghost" id="chpw">Şifre değiştir</button><button class="ghost" id="lo">Çıkış yap</button><button class="ghost danger" id="da">Hesabı sil</button></div></div>
-<div class="panel"><h2>Veriler</h2><div class="row"><button class="ghost" id="bkp">Yedek al (.json)</button><button class="ghost" id="bkpr">Yedekten geri yükle</button></div><div class="row"><button class="ghost" id="imp">CSV'den içe aktar</button><button class="ghost" id="exp">CSV'yi dışa aktar</button><button class="ghost danger" id="rsa">Tüm verileri sıfırla</button></div><p class="note">JSON yedeği tüm verilerini ve tema ayarını tek dosyada saklar. CSV ise okunabilir tablo yedeğidir. <b>Sürüm: v17</b></p></div>
+<div class="panel"><h2>Veriler</h2><div class="row"><button class="ghost" id="bkp">Yedek al (.json)</button><button class="ghost" id="bkpr">Yedekten geri yükle</button></div><div class="row"><button class="ghost" id="imp">CSV'den içe aktar</button><button class="ghost" id="exp">CSV'yi dışa aktar</button><button class="ghost danger" id="rsa">Tüm verileri sıfırla</button></div><p class="note">JSON yedeği tüm verilerini ve tema ayarını tek dosyada saklar. CSV ise okunabilir tablo yedeğidir. <b>S?r?S?r?S?r?m: v19</b></p></div>
 </section>
 <div class="modal" id="pinm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Şifre"><h2>Şifre</h2><input id="pint" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Şifre" aria-label="Şifre"><p class="note" id="pins"></p><div class="row"><button class="add" id="pinok">Aç</button><button class="ghost" id="pinx">Vazgeç</button></div></div></div>
 <form name="yorum" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="yorum"><input name="name"><textarea name="message"></textarea><input name="bot-field"></form>
@@ -648,7 +653,16 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 <div class="modal" id="homem" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Ana ekranı düzenle"><h2>Ana ekranı düzenle</h2><p class="empty" style="margin:0">Kartların sırasını ve görünürlüğünü değiştir. Önizleme açılır.</p><div id="homeLayout" class="home-layout"></div><div class="row" style="margin-top:10px"><button class="ghost" id="homeLayoutReset" type="button">Varsayılan düzen</button></div><div class="home-preview-wrap"><div class="subhd"><b>Şu anki ana ekran görünümü</b><small>Birebir önizleme</small></div><div id="homePreview" class="home-preview"></div></div><div class="row" style="margin-top:12px"><button class="ghost" id="homeLayoutDone" type="button">Bitti</button></div></div></div>
 <div class="modal" id="reportm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Çalışma raporu ekle"><h2>Çalışma raporu ekle</h2><p class="empty" style="margin:0">Tarih seç ve o gün kaç saat çalıştığını yaz (virgüllü olabilir, örn. 6,5).</p><div class="stack"><label>Tarih<input id="reportDate" type="date" aria-label="Tarih"></label><label>Saat<input id="reportHours" type="text" inputmode="decimal" placeholder="örn. 6,5" aria-label="Çalışma saati" maxlength="8"></label></div><p class="note" id="reportMsg" role="alert"></p><div class="row"><button class="add" id="reportSave">Kaydet</button><button class="ghost" id="reportCancel">Vazgeç</button></div></div></div>
 
-<div class="modal" id="schedulem" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Çalışma bloğu"><h2 id="schTitle">Çalışma bloğu</h2><p class="empty" style="margin:0">Bloğun adını, rengini ve saat aralığını düzenle. Dakikalar 15’in katına yuvarlanır.</p><div class="stack"><label>Ad<input id="schName" type="text" maxlength="60" placeholder="Örn. Matematik çalışması"></label><label>Renk<input id="schColor" type="color" value="#4f8cff"></label><div class="row"><label style="flex:1">Başlangıç<input id="schStart" type="time" step="900"></label><label style="flex:1">Bitiş<input id="schEnd" type="time" step="900"></label></div></div><p class="note" id="schMsg"></p><div class="row"><button id="schSave">Kaydet</button><button class="ghost danger" id="schDelete" type="button">Sil</button><button class="ghost" id="schCancel" type="button">Vazgeç</button></div></div></div>
+<div class="modal" <div class="modal" id="schedulem" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Çalışma bloğu"><h2 id="schTitle">Çalışma bloğu</h2><p class="empty" style="margin:0">Bloğun adını, rengini ve saat aralığını düzenle. Dakikalar 15’in katına yuvarlanır.</p><div class="stack"><label>Ad<input id="schName" type="text" maxlength="60" placeholder="?rn. Matematik Çalışmas?"></label><label>Renk<div class="sched-colors" id="schColors">
+<button type="button" class="sched-color" data-color="#4f8cff" style="background:#4f8cff" aria-label="Mavi"></button>
+<button type="button" class="sched-color" data-color="#22c55e" style="background:#22c55e" aria-label="Ye?il"></button>
+<button type="button" class="sched-color" data-color="#f59e0b" style="background:#f59e0b" aria-label="Turuncu"></button>
+<button type="button" class="sched-color" data-color="#ef4444" style="background:#ef4444" aria-label="K?rm?z?"></button>
+<button type="button" class="sched-color" data-color="#8b5cf6" style="background:#8b5cf6" aria-label="Mor"></button>
+<button type="button" class="sched-color" data-color="#14b8a6" style="background:#14b8a6" aria-label="Turkuaz"></button>
+<button type="button" class="sched-color" data-color="#64748b" style="background:#64748b" aria-label="Gri"></button>
+<label class="sched-color custom" title="?zel renk">?zel<input id="schColor" type="color" value="#4f8cff" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+</div></label><div class="row"><label style="flex:1">Başlangıç<input id="schStart" type="time" step="900"></label><label style="flex:1">Bitiş<input id="schEnd" type="time" step="900"></label></div></div><p class="note" id="schMsg"></p><div class="row"><button id="schSave">Kaydet</button><button class="ghost danger" id="schDelete" type="button">Sil</button><button class="ghost" id="schCancel" type="button">Vazgeç</button></div></div></div>
 <div class="modal" id="dasm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Yeni deneme"><h2 id="dasm-title">Yeni deneme</h2><p class="note" id="dasm-cat" style="margin:0"></p><div class="das-form"><div class="das-side"><label>Yayın Adı<input id="das-pub" autocomplete="off" maxlength="60" placeholder="örn. Deneme 1"></label><label>Sınav Süresi (dk)<input id="das-dur" type="number" min="1" max="600" placeholder="örn. 135"></label><p class="note" style="margin:0">Boş kutusuna dokunmadıysan kalan soru sayısı otomatik yazılır. Net = Doğru − Yanlış / 4.</p></div><div id="das-subjects"></div></div><p class="note" id="das-msg" role="alert"></p><div class="row"><button class="add" id="das-save">Kaydet</button><button class="ghost" id="das-cancel">Vazgeç</button><button class="ghost" id="das-close" style="margin-left:auto">Kapat</button></div></div></div>
 <div class="modal" id="bulkm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Toplu işlemler"><h2 id="bulkTitle">Toplu işlemler</h2><p class="empty" id="bulkDesc" style="margin:0"></p><div class="bulkacts" id="bulkBody"></div><p class="note" id="bulkMsg" role="alert"></p><div class="row"><button class="ghost" id="bulkClose">Kapat</button></div></div></div>
 <div class="modal" id="repeatm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Tekrar günleri"><h2>Tekrar Günleri Planlansın Mı?</h2><p class="empty" id="repeatdesc" style="margin:0"></p><p class="note" style="margin-top:6px">Planla dersen aynı konu 1 gün, 1 hafta, 1 ay ve 3 ay sonrasına `(T)` olarak eklenir.</p><div class="row rptrow"><button class="rno" id="rno">Hayır</button><button class="rplan" id="rplan">Planla</button></div></div></div>
@@ -661,7 +675,7 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 <small class="note" id="pmsg" style="display:block;margin-bottom:2px"></small><small class="note" id="psync" style="display:block;margin-bottom:6px"></small><input type="file" id="avfi" accept="image/*" hidden>
 <button class="mi" data-v="home"><span class="mi-ic" aria-hidden="true">🏠</span><span>Ana Sayfa</span></button>
 <div class="mi mi-label" id="dersm" aria-expanded="true" aria-controls="derssub"><span class="mi-ic" aria-hidden="true">📚</span><span>Ders</span></div>
-<div class="ders-sub" id="derssub"><button class="mi sub" data-v="planlayici"><span class="mi-ic" aria-hidden="true">🗓️</span><span>Planlayıcı</span></button><div class="ders-sub2"><button class="mi sub2" data-v="gunlukplan"><span class="mi-ic" aria-hidden="true">📝</span><span>Günlük Plan</span></button><button class="mi sub2" data-v="dersplan"><span class="mi-ic" aria-hidden="true">?</span><span>?al??ma Saatleri</span></button></div><button class="mi sub" data-v="ilerleme"><span class="mi-ic" aria-hidden="true">📈</span><span>İlerleme</span></button><button class="mi sub" data-v="das"><span class="mi-ic" aria-hidden="true">🎯</span><span>D.A.S</span></button></div>
+<div class="ders-sub" id="derssub"><button class="mi sub" data-v="planlayici"><span class="mi-ic" aria-hidden="true">🗓️</span><span>Planlayıcı</span></button><div class="ders-sub2"><button class="mi sub2" data-v="gunlukplan"><span class="mi-ic" aria-hidden="true">📝</span><span>Günlük Plan</span></button><button class="mi sub2" data-v="dersplan"><span class="mi-ic" aria-hidden="true">?</span><span>Çalışma Saatleri</span></button></div><button class="mi sub" data-v="ilerleme"><span class="mi-ic" aria-hidden="true">📈</span><span>İlerleme</span></button><button class="mi sub" data-v="das"><span class="mi-ic" aria-hidden="true">🎯</span><span>D.A.S</span></button></div>
 <button class="mi" data-v="arkadaslar"><span class="mi-ic" aria-hidden="true">👥</span><span>Arkadaşlar</span><span class="fr-badge" id="sohbetBadge" hidden></span></button>
 <button class="mi" data-v="fx"><span class="mi-ic" aria-hidden="true">💱</span><span>Döviz ve altın</span></button>
 <button class="mi" data-v="feedback"><span class="mi-ic" aria-hidden="true">💬</span><span>Yorum yap</span></button>
@@ -1403,11 +1417,12 @@ function parseHoursInput(v){
  return isFinite(n)?n:NaN;
 }
 
-/* ---------- ?al??ma plan? (takvim) ---------- */
+/* ---------- Çalışma planı (takvim) ---------- */
 var schEditId="";
 var schDraft=null;
 var schDrag=null;
 var schMode=false;
+var schSelId="";
 function schSnap(min){return Math.max(0,Math.min(1440,Math.round(min/15)*15));}
 function schFloor(min){return Math.max(0,Math.min(1425,Math.floor(min/15)*15));}
 function schNearest(min){return Math.max(0,Math.min(1440,Math.round(min/15)*15));}
@@ -1423,7 +1438,9 @@ function openScheduleModal(draft, editId){
  var en = b?b.end:(draft?draft.endMin:600);
  if(schTitle) schTitle.textContent = editId ? "Bloğu düzenle" : "Çalışma bloğu";
  if(schName) schName.value = b?(b.title||""):"";
- if(schColor) schColor.value = (b&&/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(b.color))?b.color:"#4f8cff";
+ var _c=(b&&/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(b.color))?b.color:"#4f8cff";
+ if(schColor) schColor.value = _c;
+ if(typeof schSetColor==='function') schSetColor(_c);
  if(schStart) schStart.value = schTimeStr(st);
  if(schEnd) schEnd.value = schTimeStr(Math.min(1440,en));
  if(schMsg) schMsg.textContent = "";
@@ -1433,12 +1450,12 @@ function openScheduleModal(draft, editId){
 }
 function closeScheduleModal(){ schEditId=""; schDraft=null; if(schedulem){schedulem.classList.remove("show"); schedulem.hidden=true;} }
 function saveScheduleModal(){
- var title=((schName&&schName.value)||"").trim().slice(0,60) || "?al??ma";
+ var title=((schName&&schName.value)||"").trim().slice(0,60) || "Çalışma";
  var color=((schColor&&schColor.value)||"#4f8cff").trim();
  var st=schNormTimeInput(schStart?schStart.value:"");
  var en=schNormTimeInput(schEnd?schEnd.value:"");
  if(!isFinite(st)||!isFinite(en)){ if(schMsg)schMsg.textContent="Saatleri seç."; return; }
- if(en<=st){ if(schMsg)schMsg.textContent="Biti?, bağlang??tan sonra olmal?."; return; }
+ if(en<=st){ if(schMsg)schMsg.textContent="Bitiş, başlangıçtan sonra olmalı."; return; }
  var b = schEditId ? schById(schEditId) : null;
  if(b){
    b.title=title; b.color=color; b.start=st; b.end=en; b.ts=Date.now();
@@ -1447,13 +1464,14 @@ function saveScheduleModal(){
    if(!Array.isArray(S.schedule)) S.schedule=[];
    S.schedule.push({id:uid(),date:schDraft.date,start:st,end:en,title:title,color:color,note:"",ts:Date.now()});
  }
- save(); closeScheduleModal(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent = (schEditId?"Blok g?ncellendi.":"Blok eklendi.");
+ save(); var _id = schEditId || (S.schedule[S.schedule.length-1]&&S.schedule[S.schedule.length-1].id) || ""; closeScheduleModal(); if(_id) schSelId=_id; if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent = (_id?"Blok kaydedildi.":"Blok eklendi.");
 }
 function deleteScheduleModal(){
- if(!schEditId) return;
- if(!confirm("Bu Çalışma bloğu silinsin mi?")) return;
- S.schedule=(S.schedule||[]).filter(function(x){return x.id!==schEditId;});
- save(); closeScheduleModal(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent="Blok silindi.";
+ var id = schEditId || schSelId || "";
+ if(!id){ if(schMsg) schMsg.textContent="Silinecek blok bulunamad?."; return; }
+ if(!confirm("Bu ?al??ma blo?u silinsin mi?")) return;
+ S.schedule=(S.schedule||[]).filter(function(x){return x.id!==id;});
+ save(); schSelId=""; schEditId=""; closeScheduleModal(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent="Blok silindi.";
 }
 function schMinuteFromPointer(dayEl, clientY){
  var r=dayEl.getBoundingClientRect();
@@ -1464,16 +1482,16 @@ function schMinuteFromPointer(dayEl, clientY){
 function schRenderBlock(dayEl, b){
  var top=(b.start/1440)*100;
  var h=((Math.max(b.end,b.start+15)-b.start)/1440)*100;
- var elb=el("div","sched-block");
+ var elb=el("div","sched-block"+(schSelId===b.id?" selected":""));
  elb.style.top="calc("+top+"% + 1px)";
  elb.style.height="calc("+h+"% - 2px)";
  elb.style.background=b.color||"#4f8cff";
  elb.dataset.id=b.id;
- elb.append(el("b",null,b.title||"?al??ma"));
+ elb.append(el("b",null,b.title||"Çalışma"));));
  elb.append(el("span",null,schTimeStr(b.start)+" - "+schTimeStr(b.end)));
- elb.title=(b.title||"?al??ma")+" ? "+schTimeStr(b.start)+"-"+schTimeStr(b.end);
- elb.addEventListener('click', function(ev){ if(schMode){ ev.preventDefault(); ev.stopPropagation(); openScheduleModal(null,b.id);} });
- elb.addEventListener('pointerdown', function(ev){ schStartDrag(ev, b, dayEl); });
+ elb.title=(b.title||"Çalışma")+" ? "+schTimeStr(b.start)+"-"+schTimeStr(b.end);+" ? "+schTimeStr(b.start)+"-"+schTimeStr(b.end);
+ elb.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); schSelId=b.id; renderDersPlanOrPlanner(); });
+ elb.addEventListener('pointerdown', function(ev){ schSelId=b.id; schStartDrag(ev, b, dayEl); });
  dayEl.appendChild(elb);
  return elb;
 }
@@ -1487,10 +1505,9 @@ function schShowPreview(dayEl, startMin, endMin){
  elb.style.pointerEvents='none';
 }
 function schStartDrag(ev, b, dayEl){
- if(!schMode) return;
  if(ev.button!==undefined && ev.button!==0) return;
  ev.preventDefault(); ev.stopPropagation();
- var originStart=b.start, originEnd=b.end;
+ var originStart=b.start, originEnd=b.end, originDate=b.date;
  var grabMin = schMinuteFromPointer(dayEl, ev.clientY);
  var offset = originStart - schSnap(grabMin);
  var mode = 'move';
@@ -1501,6 +1518,8 @@ function schStartDrag(ev, b, dayEl){
  var pointerId=ev.pointerId;
  var targetEl = ev.currentTarget;
  var startX=ev.clientX, startY=ev.clientY;
+ var curDayEl = dayEl;
+ var curDate = b.date;
  function begin(){
    active=true; targetEl.classList.add('dragging');
    try{ targetEl.setPointerCapture(pointerId);}catch(e){}
@@ -1513,7 +1532,16 @@ function schStartDrag(ev, b, dayEl){
      return;
    }
    if(e.cancelable) e.preventDefault();
-   var m = schMinuteFromPointer(dayEl, e.clientY);
+   if(mode==='move'){
+     var elUnder = document.elementFromPoint(e.clientX, e.clientY);
+     var col = elUnder && elUnder.closest ? elUnder.closest('.sched-col') : null;
+     if(col && col.dataset && col.dataset.date){
+       curDayEl = col;
+       curDate = col.dataset.date;
+       if(targetEl.parentNode !== col){ col.appendChild(targetEl); }
+     }
+   }
+   var m = schMinuteFromPointer(curDayEl, e.clientY);
    var ns=originStart, ne=originEnd;
    if(mode==='move'){
      var dur = originEnd-originStart;
@@ -1532,15 +1560,15 @@ function schStartDrag(ev, b, dayEl){
    targetEl.style.top = "calc("+(ns/1440*100)+"% + 1px)";
    targetEl.style.height = "calc("+((ne-ns)/1440*100)+"% - 2px)";
    var sp=targetEl.querySelector('span'); if(sp) sp.textContent = schTimeStr(ns)+" - "+schTimeStr(ne);
-   targetEl._schNext = {start:ns,end:ne};
+   targetEl._schNext = {start:ns,end:ne,date:curDate};
  }
  function onUp(e){
    if(holdTimer){clearTimeout(holdTimer); holdTimer=null;}
    if(!active){ cleanup(); return; }
    var next = targetEl._schNext;
    cleanup();
-   if(next && (next.start!==originStart || next.end!==originEnd)){
-     b.start=next.start; b.end=next.end; b.ts=Date.now(); save(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent='Blok g?ncellendi.';
+   if(next && (next.start!==originStart || next.end!==originEnd || (next.date||originDate)!==originDate)){
+     b.start=next.start; b.end=next.end; b.date=next.date || originDate; b.ts=Date.now(); save(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent='Blok g?ncellendi.';
    } else {
      if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici();}
    }
@@ -1602,10 +1630,13 @@ function schStartCreate(ev, dayEl, date){
 function renderSchedulePlanner(root, days){
  var wrap=el('div','panel sched-wrap');
  var head=el('div','sched-head');
- var left=el('div'); left.append(el('h2',null,'Çalışma saatleri'), el('div','sched-edit-hint', schMode ? 'Düzenleme açık: bloğa tıkla düzenle, basılı tutup taşı.' : 'Takvimden saat aralığını sürükleyerek blok ekle. (15 dk adım)'));
+ var left=el('div'); left.append(el('h2',null,'Çalışma saatleri'), el('div','sched-edit-hint'saatleri'), el('div','sched-edit-hint', schMode ? 'Düzenleme açık: bloğa tıkla düzenle, basılı tutup taşı.' : 'Takvimden saat aralığını s?r?kleyerek blok ekle. (15 dk ad?m)'));
  var actions=el('div','sched-actions');
- var editBtn=el('button', schMode?'add':'ghost', schMode?'D\u00fczenleme a\u00e7\u0131k':'D\u00fczenle');
- editBtn.onclick=function(){ schMode=!schMode; if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici();} };
+  var editBtn=el('button','ghost','Düzenle');
+ editBtn.onclick=function(){
+   if(schSelId && schById(schSelId)){ openScheduleModal(null, schSelId); }
+   else { nn.textContent='Düzenlemek i?in ?nce bir blo?a t?kla.'; setTimeout(function(){ if(nn.textContent==='Düzenlemek i?in ?nce bir blo?a t?kla.') nn.textContent=''; }, 1800); }
+ };
  actions.append(editBtn);
  head.append(left,actions); wrap.append(head);
 
@@ -1767,9 +1798,9 @@ function homeBlock(id){
  if(id==="report") return renderReportChart();
  if(id==="links"){
   var g=el("div","homegrid");
-  [["planlayici","📋","Ders Planlayıcı","Haftalık konu planın","var(--wk)"],
-   ["das","📊","D.A.S","Deneme analizleri","var(--done)"]]
-   .forEach(function(x){var b=el("button","homecard");b.style.setProperty("--hc",x[4]);b.append(el("span",null,x[1]),el("b",null,x[2]),el("small",null,x[3]));b.onclick=function(){go(x[0])};g.append(b)});
+  [["planlayici","??","Ders Planlay?c?","Haftal?k konu plan?n","var(--wk)","plan"],
+   ["das","??","D.A.S","Deneme analizleri","var(--done)","das"]]
+   .forEach(function(x){var b=el("button","homecard");b.style.setProperty("--hc",x[4]);var ic=el("span","homecard-ic");if(PREFS.iconSet==="line"&&LINE_ICONS[x[5]]){ic.innerHTML=LINE_ICONS[x[5]]}else{ic.textContent=x[1]} b.append(ic,el("b",null,x[2]),el("small",null,x[3]));b.onclick=function(){go(x[0])};g.append(b)});
   return g;
  }
  return null;
@@ -1952,6 +1983,12 @@ if(reportm) reportm.addEventListener("click",function(e){if(e.target===reportm)c
 
 function schNormField(inp){ if(!inp) return; inp.addEventListener("change", function(){ var m=schNormTimeInput(inp.value); if(isFinite(m)) inp.value=schTimeStr(m); }); }
 schNormField(schStart); schNormField(schEnd);
+function schSetColor(c){
+  if(schColor) schColor.value=c;
+  document.querySelectorAll('#schColors .sched-color[data-color]').forEach(function(btn){ btn.setAttribute('aria-pressed', (btn.dataset.color||'').toLowerCase()===String(c||'').toLowerCase() ? 'true':'false'); });
+}
+document.querySelectorAll('#schColors .sched-color[data-color]').forEach(function(btn){ btn.addEventListener('click', function(){ schSetColor(btn.dataset.color||'#4f8cff'); }); });
+if(schColor) schColor.addEventListener('input', function(){ schSetColor(schColor.value); });
 if(schSave) schSave.onclick=saveScheduleModal;
 if(schDelete) schDelete.onclick=deleteScheduleModal;
 if(schCancel) schCancel.onclick=closeScheduleModal;
@@ -2001,7 +2038,7 @@ function applyBgPattern(){
  var p=PREFS.bgPattern||"none";
  document.body.classList.remove("pattern-dots","pattern-grid","pattern-wave");
  if(p!=="none")document.body.classList.add("pattern-"+p)}
-var LINE_ICONS={home:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z'/></svg>",ders:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/><path d='M6.5 2H20v20H6.5A2.5 2.5 0 0 0 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/></svg>",plan:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/></svg>",iler:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 3v18h18'/><path d='M7 14l4-4 4 4 5-5'/></svg>",das:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 6v6l4 2'/></svg>",note:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M5 3h11l3 3v15H5z'/><path d='M9 8h7M9 12h7M9 16h5'/></svg>",ark:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/></svg>",fx:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/></svg>",chat:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>",pin:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>",set:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.36.36.88.56 1.4.56H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'/></svg>"};
+var LINE_ICONS={home:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z'/></svg>",ders:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/><path d='M6.5 2H20v20H6.5A2.5 2.5 0 0 0 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/></svg>",plan:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/></svg>",iler:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 3v18h18'/><path d='M7 14l4-4 4 4 5-5'/></svg>",das:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 6v6l4 2'/></svg>",sched:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 3'/></svg>",note:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M5 3h11l3 3v15H5z'/><path d='M9 8h7M9 12h7M9 16h5'/></svg>",ark:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/></svg>",fx:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/></svg>",chat:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>",pin:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>",set:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.36.36.88.56 1.4.56H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'/></svg>"};
 function applyIconSet(){
  var line=PREFS.iconSet==="line";
  var map={"home":"🏠","ders":"📚","plan":"🗓️","note":"📝","iler":"📈","das":"🎯","ark":"👥","fx":"💱","chat":"💬","pin":"🔒","set":"⚙️"};
@@ -2009,15 +2046,20 @@ function applyIconSet(){
  document.querySelectorAll(".mi").forEach(function(b){
    var ic=b.querySelector(".mi-ic");if(!ic)return;
    var v=b.dataset.v||"";
-   var key=b.id==="dersm"?"ders":v==="planlayici"?"plan":v==="gunlukplan"?"note":v==="ilerleme"?"iler":v==="das"?"das":v==="ayarlar"?"set":v==="arkadaslar"?"ark":v==="fx"?"fx":v==="feedback"||v==="inbox"?"chat":v==="home"?"home":"";
+   var key=b.id==="dersm"?"ders":v==="planlayici"?"plan":v==="gunlukplan"?"note":v==="dersplan"?"sched":v==="ilerleme"?"iler":v==="das"?"das":v==="ayarlar"?"set":v==="arkadaslar"?"ark":v==="fx"?"fx":v==="feedback"||v==="inbox"?"chat":v==="home"?"home":"";
    if(v==="sk")key="pin";
    if(line&&LINE_ICONS[key])ic.innerHTML=LINE_ICONS[key];
    else if(!line)ic.textContent=map[key]||ic.textContent
  });
  // home cards
- document.querySelectorAll(".homecard span").forEach(function(s){
-   if(line){ if(s.textContent==="📚")s.innerHTML=LINE_ICONS.plan; if(s.textContent==="🎯")s.innerHTML=LINE_ICONS.das}
-   else { if(s.querySelector("svg")){ if(s.innerHTML.indexOf("M3 10h18")>-1)s.textContent="📚"; if(s.innerHTML.indexOf("M12 6v6")>-1)s.textContent="🎯"} }
+ document.querySelectorAll(".homecard").forEach(function(card){
+   var ic=card.querySelector('.homecard-ic')||card.querySelector('span');
+   if(!ic) return;
+   var b=card.querySelector('b'); var name=(b?b.textContent:'');
+   var key = name.indexOf('D.A.S')>-1 ? 'das' : (name.indexOf('Plan')>-1 ? 'plan' : '');
+   if(!key) return;
+   if(line && LINE_ICONS[key]) ic.innerHTML=LINE_ICONS[key];
+   else ic.textContent = key==='das' ? '??' : '??';
  })
 }
 function applyPrefs(){
@@ -2682,6 +2724,7 @@ function renderHeatmap(root){
  root.append(panel)
 }
 
+function renderDersPlanOrPlanner(){ if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} }
 function renderDersPlan(){
  var root=document.getElementById("dersplan");
  if(!root) return;
@@ -2692,7 +2735,7 @@ function renderDersPlan(){
  pv.onclick=function(){studyWeek--;renderDersPlan()};nx.onclick=function(){studyWeek++;renderDersPlan()};wb.onclick=function(){ if(typeof openWeeks==='function') openWeeks(); };
  hd.append(pv,wb,el("b",null,fmtDate(days[0].key)+" ? "+fmtDate(days[6].key)),nx);
  if(studyWeek!==0){var bw=el("button","ghost","Bu hafta");bw.onclick=function(){studyWeek=0;renderDersPlan()};hd.append(bw)}
- var hint=el("div","sched-edit-hint","Google Takvim gibi: s?r?kleyerek saat blo?u olu?tur. D?zenlemek i?in sa? ?stten D?zenle?yi a?.");
+ var hint=el("div","sched-edit-hint","S?r?kleyerek blok oluştur. Bloğu tutup taşıyabilir, kenarından uzatıp kısaltabilirsin. Renk/ad i?in bloğu seçip Düzenle’ye bas.");
  root.append(hd,hint);
  renderSchedulePlanner(root,days);
 }
