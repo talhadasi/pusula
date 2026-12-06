@@ -592,6 +592,7 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 <section id="inbox" hidden></section>
 <section id="planlayici" hidden></section>
 <section id="gunlukplan" hidden></section>
+<section id="dersplan" hidden></section>
 <section id="arkadaslar" hidden>
 <div class="panel frpanel" id="frpanel" hidden><h2>Arkadaşlar</h2><p class="empty" style="margin:6px 0">Kullanıcı adıyla arkadaşlık isteği gönder; gelen istekleri onayla. Arkadaşlarına buradan mesaj atabilirsin.</p><div class="row"><input id="fru" placeholder="Kullanıcı adı" maxlength="20" autocomplete="off" aria-label="Arkadaş kullanıcı adı"><button class="add" id="fradd">İstek gönder</button></div><p class="note" id="frmsg" role="alert"></p><h3>Gelen istekler</h3><div class="frlist" id="frin"></div><h3>Arkadaşlarım</h3><div class="frlist" id="frlist"></div></div>
 <div id="sohbetPanel"></div>
@@ -660,7 +661,7 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 <small class="note" id="pmsg" style="display:block;margin-bottom:2px"></small><small class="note" id="psync" style="display:block;margin-bottom:6px"></small><input type="file" id="avfi" accept="image/*" hidden>
 <button class="mi" data-v="home"><span class="mi-ic" aria-hidden="true">🏠</span><span>Ana Sayfa</span></button>
 <div class="mi mi-label" id="dersm" aria-expanded="true" aria-controls="derssub"><span class="mi-ic" aria-hidden="true">📚</span><span>Ders</span></div>
-<div class="ders-sub" id="derssub"><button class="mi sub" data-v="planlayici"><span class="mi-ic" aria-hidden="true">🗓️</span><span>Planlayıcı</span></button><div class="ders-sub2"><button class="mi sub2" data-v="gunlukplan"><span class="mi-ic" aria-hidden="true">📝</span><span>Günlük Plan</span></button></div><button class="mi sub" data-v="ilerleme"><span class="mi-ic" aria-hidden="true">📈</span><span>İlerleme</span></button><button class="mi sub" data-v="das"><span class="mi-ic" aria-hidden="true">🎯</span><span>D.A.S</span></button></div>
+<div class="ders-sub" id="derssub"><button class="mi sub" data-v="planlayici"><span class="mi-ic" aria-hidden="true">🗓️</span><span>Planlayıcı</span></button><div class="ders-sub2"><button class="mi sub2" data-v="gunlukplan"><span class="mi-ic" aria-hidden="true">📝</span><span>Günlük Plan</span></button><button class="mi sub2" data-v="dersplan"><span class="mi-ic" aria-hidden="true">?</span><span>?al??ma Saatleri</span></button></div><button class="mi sub" data-v="ilerleme"><span class="mi-ic" aria-hidden="true">📈</span><span>İlerleme</span></button><button class="mi sub" data-v="das"><span class="mi-ic" aria-hidden="true">🎯</span><span>D.A.S</span></button></div>
 <button class="mi" data-v="arkadaslar"><span class="mi-ic" aria-hidden="true">👥</span><span>Arkadaşlar</span><span class="fr-badge" id="sohbetBadge" hidden></span></button>
 <button class="mi" data-v="fx"><span class="mi-ic" aria-hidden="true">💱</span><span>Döviz ve altın</span></button>
 <button class="mi" data-v="feedback"><span class="mi-ic" aria-hidden="true">💬</span><span>Yorum yap</span></button>
@@ -1243,7 +1244,7 @@ fi.onchange=function(){
  rd.onerror=function(){nn.textContent="Dosya okunamadı."};
  rd.readAsText(file);fi.value="";
 };
-var cur="home",lastTab="home",VIEWS=["home","arkadaslar","fx","feedback","inbox","planlayici","gunlukplan","ilerleme","das","ayarlar"],TABV=[];
+var cur="home",lastTab="home",VIEWS=["home","arkadaslar","fx","feedback","inbox","planlayici","gunlukplan","dersplan","ilerleme","das","ayarlar"],TABV=[];
 var rs=document.getElementById("rst"),dr=document.getElementById("drawer"),ov=document.getElementById("ov"),bg=document.getElementById("bg"),dc=document.getElementById("dc");
 rs.hidden=true;
 function twoStep(btn,idle,msg,act){var tm=null;function dis(){btn.dataset.armed="";btn.textContent=idle();clearTimeout(tm)}
@@ -1446,13 +1447,13 @@ function saveScheduleModal(){
    if(!Array.isArray(S.schedule)) S.schedule=[];
    S.schedule.push({id:uid(),date:schDraft.date,start:st,end:en,title:title,color:color,note:"",ts:Date.now()});
  }
- save(); closeScheduleModal(); renderPlanlayici(); nn.textContent = (schEditId?"Blok güncellendi.":"Blok eklendi.");
+ save(); closeScheduleModal(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent = (schEditId?"Blok g?ncellendi.":"Blok eklendi.");
 }
 function deleteScheduleModal(){
  if(!schEditId) return;
  if(!confirm("Bu Çalışma bloğu silinsin mi?")) return;
  S.schedule=(S.schedule||[]).filter(function(x){return x.id!==schEditId;});
- save(); closeScheduleModal(); renderPlanlayici(); nn.textContent="Blok silindi.";
+ save(); closeScheduleModal(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent="Blok silindi.";
 }
 function schMinuteFromPointer(dayEl, clientY){
  var r=dayEl.getBoundingClientRect();
@@ -1539,9 +1540,9 @@ function schStartDrag(ev, b, dayEl){
    var next = targetEl._schNext;
    cleanup();
    if(next && (next.start!==originStart || next.end!==originEnd)){
-     b.start=next.start; b.end=next.end; b.ts=Date.now(); save(); renderPlanlayici(); nn.textContent='Blok güncellendi.';
+     b.start=next.start; b.end=next.end; b.ts=Date.now(); save(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent='Blok g?ncellendi.';
    } else {
-     renderPlanlayici();
+     if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici();}
    }
  }
  function cleanup(){
@@ -1603,8 +1604,8 @@ function renderSchedulePlanner(root, days){
  var head=el('div','sched-head');
  var left=el('div'); left.append(el('h2',null,'Çalışma saatleri'), el('div','sched-edit-hint', schMode ? 'Düzenleme açık: bloğa tıkla düzenle, basılı tutup taşı.' : 'Takvimden saat aralığını sürükleyerek blok ekle. (15 dk adım)'));
  var actions=el('div','sched-actions');
- var editBtn=el('button', schMode?'add':'ghost', schMode?'Düzenleme a??k':'Düzenle');
- editBtn.onclick=function(){ schMode=!schMode; renderPlanlayici(); };
+ var editBtn=el('button', schMode?'add':'ghost', schMode?'D\u00fczenleme a\u00e7\u0131k':'D\u00fczenle');
+ editBtn.onclick=function(){ schMode=!schMode; if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici();} };
  actions.append(editBtn);
  head.append(left,actions); wrap.append(head);
 
@@ -2049,7 +2050,7 @@ var disRst=twoStep(rs,function(){return LBL[cur]||""},"Silinecek, onaylamak içi
 twoStep(document.getElementById("rsa"),function(){return "Tüm verileri sıfırla"},"Emin misin? Hepsi silinecek, tekrar dokun",function(){
  S={habits:[],spend:[],budget:0,goals:[],study:[],das:[],daily:[],report:[],v2:1};save();go(cur);nn.textContent="Tüm veriler sıfırlandı."});
 
-var VTITLE={home:"Ana Sayfa",arkadaslar:"Arkadaşlar",fx:"Döviz ve altın",feedback:"Yorum yap",inbox:"Yorumlar",planlayici:"Planlayıcı",gunlukplan:"Günlük Plan",ilerleme:"İlerleme",das:"D.A.S",ayarlar:"Ayarlar"};
+var VTITLE={home:"Ana Sayfa",arkadaslar:"Arkada\u015flar",fx:"D\u00f6viz ve alt\u0131n",feedback:"Yorum yap",inbox:"Yorumlar",planlayici:"Planlay\u0131c\u0131",gunlukplan:"G\u00fcnl\u00fck Plan",dersplan:"\u00c7al\u0131\u015fma Saatleri",ilerleme:"\u0130lerleme",das:"D.A.S",ayarlar:"Ayarlar"};
 function go(v){
  bulkReset();
  var isTab=false;cur=v;
@@ -2058,7 +2059,7 @@ function go(v){
  document.querySelector("nav").hidden=true;
  rs.hidden=true;disRst();
  document.getElementById("vtitle").textContent=VTITLE[v]||"Pusula";
- renderHome();renderHabits();renderMoney();renderGoals();renderSummary();renderHistory();renderFx();renderFeedback();renderInbox();renderPlanlayici();renderGunlukPlan();renderIlerleme();renderDas();updSettings();if(v==="arkadaslar"){renderSohbetler();loadSohbetler()}
+ renderHome();renderHabits();renderMoney();renderGoals();renderSummary();renderHistory();renderFx();renderFeedback();renderInbox();renderPlanlayici();renderGunlukPlan();renderDersPlan();renderIlerleme();renderDas();updSettings();if(v==="arkadaslar"){renderSohbetler();loadSohbetler()}
  document.querySelectorAll(".mi[data-v]").forEach(function(b){if(b.dataset.v===(isTab?"tab":v))b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
  closeMenu();window.scrollTo(0,0);
   var dersm=document.getElementById("dersm");if(dersm)dersm.setAttribute("aria-current",(v==="planlayici"||v==="gunlukplan"||v==="ilerleme"||v==="das")?"true":"false")}
@@ -2679,6 +2680,21 @@ function renderHeatmap(root){
   body.append(grid)
  }
  root.append(panel)
+}
+
+function renderDersPlan(){
+ var root=document.getElementById("dersplan");
+ if(!root) return;
+ root.textContent="";
+ var days=weekDays(studyWeek),today=dkey(new Date());
+ // week nav
+ var hd=el("div","wkhd"),pv=el("button","ghost","? ?nceki hafta"),nx=el("button","ghost","Sonraki hafta ?"),wb=el("button","add","Hafta se?");
+ pv.onclick=function(){studyWeek--;renderDersPlan()};nx.onclick=function(){studyWeek++;renderDersPlan()};wb.onclick=function(){ if(typeof openWeeks==='function') openWeeks(); };
+ hd.append(pv,wb,el("b",null,fmtDate(days[0].key)+" ? "+fmtDate(days[6].key)),nx);
+ if(studyWeek!==0){var bw=el("button","ghost","Bu hafta");bw.onclick=function(){studyWeek=0;renderDersPlan()};hd.append(bw)}
+ var hint=el("div","sched-edit-hint","Google Takvim gibi: s?r?kleyerek saat blo?u olu?tur. D?zenlemek i?in sa? ?stten D?zenle?yi a?.");
+ root.append(hd,hint);
+ renderSchedulePlanner(root,days);
 }
 function renderPlanlayici(){
  hideTMenu();
