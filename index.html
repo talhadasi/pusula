@@ -2832,6 +2832,8 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventLi
    b.onclick=function(){go(x[0])};g.append(b)});
  root.append(g)}
 
+function applyPrefs(){ try{ if(typeof applyTheme==="function") applyTheme(); if(typeof applyIconSet==="function") applyIconSet(); }catch(e){} }
+
 /* --- safe navigation restore --- */
 var VTITLE={home:"Ana Sayfa",arkadaslar:"Arkadaşlar",fx:"Döviz ve altın",feedback:"Yorum yap",inbox:"Yorumlar",planlayici:"Planlayıcı",gunlukplan:"Günlük Plan",dersplan:"Çalışma Saatleri",ilerleme:"İlerleme",kayipsorular:"Kayıp Sorular",das:"D.A.S",ayarlar:"Ayarlar"};
 function disRst(){ try{ if(typeof rs!=="undefined" && rs){ if(typeof twoStep!=="function" || !rs._twoStepBound){ /* safe noop */ } } }catch(e){} }
