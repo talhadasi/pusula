@@ -590,6 +590,11 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 .qtools input[type="range"]{width:120px}
 @media (max-width:700px){.qview-box{width:96vw !important;height:92vh !important}.qtools{gap:6px}}
 
+
+.sched-colors{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sched-color{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);padding:0;cursor:pointer}.sched-color.custom{font-size:10px;color:var(--mute);width:auto;padding:0 6px;display:flex;align-items:center;gap:4px}.sched-color.custom input{width:28px;height:24px;padding:0;border:0}.sched-block.selected{outline:2px solid var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.qcount{margin-left:auto;font-size:12px;color:var(--mute);background:var(--card2);border:1px solid var(--line);padding:2px 8px;border-radius:999px;min-width:28px;text-align:center}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}.qcard{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:8px}.qcard img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--card2);border:1px solid var(--line)}.qcard b{font-size:13px;line-height:1.3}.qcard small{color:var(--mute);font-size:11px}
+.qstage{position:relative;flex:1;min-height:260px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#111;touch-action:none;display:flex;align-items:center;justify-content:center}.qstage img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;user-select:none;-webkit-user-drag:none;transform-origin:center center}.qstage canvas{position:absolute;left:0;top:0;touch-action:none}.qtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.qtools label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}.qtools input[type="range"]{width:120px}.qtools button.active,.qtools button.is-active,.qtools button[aria-pressed="true"]{background:var(--wk,var(--acc)) !important;color:#fff !important;border-color:var(--wk,var(--acc)) !important;box-shadow:0 0 0 2px var(--wk,var(--acc)) inset}@media(max-width:700px){.qview-box{width:96vw !important;height:92vh !important}.qtools{gap:6px}}
 </style>
 </head>
 <body>
@@ -665,7 +670,16 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 <div class="modal" id="homem" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Ana ekranı düzenle"><h2>Ana ekranı düzenle</h2><p class="empty" style="margin:0">Kartların sırasını ve görünürlüğünü değiştir. Önizleme açılır.</p><div id="homeLayout" class="home-layout"></div><div class="row" style="margin-top:10px"><button class="ghost" id="homeLayoutReset" type="button">Varsayılan düzen</button></div><div class="home-preview-wrap"><div class="subhd"><b>Şu anki ana ekran görünümü</b><small>Birebir önizleme</small></div><div id="homePreview" class="home-preview"></div></div><div class="row" style="margin-top:12px"><button class="ghost" id="homeLayoutDone" type="button">Bitti</button></div></div></div>
 <div class="modal" id="reportm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Çalışma raporu ekle"><h2>Çalışma raporu ekle</h2><p class="empty" style="margin:0">Tarih seç ve o gün kaç saat çalıştığını yaz (virgüllü olabilir, örn. 6,5).</p><div class="stack"><label>Tarih<input id="reportDate" type="date" aria-label="Tarih"></label><label>Saat<input id="reportHours" type="text" inputmode="decimal" placeholder="örn. 6,5" aria-label="Çalışma saati" maxlength="8"></label></div><p class="note" id="reportMsg" role="alert"></p><div class="row"><button class="add" id="reportSave">Kaydet</button><button class="ghost" id="reportCancel">Vazgeç</button></div></div></div>
 
-<div class="modal" id="schedulem" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Çalışma bloğu"><h2 id="schTitle">Çalışma bloğu</h2><p class="empty" style="margin:0">Bloğun adını, rengini ve saat aralığını düzenle. Dakikalar 15’in katına yuvarlanır.</p><div class="stack"><label>Ad<input id="schName" type="text" maxlength="60" placeholder="Örn. Matematik çalışması"></label><label>Renk<input id="schColor" type="color" value="#4f8cff"></label><div class="row"><label style="flex:1">Başlangıç<input id="schStart" type="time" step="900"></label><label style="flex:1">Bitiş<input id="schEnd" type="time" step="900"></label></div></div><p class="note" id="schMsg"></p><div class="row"><button id="schSave">Kaydet</button><button class="ghost danger" id="schDelete" type="button">Sil</button><button class="ghost" id="schCancel" type="button">Vazgeç</button></div></div></div>
+<div class="modal" id="schedulem" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Çalışma bloğu"><h2 id="schTitle">Çalışma bloğu</h2><p class="empty" style="margin:0">Bloğun adını, rengini ve saat aralığını düzenle. Dakikalar 15’in katına yuvarlanır.</p><div class="stack"><label>Ad<input id="schName" type="text" maxlength="60" placeholder="Örn. Matematik çalışması"></label><label>Renk<div class="sched-colors" id="schColors">
+<button type="button" class="sched-color" data-color="#4f8cff" style="background:#4f8cff" aria-label="Mavi"></button>
+<button type="button" class="sched-color" data-color="#22c55e" style="background:#22c55e" aria-label="Yeşil"></button>
+<button type="button" class="sched-color" data-color="#f59e0b" style="background:#f59e0b" aria-label="Turuncu"></button>
+<button type="button" class="sched-color" data-color="#ef4444" style="background:#ef4444" aria-label="Kırmızı"></button>
+<button type="button" class="sched-color" data-color="#8b5cf6" style="background:#8b5cf6" aria-label="Mor"></button>
+<button type="button" class="sched-color" data-color="#14b8a6" style="background:#14b8a6" aria-label="Turkuaz"></button>
+<button type="button" class="sched-color" data-color="#64748b" style="background:#64748b" aria-label="Gri"></button>
+<label class="sched-color custom" title="Özel renk">Özel<input id="schColor" type="color" value="#4f8cff"></label>
+</div></label><div class="row"><label style="flex:1">Başlangıç<input id="schStart" type="time" step="900"></label><label style="flex:1">Bitiş<input id="schEnd" type="time" step="900"></label></div></div><p class="note" id="schMsg"></p><div class="row"><button id="schSave">Kaydet</button><button class="ghost danger" id="schDelete" type="button">Sil</button><button class="ghost" id="schCancel" type="button">Vazgeç</button></div></div></div>
 <div class="modal" id="dasm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Yeni deneme"><h2 id="dasm-title">Yeni deneme</h2><p class="note" id="dasm-cat" style="margin:0"></p><div class="das-form"><div class="das-side"><label>Yayın Adı<input id="das-pub" autocomplete="off" maxlength="60" placeholder="örn. Deneme 1"></label><label>Sınav Süresi (dk)<input id="das-dur" type="number" min="1" max="600" placeholder="örn. 135"></label><p class="note" style="margin:0">Boş kutusuna dokunmadıysan kalan soru sayısı otomatik yazılır. Net = Doğru − Yanlış / 4.</p></div><div id="das-subjects"></div></div><p class="note" id="das-msg" role="alert"></p><div class="row"><button class="add" id="das-save">Kaydet</button><button class="ghost" id="das-cancel">Vazgeç</button><button class="ghost" id="das-close" style="margin-left:auto">Kapat</button></div></div></div>
 <div class="modal" id="bulkm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Toplu işlemler"><h2 id="bulkTitle">Toplu işlemler</h2><p class="empty" id="bulkDesc" style="margin:0"></p><div class="bulkacts" id="bulkBody"></div><p class="note" id="bulkMsg" role="alert"></p><div class="row"><button class="ghost" id="bulkClose">Kapat</button></div></div></div>
 <div class="modal" id="repeatm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Tekrar günleri"><h2>Tekrar Günleri Planlansın Mı?</h2><p class="empty" id="repeatdesc" style="margin:0"></p><p class="note" style="margin-top:6px">Planla dersen aynı konu 1 gün, 1 hafta, 1 ay ve 3 ay sonrasına `(T)` olarak eklenir.</p><div class="row rptrow"><button class="rno" id="rno">Hayır</button><button class="rplan" id="rplan">Planla</button></div></div></div>
@@ -678,7 +692,7 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 <small class="note" id="pmsg" style="display:block;margin-bottom:2px"></small><small class="note" id="psync" style="display:block;margin-bottom:6px"></small><input type="file" id="avfi" accept="image/*" hidden>
 <button class="mi" data-v="home"><span class="mi-ic" aria-hidden="true">🏠</span><span>Ana Sayfa</span></button>
 <div class="mi mi-label" id="dersm" aria-expanded="true" aria-controls="derssub"><span class="mi-ic" aria-hidden="true">📚</span><span>Ders</span></div>
-<div class="ders-sub" id="derssub"><button class="mi sub" data-v="planlayici"><span class="mi-ic" aria-hidden="true">🗓️</span><span>Planlayıcı</span></button><div class="ders-sub2"><button class="mi sub2" data-v="gunlukplan"><span class="mi-ic" aria-hidden="true">📝</span><span>Günlük Plan</span></button><button class="mi sub2" data-v="dersplan"><span class="mi-ic" aria-hidden="true">?</span><span>?al??ma Saatleri</span></button></div><button class="mi sub" data-v="ilerleme"><span class="mi-ic" aria-hidden="true">📈</span><span>İlerleme</span></button><button class="mi sub" data-v="kayipsorular"><span class="mi-ic" aria-hidden="true">&#x1F9E9;</span><span>Kayıp Sorular</span></button><button class="mi sub" data-v="das"><span class="mi-ic" aria-hidden="true">🎯</span><span>D.A.S</span></button></div>
+<div class="ders-sub" id="derssub"><button class="mi sub" data-v="planlayici"><span class="mi-ic" aria-hidden="true">🗓️</span><span>Planlayıcı</span></button><div class="ders-sub2"><button class="mi sub2" data-v="gunlukplan"><span class="mi-ic" aria-hidden="true">📝</span><span>Günlük Plan</span></button><button class="mi sub2" data-v="dersplan"><span class="mi-ic" aria-hidden="true">⏰</span><span>Çalışma Saatleri</span></button></div><button class="mi sub" data-v="ilerleme"><span class="mi-ic" aria-hidden="true">📈</span><span>İlerleme</span></button><button class="mi sub" data-v="kayipsorular"><span class="mi-ic" aria-hidden="true">&#x1F9E9;</span><span>Kayıp Sorular</span></button><button class="mi sub" data-v="das"><span class="mi-ic" aria-hidden="true">🎯</span><span>D.A.S</span></button></div>
 <button class="mi" data-v="arkadaslar"><span class="mi-ic" aria-hidden="true">👥</span><span>Arkadaşlar</span><span class="fr-badge" id="sohbetBadge" hidden></span></button>
 <button class="mi" data-v="fx"><span class="mi-ic" aria-hidden="true">💱</span><span>Döviz ve altın</span></button>
 <button class="mi" data-v="feedback"><span class="mi-ic" aria-hidden="true">💬</span><span>Yorum yap</span></button>
@@ -1420,11 +1434,11 @@ function parseHoursInput(v){
  return isFinite(n)?n:NaN;
 }
 
-/* ---------- ?al??ma plan? (takvim) ---------- */
+/* ---------- Çalışma plan? (takvim) ---------- */
 var schEditId="";
 var schDraft=null;
 var schDrag=null;
-var schMode=false;
+var schSelId="";
 function schSnap(min){return Math.max(0,Math.min(1440,Math.round(min/15)*15));}
 function schFloor(min){return Math.max(0,Math.min(1425,Math.floor(min/15)*15));}
 function schNearest(min){return Math.max(0,Math.min(1440,Math.round(min/15)*15));}
@@ -1433,6 +1447,7 @@ function schParseTime(v){var m=/^(\d{1,2}):(\d{2})$/.exec((v||'').trim()); if(!m
 function schNormTimeInput(v){var mins=schParseTime(v); if(!isFinite(mins)) return NaN; return Math.max(0,Math.min(1425,Math.round(mins/15)*15));}
 function schById(id){return (S.schedule||[]).find(function(x){return x.id===id})||null;}
 function schBlocksForDay(date){return (S.schedule||[]).filter(function(x){return x.date===date}).sort(function(a,b){return a.start-b.start||a.end-b.end});}
+function schSetColor(c){ if(schColor) schColor.value=c||"#4f8cff"; }
 function openScheduleModal(draft, editId){
  schDraft=draft||null; schEditId=editId||"";
  var b = editId ? schById(editId) : null;
@@ -1450,12 +1465,12 @@ function openScheduleModal(draft, editId){
 }
 function closeScheduleModal(){ schEditId=""; schDraft=null; if(schedulem){schedulem.classList.remove("show"); schedulem.hidden=true;} }
 function saveScheduleModal(){
- var title=((schName&&schName.value)||"").trim().slice(0,60) || "?al??ma";
+ var title=((schName&&schName.value)||"").trim().slice(0,60) || "Çalışma";
  var color=((schColor&&schColor.value)||"#4f8cff").trim();
  var st=schNormTimeInput(schStart?schStart.value:"");
  var en=schNormTimeInput(schEnd?schEnd.value:"");
  if(!isFinite(st)||!isFinite(en)){ if(schMsg)schMsg.textContent="Saatleri seç."; return; }
- if(en<=st){ if(schMsg)schMsg.textContent="Biti?, bağlang??tan sonra olmal?."; return; }
+ if(en<=st){ if(schMsg)schMsg.textContent="Bitiş, bağlang??tan sonra olmalı."; return; }
  var b = schEditId ? schById(schEditId) : null;
  if(b){
    b.title=title; b.color=color; b.start=st; b.end=en; b.ts=Date.now();
@@ -1464,7 +1479,7 @@ function saveScheduleModal(){
    if(!Array.isArray(S.schedule)) S.schedule=[];
    S.schedule.push({id:uid(),date:schDraft.date,start:st,end:en,title:title,color:color,note:"",ts:Date.now()});
  }
- save(); closeScheduleModal(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent = (schEditId?"Blok g?ncellendi.":"Blok eklendi.");
+ save(); closeScheduleModal(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent = (schEditId?"Blok göncellendi.":"Blok eklendi.");
 }
 function deleteScheduleModal(){
  if(!schEditId) return;
@@ -1479,20 +1494,14 @@ function schMinuteFromPointer(dayEl, clientY){
  return Math.max(0, Math.min(1440, mins));
 }
 function schRenderBlock(dayEl, b){
- var top=(b.start/1440)*100;
- var h=((Math.max(b.end,b.start+15)-b.start)/1440)*100;
- var elb=el("div","sched-block");
- elb.style.top="calc("+top+"% + 1px)";
- elb.style.height="calc("+h+"% - 2px)";
- elb.style.background=b.color||"#4f8cff";
- elb.dataset.id=b.id;
- elb.append(el("b",null,b.title||"?al??ma"));
- elb.append(el("span",null,schTimeStr(b.start)+" - "+schTimeStr(b.end)));
- elb.title=(b.title||"?al??ma")+" ? "+schTimeStr(b.start)+"-"+schTimeStr(b.end);
- elb.addEventListener('click', function(ev){ if(schMode){ ev.preventDefault(); ev.stopPropagation(); openScheduleModal(null,b.id);} });
- elb.addEventListener('pointerdown', function(ev){ schStartDrag(ev, b, dayEl); });
- dayEl.appendChild(elb);
- return elb;
+ var top=(b.start/1440)*100, h=((Math.max(b.end,b.start+15)-b.start)/1440)*100;
+ var elb=el("div","sched-block"+(schSelId===b.id?" selected":""));
+ elb.style.top="calc("+top+"% + 1px)"; elb.style.height="calc("+h+"% - 2px)"; elb.style.background=b.color||"#4f8cff"; elb.dataset.id=b.id;
+ elb.append(el("b",null,b.title||"Çalışma"), el("span",null,schTimeStr(b.start)+" - "+schTimeStr(b.end)));
+ elb.title=(b.title||"Çalışma")+" • "+schTimeStr(b.start)+"-"+schTimeStr(b.end);
+ elb.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); schSelId=b.id; if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici();} });
+ elb.addEventListener('pointerdown', function(ev){ schSelId=b.id; schStartDrag(ev, b, dayEl); });
+ dayEl.appendChild(elb); return elb;
 }
 function schClearPreview(dayEl){ var p=dayEl.querySelector('.sched-block.preview'); if(p) p.remove(); }
 function schShowPreview(dayEl, startMin, endMin){
@@ -1504,125 +1513,45 @@ function schShowPreview(dayEl, startMin, endMin){
  elb.style.pointerEvents='none';
 }
 function schStartDrag(ev, b, dayEl){
- if(!schMode) return;
  if(ev.button!==undefined && ev.button!==0) return;
  ev.preventDefault(); ev.stopPropagation();
- var originStart=b.start, originEnd=b.end;
- var grabMin = schMinuteFromPointer(dayEl, ev.clientY);
- var offset = originStart - schSnap(grabMin);
- var mode = 'move';
- var edge = 20;
- if(Math.abs(grabMin-originStart) <= edge) mode='resize-start';
- else if(Math.abs(grabMin-originEnd) <= edge) mode='resize-end';
- var holdTimer=null; var active=false;
- var pointerId=ev.pointerId;
- var targetEl = ev.currentTarget;
- var startX=ev.clientX, startY=ev.clientY;
- function begin(){
-   active=true; targetEl.classList.add('dragging');
-   try{ targetEl.setPointerCapture(pointerId);}catch(e){}
- }
- if(ev.pointerType==='mouse' || ev.pointerType==='pen'){ begin(); }
- else { holdTimer=setTimeout(begin, 220); }
+ var originStart=b.start, originEnd=b.end, originDate=b.date;
+ var grabMin=schMinuteFromPointer(dayEl, ev.clientY), offset=originStart-schSnap(grabMin), mode='move', edge=20;
+ if(Math.abs(grabMin-originStart)<=edge) mode='resize-start'; else if(Math.abs(grabMin-originEnd)<=edge) mode='resize-end';
+ var holdTimer=null, active=false, pointerId=ev.pointerId, targetEl=ev.currentTarget, startX=ev.clientX, startY=ev.clientY, curDayEl=dayEl, curDate=b.date;
+ function begin(){ active=true; targetEl.classList.add('dragging'); try{targetEl.setPointerCapture(pointerId);}catch(e){} }
+ if(ev.pointerType==='mouse'||ev.pointerType==='pen') begin(); else holdTimer=setTimeout(begin,220);
  function onMove(e){
-   if(!active){
-     if(Math.abs(e.clientX-startX)>8 || Math.abs(e.clientY-startY)>8){ cleanup(); }
-     return;
-   }
+   if(!active){ if(Math.abs(e.clientX-startX)>8||Math.abs(e.clientY-startY)>8) cleanup(); return; }
    if(e.cancelable) e.preventDefault();
-   var m = schMinuteFromPointer(dayEl, e.clientY);
-   var ns=originStart, ne=originEnd;
-   if(mode==='move'){
-     var dur = originEnd-originStart;
-     ns = schSnap(m + offset);
-     ns = Math.max(0, Math.min(1440-dur, ns));
-     ne = ns + dur;
-   } else if(mode==='resize-start'){
-     ns = Math.min(originEnd-15, schNearest(m));
-     ns = Math.max(0, ns);
-     ne = originEnd;
-   } else {
-     ne = Math.max(originStart+15, schNearest(m));
-     ne = Math.min(1440, ne);
-     ns = originStart;
-   }
-   targetEl.style.top = "calc("+(ns/1440*100)+"% + 1px)";
-   targetEl.style.height = "calc("+((ne-ns)/1440*100)+"% - 2px)";
-   var sp=targetEl.querySelector('span'); if(sp) sp.textContent = schTimeStr(ns)+" - "+schTimeStr(ne);
-   targetEl._schNext = {start:ns,end:ne};
+   if(mode==='move'){ var elUnder=document.elementFromPoint(e.clientX,e.clientY), col=elUnder&&elUnder.closest?elUnder.closest('.sched-col'):null; if(col&&col.dataset&&col.dataset.date){ curDayEl=col; curDate=col.dataset.date; if(targetEl.parentNode!==col) col.appendChild(targetEl); } }
+   var m=schMinuteFromPointer(curDayEl,e.clientY), ns=originStart, ne=originEnd;
+   if(mode==='move'){ var dur=originEnd-originStart; ns=schSnap(m+offset); ns=Math.max(0,Math.min(1440-dur,ns)); ne=ns+dur; }
+   else if(mode==='resize-start'){ ns=Math.min(originEnd-15,schNearest(m)); ns=Math.max(0,ns); ne=originEnd; }
+   else { ne=Math.max(originStart+15,schNearest(m)); ne=Math.min(1440,ne); ns=originStart; }
+   targetEl.style.top="calc("+(ns/1440*100)+"% + 1px)"; targetEl.style.height="calc("+((ne-ns)/1440*100)+"% - 2px)";
+   var sp=targetEl.querySelector('span'); if(sp) sp.textContent=schTimeStr(ns)+" - "+schTimeStr(ne); targetEl._schNext={start:ns,end:ne,date:curDate};
  }
- function onUp(e){
-   if(holdTimer){clearTimeout(holdTimer); holdTimer=null;}
-   if(!active){ cleanup(); return; }
-   var next = targetEl._schNext;
-   cleanup();
-   if(next && (next.start!==originStart || next.end!==originEnd)){
-     b.start=next.start; b.end=next.end; b.ts=Date.now(); save(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent='Blok g?ncellendi.';
-   } else {
-     if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici();}
-   }
- }
- function cleanup(){
-   if(holdTimer){clearTimeout(holdTimer); holdTimer=null;}
-   targetEl.classList.remove('dragging');
-   window.removeEventListener('pointermove', onMove);
-   window.removeEventListener('pointerup', onUp);
-   window.removeEventListener('pointercancel', onUp);
- }
- window.addEventListener('pointermove', onMove, {passive:false});
- window.addEventListener('pointerup', onUp, {passive:false});
- window.addEventListener('pointercancel', onUp, {passive:false});
+ function onUp(e){ if(holdTimer){clearTimeout(holdTimer);holdTimer=null;} if(!active){cleanup();return;} var next=targetEl._schNext; cleanup(); if(next&&(next.start!==originStart||next.end!==originEnd||(next.date||originDate)!==originDate)){ b.start=next.start;b.end=next.end;b.date=next.date||originDate;b.ts=Date.now();save();if(cur==='dersplan'){renderDersPlan()}else{renderPlanlayici();}nn.textContent='Blok güncellendi.'; } else { if(cur==='dersplan'){renderDersPlan()}else{renderPlanlayici();} } }
+ function cleanup(){ if(holdTimer){clearTimeout(holdTimer);holdTimer=null;} active=false; targetEl.classList.remove('dragging'); try{targetEl.releasePointerCapture(pointerId);}catch(e){} window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',onUp);window.removeEventListener('pointercancel',onUp); }
+ window.addEventListener('pointermove',onMove,{passive:false}); window.addEventListener('pointerup',onUp,{passive:false}); window.addEventListener('pointercancel',onUp,{passive:false});
 }
-function schStartCreate(ev, dayEl, date){
- if(ev.button!==undefined && ev.button!==0) return;
- if(ev.target && ev.target.closest && ev.target.closest('.sched-block')) return;
- ev.preventDefault();
- var startY=ev.clientY;
- var startMin=schNearest(schMinuteFromPointer(dayEl, ev.clientY));
- var curMin=Math.min(1440, startMin+30);
- var active=false; var holdTimer=null; var pointerId=ev.pointerId;
- function begin(){ active=true; schShowPreview(dayEl, Math.min(startMin,curMin), Math.max(startMin,curMin)); try{dayEl.setPointerCapture(pointerId);}catch(e){} }
- if(ev.pointerType==='mouse' || ev.pointerType==='pen') begin();
- else holdTimer=setTimeout(begin, 180);
- function onMove(e){
-   if(!active){
-     if(Math.abs(e.clientY-startY)>8){ if(holdTimer){clearTimeout(holdTimer);holdTimer=null;} cleanup(); }
-     return;
-   }
-   if(e.cancelable) e.preventDefault();
-   curMin = schNearest(schMinuteFromPointer(dayEl, e.clientY));
-   var a=Math.min(startMin,curMin), b=Math.max(startMin,curMin);
-   if(b-a<15){ if(curMin>=startMin) b=a+15; else a=b-15; }
-   a=Math.max(0,Math.min(1425,a)); b=Math.max(15,Math.min(1440,b));
-   if(b<=a) b=Math.min(1440,a+15);
-   schShowPreview(dayEl,a,b);
-   dayEl._schPreviewRange={start:a,end:b};
- }
- function onUp(e){
-   if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}
-   if(!active){ cleanup(); return; }
-   var r=dayEl._schPreviewRange || {start:Math.min(startMin,curMin), end:Math.max(startMin,curMin)};
-   if(r.end-r.start<15) r.end=Math.min(1440,r.start+15);
-   cleanup();
-   schClearPreview(dayEl);
-   openScheduleModal({date:date,startMin:r.start,endMin:r.end}, "");
- }
- function cleanup(){
-   window.removeEventListener('pointermove', onMove);
-   window.removeEventListener('pointerup', onUp);
-   window.removeEventListener('pointercancel', onUp);
- }
- window.addEventListener('pointermove', onMove, {passive:false});
- window.addEventListener('pointerup', onUp, {passive:false});
- window.addEventListener('pointercancel', onUp, {passive:false});
+
+function bindScheduleDay(col,date){
+ if(!col) return; var down=null;
+ function render(){ if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici();} }
+ function onDown(e){ if(e.button!==undefined&&e.button!==0)return; if(e.target&&e.target.closest&&e.target.closest('.sched-block'))return; if(!Array.isArray(S.schedule))S.schedule=[]; down={x:e.clientX,y:e.clientY,start:schNearest(schMinuteFromPointer(col,e.clientY)),date:date,active:false}; try{col.setPointerCapture(e.pointerId)}catch(_){} }
+ function onMove(e){ if(!down)return; if(!down.active){ if(Math.abs(e.clientX-down.x)<4&&Math.abs(e.clientY-down.y)<4)return; down.active=true; } if(e.cancelable)e.preventDefault(); var m=schNearest(schMinuteFromPointer(col,e.clientY)),a=Math.min(down.start,m),b=Math.max(down.start,m); b=Math.max(b,a+15); schShowPreview(col,a,b); }
+ function onUp(e){ if(!down)return; var d=down; down=null; schClearPreview(col); if(Math.abs(e.clientX-d.x)<4&&Math.abs(e.clientY-d.y)<4)return; var m=schNearest(schMinuteFromPointer(col,e.clientY)),a=Math.min(d.start,m),b=Math.max(d.start,m); b=Math.max(b,a+15); var ns=schSnap(a),ne=schSnap(Math.max(b,ns+15)); S.schedule.push({id:uid(),date:d.date,start:ns,end:ne,title:'Çalışma',color:'#4f8cff',note:'',ts:Date.now()}); save(); render(); }
+ col.addEventListener('pointerdown',onDown,{passive:false}); col.addEventListener('pointermove',onMove,{passive:false}); col.addEventListener('pointerup',onUp,{passive:false}); col.addEventListener('pointercancel',function(){down=null;schClearPreview(col);});
 }
 function renderSchedulePlanner(root, days){
  var wrap=el('div','panel sched-wrap');
  var head=el('div','sched-head');
- var left=el('div'); left.append(el('h2',null,'Çalışma saatleri'), el('div','sched-edit-hint', schMode ? 'Düzenleme açık: bloğa tıkla düzenle, basılı tutup taşı.' : 'Takvimden saat aralığını sürükleyerek blok ekle. (15 dk adım)'));
+ var left=el('div'); left.append(el('h2',null,'Çalışma saatleri'));
  var actions=el('div','sched-actions');
- var editBtn=el('button', schMode?'add':'ghost', schMode?'D\u00fczenleme a\u00e7\u0131k':'D\u00fczenle');
- editBtn.onclick=function(){ schMode=!schMode; if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici();} };
+ var editBtn=el('button','ghost','D\u00fczenle'); editBtn.type='button';
+ editBtn.onclick=function(){ if(schSelId && schById(schSelId)){ openScheduleModal(null, schSelId); } else { nn.textContent='D\u00fczenlemek i\u00e7in \u00f6nce bir blo\u011fa t\u0131kla.'; setTimeout(function(){ nn.textContent=''; },1800); } };
  actions.append(editBtn);
  head.append(left,actions); wrap.append(head);
 
@@ -2018,15 +1947,15 @@ function applyBgPattern(){
  var p=PREFS.bgPattern||"none";
  document.body.classList.remove("pattern-dots","pattern-grid","pattern-wave");
  if(p!=="none")document.body.classList.add("pattern-"+p)}
-var LINE_ICONS={home:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z'/></svg>",ders:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/><path d='M6.5 2H20v20H6.5A2.5 2.5 0 0 0 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/></svg>",plan:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/></svg>",iler:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 3v18h18'/><path d='M7 14l4-4 4 4 5-5'/></svg>",das:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 6v6l4 2'/></svg>",note:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M5 3h11l3 3v15H5z'/><path d='M9 8h7M9 12h7M9 16h5'/></svg>",ark:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/></svg>",fx:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/></svg>",chat:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>",pin:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>",set:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.36.36.88.56 1.4.56H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'/></svg>"};
+var LINE_ICONS={sched:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><circle cx='12' cy='12' r='8'/><path d='M12 8v5l3 2'/></svg>",qbank:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><path d='M7 3h7l3 3v15H7z'/><path d='M14 3v3h3'/><path d='M9 13h6M9 17h4'/></svg>",home:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z'/></svg>",ders:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/><path d='M6.5 2H20v20H6.5A2.5 2.5 0 0 0 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/></svg>",plan:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/></svg>",iler:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 3v18h18'/><path d='M7 14l4-4 4 4 5-5'/></svg>",das:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 6v6l4 2'/></svg>",note:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M5 3h11l3 3v15H5z'/><path d='M9 8h7M9 12h7M9 16h5'/></svg>",ark:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/></svg>",fx:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/></svg>",chat:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>",pin:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>",set:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.36.36.88.56 1.4.56H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'/></svg>"};
 function applyIconSet(){
  var line=PREFS.iconSet==="line";
- var map={"home":"🏠","ders":"📚","plan":"🗓️","note":"📝","iler":"📈","das":"🎯","ark":"👥","fx":"💱","chat":"💬","pin":"🔒","set":"⚙️"};
+ var map={"home":"🏠","ders":"📚","plan":"🗓️","note":"📝","iler":"📈","sched":"⏰","qbank":"🧩","das":"🎯","ark":"👥","fx":"💱","chat":"💬","pin":"🔒","set":"⚙️"};
  // menu
  document.querySelectorAll(".mi").forEach(function(b){
    var ic=b.querySelector(".mi-ic");if(!ic)return;
    var v=b.dataset.v||"";
-   var key=b.id==="dersm"?"ders":v==="planlayici"?"plan":v==="gunlukplan"?"note":v==="ilerleme"?"iler":v==="das"?"das":v==="ayarlar"?"set":v==="arkadaslar"?"ark":v==="fx"?"fx":v==="feedback"||v==="inbox"?"chat":v==="home"?"home":"";
+   var key=b.id==="dersm"?"ders":v==="planlayici"?"plan":v==="gunlukplan"?"note":v==="dersplan"?"sched":v==="ilerleme"?"iler":v==="kayipsorular"?"qbank":v==="das"?"das":v==="ayarlar"?"set":v==="arkadaslar"?"ark":v==="fx"?"fx":v==="feedback"||v==="inbox"?"chat":v==="home"?"home":"";
    if(v==="sk")key="pin";
    if(line&&LINE_ICONS[key])ic.innerHTML=LINE_ICONS[key];
    else if(!line)ic.textContent=map[key]||ic.textContent
@@ -2078,7 +2007,7 @@ function go(v){
  document.getElementById("vtitle").textContent=VTITLE[v]||"Pusula";
  renderHome();renderHabits();renderMoney();renderGoals();renderSummary();renderHistory();renderFx();renderFeedback();renderInbox();renderPlanlayici();renderGunlukPlan();renderDersPlan();renderIlerleme();renderDas();updSettings();if(v==="arkadaslar"){renderSohbetler();loadSohbetler()}
  document.querySelectorAll(".mi[data-v]").forEach(function(b){if(b.dataset.v===(isTab?"tab":v))b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
- if(v==="kayipsorular"){try{renderKayiSoru()}catch(e){if(typeof console!=="undefined")console.error(e)}}
+ if(v!=="kayipsorular"){ksSub="";ksExam="";ksTopic="";} if(v==="kayipsorular"){ksSub="";ksExam="";ksTopic="";try{renderKayiSoru()}catch(e){if(typeof console!=="undefined")console.error(e)}}
  closeMenu();window.scrollTo(0,0);
   var dersm=document.getElementById("dersm");if(dersm)dersm.setAttribute("aria-current",(v==="planlayici"||v==="gunlukplan"||v==="ilerleme"||v==="das")?"true":"false")}
 /* ---------- Ders / Planlayıcı ---------- */
@@ -2706,12 +2635,11 @@ function renderDersPlan(){
  root.textContent="";
  var days=weekDays(studyWeek),today=dkey(new Date());
  // week nav
- var hd=el("div","wkhd"),pv=el("button","ghost","? ?nceki hafta"),nx=el("button","ghost","Sonraki hafta ?"),wb=el("button","add","Hafta se?");
+ var hd=el("div","wkhd"),pv=el("button","ghost","? önceki hafta"),nx=el("button","ghost","Sonraki hafta ›"),wb=el("button","add","Hafta seç");
  pv.onclick=function(){studyWeek--;renderDersPlan()};nx.onclick=function(){studyWeek++;renderDersPlan()};wb.onclick=function(){ if(typeof openWeeks==='function') openWeeks(); };
  hd.append(pv,wb,el("b",null,fmtDate(days[0].key)+" ? "+fmtDate(days[6].key)),nx);
  if(studyWeek!==0){var bw=el("button","ghost","Bu hafta");bw.onclick=function(){studyWeek=0;renderDersPlan()};hd.append(bw)}
- var hint=el("div","sched-edit-hint","Google Takvim gibi: s?r?kleyerek saat blo?u olu?tur. D?zenlemek i?in sa? ?stten D?zenle?yi a?.");
- root.append(hd,hint);
+  root.append(hd);
  renderSchedulePlanner(root,days);
 }
 function renderPlanlayici(){
@@ -3577,24 +3505,53 @@ function renderKayiSoru(){
  var det=el("div","panel"),head=el("div","row");head.style.cssText="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap";var lh=el("div");lh.append(el("h2",null,ksTopic),el("p","empty",label+" \u00b7 "+ksCount(exam,ksSub,ksTopic)+" soru"));var addBtn=el("button","add","+ Soru ekle");addBtn.type="button";addBtn.onclick=openQAdd;head.append(lh,addBtn);det.append(head);
  var qs=ksList(exam,ksSub,ksTopic);if(!qs.length)det.append(el("p","empty","Bu konuda hen\u00fcz soru yok. Sa\u011f \u00fcstten \u201cSoru ekle\u201dye bas."));else{var grid=el("div","qgrid");qs.forEach(function(q,idx){var card=el("button","qcard");card.type="button";var img=document.createElement("img");img.loading="lazy";img.alt=q.name||"Soru "+(idx+1);img.src=q.img;card.append(img,el("b",null,q.name||"Soru "+(idx+1)),el("small",null,q.draw?"\u00c7izim var":"\u00c7izim yok"));card.onclick=function(){openQuestion(q.id)};grid.append(card)});det.append(grid)}root.append(det)
 }
-function openQAdd(){ksPickData="";document.getElementById("qName").value="";document.getElementById("qPhoto").value="";document.getElementById("qPickName").textContent="Foto\u011fraf se\u00e7ilmedi.";document.getElementById("qAddMsg").textContent="";document.getElementById("qaddm").hidden=false}
+function ksCount(exam,sub,topic){return (S.qbank||[]).filter(function(q){return q.subject===sub&&q.topic===topic&&(sub==="GEOMETRİ"?true:q.exam===exam);}).length}
+function ksList(exam,sub,topic){return (S.qbank||[]).filter(function(q){return q.subject===sub&&q.topic===topic&&(sub==="GEOMETRİ"?true:q.exam===exam);}).sort(function(a,b){return (a.ts||0)-(b.ts||0)})}
+function qById(id){return (S.qbank||[]).find(function(q){return q.id===id})||null}
+function ksRender(){if(typeof renderKayiSoru==="function")renderKayiSoru()}
+var ksSub="",ksExam="",ksTopic="",ksQId="",ksPickData="";
+
+function openQAdd(){ksPickData="";document.getElementById("qName").value="";document.getElementById("qPhoto").value="";document.getElementById("qPickName").textContent="Foto\u011fraf se\u00e7ilmedi.";document.getElementById("qAddMsg").textContent="";var prev=document.getElementById("qPickPreview");if(prev){prev.hidden=true;prev.removeAttribute("src");}document.getElementById("qaddm").hidden=false}
 function closeQAdd(){document.getElementById("qaddm").hidden=true;ksPickData=""}
 function saveQAdd(){if(!ksPickData){document.getElementById("qAddMsg").textContent="\u00d6nce bir foto\u011fraf se\u00e7.";return}var name=document.getElementById("qName").value.trim(),exam=ksSub==="GEOMETRİ"?"TYT":ksExam,list=ksList(exam,ksSub,ksTopic);if(!name)name="Soru "+(list.length+1);if(!Array.isArray(S.qbank))S.qbank=[];S.qbank.push({id:uid(),exam:exam,subject:ksSub,topic:ksTopic,name:name.slice(0,80),img:ksPickData,draw:"",ts:Date.now()});save();closeQAdd();ksRender();document.getElementById("note").textContent="Soru kaydedildi."}
-var qView={id:"",paths:[],current:null,drawing:false,dirty:false,tool:"pen",color:"#e53935",size:3,_baseImage:null};
+
+var qView={id:"",paths:[],current:null,drawing:false,dirty:false,tool:"pen",color:"#e53935",penSize:3,eraserSize:14,size:3,_baseImage:null,scale:1,tx:0,ty:0},qActivePointers={},qPinch=null;
 function qCanvas(){return document.getElementById("qDraw")}
-function qFit(){var stage=document.getElementById("qStage"),img=document.getElementById("qImg"),c=qCanvas();if(!stage||!img||!c||!img.naturalWidth)return;var sw=stage.clientWidth,sh=stage.clientHeight,iw=img.naturalWidth,ih=img.naturalHeight,scale=Math.min(sw/iw,sh/ih,1),w=Math.round(iw*scale),h=Math.round(ih*scale),left=Math.round((sw-w)/2),top=Math.round((sh-h)/2);img.style.position="absolute";img.style.width=w+"px";img.style.height=h+"px";img.style.left=left+"px";img.style.top=top+"px";c.width=iw;c.height=ih;c.style.width=w+"px";c.style.height=h+"px";c.style.left=left+"px";c.style.top=top+"px";qRedraw()}
+function qApplyTransform(){var img=document.getElementById("qImg"),c=qCanvas();if(!img||!c)return;var tr="translate("+(qView.tx||0)+"px,"+(qView.ty||0)+"px) scale("+(qView.scale||1)+")";img.style.transform=tr;c.style.transform=tr;img.style.transformOrigin="center center";c.style.transformOrigin="center center";}
+function qFit(){var stage=document.getElementById("qStage"),img=document.getElementById("qImg"),c=qCanvas();if(!stage||!img||!c||!img.naturalWidth)return;var sw=stage.clientWidth,sh=stage.clientHeight,iw=img.naturalWidth,ih=img.naturalHeight,scale=Math.min(sw/iw,sh/ih,1),w=Math.round(iw*scale),h=Math.round(ih*scale),left=Math.round((sw-w)/2),top=Math.round((sh-h)/2);img.style.position="absolute";img.style.width=w+"px";img.style.height=h+"px";img.style.left=left+"px";img.style.top=top+"px";c.width=iw;c.height=ih;c.style.width=w+"px";c.style.height=h+"px";c.style.left=left+"px";c.style.top=top+"px";qView.scale=1;qView.tx=0;qView.ty=0;qApplyTransform();qRedraw();}
 function drawPath(ctx,p){if(!p||!p.pts||!p.pts.length)return;ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=p.size||3;if(p.tool==="eraser"){ctx.globalCompositeOperation="destination-out";ctx.strokeStyle="rgba(0,0,0,1)"}else{ctx.globalCompositeOperation="source-over";ctx.strokeStyle=p.color||"#e53935"}ctx.beginPath();ctx.moveTo(p.pts[0].x,p.pts[0].y);for(var i=1;i<p.pts.length;i++)ctx.lineTo(p.pts[i].x,p.pts[i].y);ctx.stroke();ctx.restore()}
 function qRedraw(){var c=qCanvas();if(!c)return;var ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);if(qView._baseImage)ctx.drawImage(qView._baseImage,0,0,c.width,c.height);(qView.paths||[]).forEach(function(p){drawPath(ctx,p)});if(qView.current)drawPath(ctx,qView.current)}
 function qPos(ev){var c=qCanvas(),r=c.getBoundingClientRect();return{x:(ev.clientX-r.left)*(c.width/r.width),y:(ev.clientY-r.top)*(c.height/r.height)}}
-function qPointerDown(ev){if(ev.button!==undefined&&ev.button!==0)return;ev.preventDefault();qView.drawing=true;qView.current={tool:qView.tool,color:qView.color,size:qView.size,pts:[qPos(ev)]};try{qCanvas().setPointerCapture(ev.pointerId)}catch(e){}}
-function qPointerMove(ev){if(!qView.drawing||!qView.current)return;if(ev.cancelable)ev.preventDefault();qView.current.pts.push(qPos(ev));qRedraw()}
-function qPointerUp(){if(!qView.drawing)return;qView.drawing=false;if(qView.current&&qView.current.pts.length)qView.paths.push(qView.current);qView.current=null;qView.dirty=true;qRedraw()}
+function qPointerDown(ev){if(ev.button!==undefined&&ev.button!==0)return;ev.preventDefault();var c=qCanvas();try{c.setPointerCapture(ev.pointerId)}catch(e){}qActivePointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};var keys=Object.keys(qActivePointers);if(ev.pointerType==="touch"&&keys.length===2){qView.drawing=false;qView.current=null;var a=qActivePointers[keys[0]],b=qActivePointers[keys[1]];qPinch={dist:Math.hypot(a.x-b.x,a.y-b.y)||1,scale:qView.scale||1,tx:qView.tx||0,ty:qView.ty||0,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};qRedraw();return;}if(keys.length>1)return;qView.drawing=true;qView.current={tool:qView.tool,color:qView.color,size:(qView.tool==="eraser"?(qView.eraserSize||14):(qView.penSize||3)),pts:[qPos(ev)]};}
+function qPointerMove(ev){if(qActivePointers[ev.pointerId])qActivePointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};var keys=Object.keys(qActivePointers);if(qPinch&&keys.length>=2){if(ev.cancelable)ev.preventDefault();var a=qActivePointers[keys[0]],b=qActivePointers[keys[1]],dist=Math.hypot(a.x-b.x,a.y-b.y)||1,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,factor=dist/(qPinch.dist||1);qView.scale=Math.max(1,Math.min(4,(qPinch.scale||1)*factor));qView.tx=(qPinch.tx||0)+(mx-(qPinch.mx||0));qView.ty=(qPinch.ty||0)+(my-(qPinch.my||0));qApplyTransform();qRedraw();return;}if(!qView.drawing||!qView.current)return;if(ev.cancelable)ev.preventDefault();qView.current.pts.push(qPos(ev));qRedraw();}
+function qPointerUp(ev){if(ev&&ev.pointerId!==undefined)delete qActivePointers[ev.pointerId];if(Object.keys(qActivePointers).length<2)qPinch=null;if(!qView.drawing)return;qView.drawing=false;if(qView.current&&qView.current.pts.length)qView.paths.push(qView.current);qView.current=null;qView.dirty=true;qRedraw();}
+function qApplyTool(tool){
+ var isEraser=tool==="eraser"; qView.tool=isEraser?"eraser":"pen"; qView.size=isEraser?(qView.eraserSize||14):(qView.penSize||3);
+ var pen=document.getElementById("qPen"),er=document.getElementById("qEraser"),ps=document.getElementById("qPenSize"),es=document.getElementById("qEraserSize");
+ if(pen){pen.classList.toggle("active",!isEraser);pen.classList.toggle("is-active",!isEraser);pen.setAttribute("aria-pressed",!isEraser?"true":"false");}
+ if(er){er.classList.toggle("active",isEraser);er.classList.toggle("is-active",isEraser);er.setAttribute("aria-pressed",isEraser?"true":"false");}
+ if(ps)ps.value=String(qView.penSize||3);if(es)es.value=String(qView.eraserSize||14);
+}
+function qSetPenSize(v){qView.penSize=Math.max(1,parseInt(v,10)||3);if(qView.tool==="pen")qView.size=qView.penSize;qApplyTool(qView.tool);}function qSetEraserSize(v){qView.eraserSize=Math.max(1,parseInt(v,10)||14);if(qView.tool==="eraser")qView.size=qView.eraserSize;qApplyTool(qView.tool);}
 function qLoadDrawing(data,cb){qView._baseImage=null;qRedraw();if(!data){cb&&cb();return}var img=new Image();img.onload=function(){qView._baseImage=img;qRedraw();cb&&cb()};img.onerror=function(){cb&&cb()};img.src=data}
-function openQuestion(id){var q=qById(id);if(!q)return;ksQId=id;qView={id:id,paths:[],current:null,drawing:false,dirty:false,tool:"pen",color:"#e53935",size:3,_baseImage:null};document.getElementById("qViewTitle").textContent=q.name||"Soru";document.getElementById("qViewMsg").textContent="";document.getElementById("qviewm").hidden=false;var img=document.getElementById("qImg");img.onload=function(){qFit();qLoadDrawing(q.draw||"")};img.src=q.img;document.getElementById("qPenSize").value="3";document.getElementById("qPenColor").value="#e53935"}
+function openQuestion(id){var q=qById(id);if(!q)return;ksQId=id;qView={id:id,paths:[],current:null,drawing:false,dirty:false,tool:"pen",color:"#e53935",penSize:3,eraserSize:14,size:3,_baseImage:null,scale:1,tx:0,ty:0};document.getElementById("qViewTitle").textContent=q.name||"Soru";document.getElementById("qViewMsg").textContent="";document.getElementById("qviewm").hidden=false;var img=document.getElementById("qImg");img.onload=function(){qFit();qLoadDrawing(q.draw||"")};img.src=q.img;document.getElementById("qPenSize").value="3";if(document.getElementById("qEraserSize"))document.getElementById("qEraserSize").value="14";document.getElementById("qPenColor").value="#e53935";qApplyTool("pen");}
 function qFlatten(){var c=qCanvas(),out=document.createElement("canvas");out.width=c.width;out.height=c.height;var ctx=out.getContext("2d");if(qView._baseImage)ctx.drawImage(qView._baseImage,0,0,out.width,out.height);ctx.drawImage(c,0,0);return out.toDataURL("image/png")}
 function saveQuestionDrawing(closeAfter){var q=qById(ksQId);if(q){q.draw=(qView._baseImage||qView.paths.length)?qFlatten():"";save();qView.dirty=false;document.getElementById("note").textContent="Soru kaydedildi."}if(closeAfter)closeQuestion(true)}
-function closeQuestion(force){if(!force&&qView.dirty){var ok=confirm("\u00c7izimlerde de\u011fi\u015fiklik var. Kaydedilsin mi?\nTamam = Kaydet, \u0130ptal = Kaydetme");if(ok){saveQuestionDrawing(true);return}}document.getElementById("qviewm").hidden=true;ksQId="";qView.dirty=false;ksRender()}
+function closeQuestion(force){document.getElementById("qviewm").hidden=true;ksQId="";qView.dirty=false;qView.paths=[];qView.current=null;qView._baseImage=null;qActivePointers={};qPinch=null;ksRender()}
 function deleteQuestion(){var q=qById(ksQId);if(!q)return;if(!confirm("Bu soru silinsin mi?"))return;S.qbank=S.qbank.filter(function(x){return x.id!==ksQId});save();document.getElementById("qviewm").hidden=true;ksQId="";ksRender();document.getElementById("note").textContent="Soru silindi."}
+
+document.addEventListener("DOMContentLoaded",function(){
+ document.getElementById("qPick").onclick=function(){document.getElementById("qPhoto").click()};
+ document.getElementById("qPhoto").onchange=function(){var f=document.getElementById("qPhoto").files&&document.getElementById("qPhoto").files[0];if(!f){ksPickData="";return}document.getElementById("qPickName").textContent="Foto\u011fraf okunuyor...";readPhoto(f,function(data){if(!data){ksPickData="";document.getElementById("qPickName").textContent="Foto\u011fraf okunamad\u0131.";var prev=document.getElementById("qPickPreview");if(prev)prev.hidden=true;return}ksPickData=data;document.getElementById("qPickName").textContent="Foto\u011fraf se\u00e7ildi.";var prev=document.getElementById("qPickPreview");if(prev){prev.src=data;prev.hidden=false;}},1280)};
+ document.getElementById("qAddSave").onclick=saveQAdd;document.getElementById("qAddCancel").onclick=closeQAdd;document.getElementById("qaddm").addEventListener("click",function(e){if(e.target===this)closeQAdd()});
+ document.getElementById("qClose").onclick=function(){closeQuestion(true)};document.getElementById("qDelete").onclick=deleteQuestion;document.getElementById("qPen").onclick=function(ev){if(ev)ev.stopPropagation();qApplyTool("pen");};
+document.getElementById("qEraser").onclick=function(ev){if(ev)ev.stopPropagation();qApplyTool("eraser");};
+document.getElementById("qPenColor").oninput=function(){qView.color=this.value||"#e53935"};
+document.getElementById("qPenSize").oninput=function(){qSetPenSize(this.value);};
+if(document.getElementById("qEraserSize"))document.getElementById("qEraserSize").oninput=function(){qSetEraserSize(this.value);};document.getElementById("qUndo").onclick=function(){if(qView.paths.length){qView.paths.pop();qView.dirty=true;qRedraw();document.getElementById("note").textContent="Geri alındı.";}};document.getElementById("qClearDraw").onclick=function(){if(!qView.paths.length&&!qView._baseImage)return;if(!confirm("\u00c7izim temizlensin mi?"))return;qView.paths=[];qView._baseImage=null;qView.dirty=true;qRedraw()};document.getElementById("qviewm").addEventListener("click",function(e){if(e.target===this)closeQuestion(true)});
+ var qDraw=qCanvas();qDraw.addEventListener("pointerdown",qPointerDown);qDraw.addEventListener("pointermove",qPointerMove);qDraw.addEventListener("pointerup",qPointerUp);qDraw.addEventListener("pointercancel",qPointerUp);
+});
+window.addEventListener("resize",function(){if(!document.getElementById("qviewm").hidden)qFit()});
 
 document.addEventListener("DOMContentLoaded",function(){
  document.getElementById("qPick").onclick=function(){document.getElementById("qPhoto").click()};
@@ -3605,10 +3562,12 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 window.addEventListener("resize",function(){if(!document.getElementById("qviewm").hidden)qFit()});
 
+function qSetTool(tool){ return qApplyTool(tool==="eraser"?"eraser":"pen"); }
+
 })();
 </script>
-<div class="modal" id="qaddm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Soru ekle"><h2>Soru ekle</h2><p class="empty" style="margin:0">Fotoğraf seç. İstersen isim ver; boş bırakırsan otomatik numara verilir.</p><div class="stack"><label>Soru adı (isteğe bağlı)<input id="qName" type="text" maxlength="80" placeholder="Örn. Soru 1 / Deneme sorusu"></label><input id="qPhoto" type="file" accept="image/*" hidden><button type="button" class="ghost" id="qPick">Fotoğraf seç</button><div id="qPickName" class="note">Fotoğraf seçilmedi.</div></div><p class="note" id="qAddMsg"></p><div class="row"><button id="qAddSave">Kaydet</button><button class="ghost" id="qAddCancel" type="button">Vazgeç</button></div></div></div>
-<div class="modal" id="qviewm" hidden><div class="box qview-box" role="dialog" aria-modal="true" aria-label="Soru" style="max-width:min(1100px,96vw);width:min(1100px,96vw);height:min(92vh,920px);display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="qViewTitle" style="margin:0;font-size:18px">Soru</h2><div class="row" style="gap:8px"><button class="ghost danger" id="qDelete" type="button">Sil</button><button class="ghost" id="qClose" type="button">Kapat</button></div></div><div class="qtools" id="qTools"><label>Renk <input id="qPenColor" type="color" value="#e53935"></label><label>Kalınlık <input id="qPenSize" type="range" min="1" max="18" value="3"></label><button type="button" class="ghost" id="qPen">Kalem</button><button type="button" class="ghost" id="qEraser">Silgi</button><button type="button" class="ghost" id="qUndo">Geri al</button><button type="button" class="ghost" id="qClearDraw">Çizimi temizle</button></div><div class="qstage" id="qStage"><img id="qImg" alt="Soru" draggable="false"><canvas id="qDraw"></canvas></div><p class="note" id="qViewMsg" style="margin:0"></p></div></div>
+<div class="modal" id="qaddm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Soru ekle"><h2>Soru ekle</h2><div class="stack"><label>Soru adı (isteğe bağlı)<input id="qName" type="text" maxlength="80" placeholder="Örn. Soru 1 / Deneme sorusu"></label><input id="qPhoto" type="file" accept="image/*" hidden><button type="button" class="ghost" id="qPick">Soruyu yükle</button><div id="qPickName" class="note">Fotoğraf seçilmedi.</div><img id="qPickPreview" class="pprev" alt="Seçilen fotoğraf önizlemesi" hidden style="max-width:100%;max-height:180px;border-radius:10px;display:block"></div><p class="note" id="qAddMsg"></p><div class="row"><button class="add" id="qAddSave" type="button">Kaydet</button><button class="ghost" id="qAddCancel" type="button">Vazgeç</button></div></div></div>
+<div class="modal" id="qviewm" hidden><div class="box qview-box" role="dialog" aria-modal="true" aria-label="Soru" style="max-width:min(1100px,96vw);width:min(1100px,96vw);height:min(92vh,920px);display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="qViewTitle" style="margin:0;font-size:18px">Soru</h2><div class="row" style="gap:8px"><button class="ghost danger" id="qDelete" type="button">Sil</button><button class="ghost" id="qClose" type="button">Kapat</button></div></div><div class="qtools" id="qTools"><label>Renk <input id="qPenColor" type="color" value="#e53935"></label><label>Kalem kal?nl??? <input id="qPenSize" type="range" min="1" max="18" value="3"></label><label>Silgi kal?nl??? <input id="qEraserSize" type="range" min="1" max="40" value="14"></label><button type="button" class="ghost active" id="qPen" aria-pressed="true" title="Kalem">&#x270F;&#xFE0F; Kalem</button><button type="button" class="ghost" id="qEraser" aria-pressed="false" title="Silgi">&#x1F9F9; Silgi</button><button type="button" class="ghost" id="qUndo" title="Geri al">&#8634; Geri al</button><button type="button" class="ghost" id="qClearDraw">?izimi temizle</button></div><div class="qstage" id="qStage"><img id="qImg" alt="Soru" draggable="false"><canvas id="qDraw"></canvas></div><p class="note" id="qViewMsg" style="margin:0"></p></div></div>
 
 </body>
 </html>
