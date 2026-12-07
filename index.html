@@ -594,7 +594,7 @@ body.pattern-wave{background-image:repeating-linear-gradient(45deg,transparent,t
 .sched-colors{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sched-color{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);padding:0;cursor:pointer}.sched-color.custom{font-size:10px;color:var(--mute);width:auto;padding:0 6px;display:flex;align-items:center;gap:4px}.sched-color.custom input{width:28px;height:24px;padding:0;border:0}.sched-block.selected{outline:2px solid var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
 .qcount{margin-left:auto;font-size:12px;color:var(--mute);background:var(--card2);border:1px solid var(--line);padding:2px 8px;border-radius:999px;min-width:28px;text-align:center}
 .qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}.qcard{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:8px}.qcard img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--card2);border:1px solid var(--line)}.qcard b{font-size:13px;line-height:1.3}.qcard small{color:var(--mute);font-size:11px}
-.qstage{position:relative;flex:1;min-height:260px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#111;touch-action:none;display:flex;align-items:center;justify-content:center}.qstage img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;user-select:none;-webkit-user-drag:none;transform-origin:center center}.qstage canvas{position:absolute;left:0;top:0;touch-action:none}.qtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.qtools label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}.qtools input[type="range"]{width:120px}.qtools button.active,.qtools button.is-active,.qtools button[aria-pressed="true"]{background:var(--wk,var(--acc)) !important;color:#fff !important;border-color:var(--wk,var(--acc)) !important;box-shadow:0 0 0 2px var(--wk,var(--acc)) inset}@media(max-width:700px){.qview-box{width:96vw !important;height:92vh !important}.qtools{gap:6px}}
+.qstage{position:relative;flex:1;min-height:260px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#111;touch-action:none;display:flex;align-items:center;justify-content:center}.qstage img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;user-select:none;-webkit-user-drag:none;transform-origin:center center}.qstage canvas{position:absolute;left:0;top:0;touch-action:none}.qtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.qtools label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}.qtools input[type="range"]{width:120px}.qcolors{display:flex;gap:4px;align-items:center;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}.qcolor{width:22px;height:22px;border-radius:6px;border:2px solid transparent;padding:0;cursor:pointer;flex:0 0 auto}.qcolor.on{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--card)}.qstage.qmove canvas{cursor:grab}.qstage.qmove canvas:active{cursor:grabbing}.qstage.qtext canvas{cursor:text}.qmorewrap{position:relative;display:inline-flex}.qmore{position:absolute;right:0;top:calc(100% + 6px);z-index:8;min-width:190px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 12px 28px var(--shadow)}.qmore[hidden]{display:none}.qmore button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer}.qmore button:hover{background:var(--card2)}.qtools .qmore-btn{padding:4px 10px;font-weight:700;letter-spacing:1px}.qtools .qmore-btn.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}.qtextpanel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}.qtextpanel[hidden]{display:none}.qtextpanel label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}.qtextpanel input[type="range"]{width:100px}.qtextpanel select{flex:0 1 auto}.qtextpanel #qTextValue{flex:1 1 150px;min-width:120px}.qtools button.active,.qtools button.is-active,.qtools button[aria-pressed="true"]{background:var(--wk,var(--acc)) !important;color:#fff !important;border-color:var(--wk,var(--acc)) !important;box-shadow:0 0 0 2px var(--wk,var(--acc)) inset}@media(max-width:700px){.qview-box{width:96vw !important;height:92vh !important}.qtools{gap:6px}.qtools input[type="range"]{width:88px}}
 </style>
 </head>
 <body>
@@ -1434,7 +1434,7 @@ function parseHoursInput(v){
  return isFinite(n)?n:NaN;
 }
 
-/* ---------- Çalışma plan? (takvim) ---------- */
+/* ---------- Çalışma planı (takvim) ---------- */
 var schEditId="";
 var schDraft=null;
 var schDrag=null;
@@ -1470,7 +1470,7 @@ function saveScheduleModal(){
  var st=schNormTimeInput(schStart?schStart.value:"");
  var en=schNormTimeInput(schEnd?schEnd.value:"");
  if(!isFinite(st)||!isFinite(en)){ if(schMsg)schMsg.textContent="Saatleri seç."; return; }
- if(en<=st){ if(schMsg)schMsg.textContent="Bitiş, bağlang??tan sonra olmalı."; return; }
+ if(en<=st){ if(schMsg)schMsg.textContent="Bitiş, başlangıçtan sonra olmalı."; return; }
  var b = schEditId ? schById(schEditId) : null;
  if(b){
    b.title=title; b.color=color; b.start=st; b.end=en; b.ts=Date.now();
@@ -1479,7 +1479,7 @@ function saveScheduleModal(){
    if(!Array.isArray(S.schedule)) S.schedule=[];
    S.schedule.push({id:uid(),date:schDraft.date,start:st,end:en,title:title,color:color,note:"",ts:Date.now()});
  }
- save(); closeScheduleModal(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent = (schEditId?"Blok göncellendi.":"Blok eklendi.");
+ save(); closeScheduleModal(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent = (schEditId?"Blok güncellendi.":"Blok eklendi.");
 }
 function deleteScheduleModal(){
  if(!schEditId) return;
@@ -1537,14 +1537,38 @@ function schStartDrag(ev, b, dayEl){
  window.addEventListener('pointermove',onMove,{passive:false}); window.addEventListener('pointerup',onUp,{passive:false}); window.addEventListener('pointercancel',onUp,{passive:false});
 }
 
-function bindScheduleDay(col,date){
- if(!col) return; var down=null;
- function render(){ if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici();} }
- function onDown(e){ if(e.button!==undefined&&e.button!==0)return; if(e.target&&e.target.closest&&e.target.closest('.sched-block'))return; if(!Array.isArray(S.schedule))S.schedule=[]; down={x:e.clientX,y:e.clientY,start:schNearest(schMinuteFromPointer(col,e.clientY)),date:date,active:false}; try{col.setPointerCapture(e.pointerId)}catch(_){} }
- function onMove(e){ if(!down)return; if(!down.active){ if(Math.abs(e.clientX-down.x)<4&&Math.abs(e.clientY-down.y)<4)return; down.active=true; } if(e.cancelable)e.preventDefault(); var m=schNearest(schMinuteFromPointer(col,e.clientY)),a=Math.min(down.start,m),b=Math.max(down.start,m); b=Math.max(b,a+15); schShowPreview(col,a,b); }
- function onUp(e){ if(!down)return; var d=down; down=null; schClearPreview(col); if(Math.abs(e.clientX-d.x)<4&&Math.abs(e.clientY-d.y)<4)return; var m=schNearest(schMinuteFromPointer(col,e.clientY)),a=Math.min(d.start,m),b=Math.max(d.start,m); b=Math.max(b,a+15); var ns=schSnap(a),ne=schSnap(Math.max(b,ns+15)); S.schedule.push({id:uid(),date:d.date,start:ns,end:ne,title:'Çalışma',color:'#4f8cff',note:'',ts:Date.now()}); save(); render(); }
- col.addEventListener('pointerdown',onDown,{passive:false}); col.addEventListener('pointermove',onMove,{passive:false}); col.addEventListener('pointerup',onUp,{passive:false}); col.addEventListener('pointercancel',function(){down=null;schClearPreview(col);});
+function schStartCreate(ev,col,date){
+ if(!col)return;
+ if(ev.button!==undefined&&ev.button!==0)return;
+ if(ev.target&&ev.target.closest&&ev.target.closest(".sched-block"))return;
+ if(!Array.isArray(S.schedule))S.schedule=[];
+ var id=ev.pointerId,down={id:id,x:ev.clientX,y:ev.clientY,start:schNearest(schMinuteFromPointer(col,ev.clientY)),date:date,active:false};
+ try{col.setPointerCapture(id)}catch(_){}
+ function render(){if(cur==="dersplan")renderDersPlan();else renderPlanlayici();}
+ function cleanup(){col.removeEventListener("pointermove",onMove);col.removeEventListener("pointerup",onUp);col.removeEventListener("pointercancel",onCancel);try{col.releasePointerCapture(id)}catch(_){}}
+ function onMove(e){
+  if(e.pointerId!==id||!down)return;
+  if(!down.active){if(Math.abs(e.clientX-down.x)<4&&Math.abs(e.clientY-down.y)<4)return;down.active=true;}
+  if(e.cancelable)e.preventDefault();
+  var m=schNearest(schMinuteFromPointer(col,e.clientY)),a=Math.min(down.start,m),b=Math.max(down.start,m);b=Math.max(b,a+15);
+  schShowPreview(col,a,b);
+ }
+ function onUp(e){
+  if(e.pointerId!==id||!down)return;
+  var d=down;down=null;cleanup();schClearPreview(col);
+  if(!d.active)return;
+  var m=schNearest(schMinuteFromPointer(col,e.clientY)),a=Math.min(d.start,m),b=Math.max(d.start,m);
+  b=Math.max(b,a+15);
+  var ns=schSnap(a),ne=schSnap(Math.max(b,ns+15));
+  S.schedule.push({id:uid(),date:d.date,start:ns,end:ne,title:"Çalışma",color:"#4f8cff",note:"",ts:Date.now()});
+  save();render();
+ }
+ function onCancel(e){if(e.pointerId!==id)return;down=null;cleanup();schClearPreview(col);}
+ col.addEventListener("pointermove",onMove,{passive:false});
+ col.addEventListener("pointerup",onUp,{passive:false});
+ col.addEventListener("pointercancel",onCancel,{passive:false});
 }
+
 function renderSchedulePlanner(root, days){
  var wrap=el('div','panel sched-wrap');
  var head=el('div','sched-head');
@@ -1606,7 +1630,7 @@ function deleteReport(date){ S.report=(S.report||[]).filter(function(r){return !
 function reportWeekDays(off){
  var now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(off||0)*7);
  var day=d.getDay(),diff=(day===0?-6:1-day); d.setDate(d.getDate()+diff); d.setHours(0,0,0,0);
- var out=[]; for(var i=0;i<7;i++){var x=new Date(d);x.setDate(d.getDate()+i);out.push({key:dkey(x),name:DAYN[i],short:["Pzt","Sal","?ar","Per","Cum","Cmt","Paz"][i]});}
+ var out=[]; for(var i=0;i<7;i++){var x=new Date(d);x.setDate(d.getDate()+i);out.push({key:dkey(x),name:DAYN[i],short:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"][i]});}
  return out;
 }
 function openReportModal(date){
@@ -3515,41 +3539,192 @@ function openQAdd(){ksPickData="";document.getElementById("qName").value="";docu
 function closeQAdd(){document.getElementById("qaddm").hidden=true;ksPickData=""}
 function saveQAdd(){if(!ksPickData){document.getElementById("qAddMsg").textContent="\u00d6nce bir foto\u011fraf se\u00e7.";return}var name=document.getElementById("qName").value.trim(),exam=ksSub==="GEOMETRİ"?"TYT":ksExam,list=ksList(exam,ksSub,ksTopic);if(!name)name="Soru "+(list.length+1);if(!Array.isArray(S.qbank))S.qbank=[];S.qbank.push({id:uid(),exam:exam,subject:ksSub,topic:ksTopic,name:name.slice(0,80),img:ksPickData,draw:"",ts:Date.now()});save();closeQAdd();ksRender();document.getElementById("note").textContent="Soru kaydedildi."}
 
-var qView={id:"",paths:[],current:null,drawing:false,dirty:false,tool:"pen",color:"#e53935",penSize:3,eraserSize:14,size:3,_baseImage:null,scale:1,tx:0,ty:0},qActivePointers={},qPinch=null;
+var qView={id:"",paths:[],texts:[],current:null,drawing:false,dirty:false,tool:"pen",color:"#e53935",penSize:3,eraserSize:14,size:3,_baseImage:null,scale:1,tx:0,ty:0},qActivePointers={},qPinch=null,qPan=null,qSelText="",qDragText=null;
+var QFONTS={script:{label:"El yazısı",css:"'Segoe Script','Snell Roundhand','Bradley Hand','Comic Sans MS',cursive"},serif:{label:"Zarif",css:"Georgia,'Palatino Linotype','Times New Roman',serif"},sans:{label:"Modern",css:"'Bricolage Grotesque','Segoe UI',system-ui,sans-serif"},mono:{label:"Daktilo",css:"'Courier New',Courier,monospace"}};
+var QWEIGHTS={300:"İnce",400:"Normal",600:"Kalın",700:"Çok kalın"};
+var qTextPref={font:"script",weight:400,color:"#e53935",size:0};
+try{var _qpref=JSON.parse(localStorage.getItem("pusula_qtextpref")||"null");if(_qpref&&typeof _qpref==="object"){if(QFONTS[_qpref.font])qTextPref.font=_qpref.font;if(QWEIGHTS[_qpref.weight])qTextPref.weight=+_qpref.weight;if(/^#[0-9a-f]{6}$/i.test(_qpref.color||""))qTextPref.color=_qpref.color;if(+_qpref.size>0)qTextPref.size=+_qpref.size;}}catch(e){}
+function qSaveTextPref(){try{localStorage.setItem("pusula_qtextpref",JSON.stringify(qTextPref))}catch(e){}}
 function qCanvas(){return document.getElementById("qDraw")}
 function qApplyTransform(){var img=document.getElementById("qImg"),c=qCanvas();if(!img||!c)return;var tr="translate("+(qView.tx||0)+"px,"+(qView.ty||0)+"px) scale("+(qView.scale||1)+")";img.style.transform=tr;c.style.transform=tr;img.style.transformOrigin="center center";c.style.transformOrigin="center center";}
+function qZoomBy(mult){
+ qView.scale=Math.max(1,Math.min(6,(qView.scale||1)*mult));
+ if(qView.scale===1){qView.tx=0;qView.ty=0;}
+ qApplyTransform();qRedraw();
+}
+function qSyncColorSwatches(){
+ var color=String(qView.color||"").toLowerCase();
+ document.querySelectorAll("#qColors .qcolor").forEach(function(b){b.classList.toggle("on",String(b.dataset.color||"").toLowerCase()===color);});
+}
+function qSetPenColor(v){
+ qView.color=v||"#e53935";
+ var pc=document.getElementById("qPenColor"); if(pc)pc.value=qView.color;
+ qSyncColorSwatches();
+}
+function qTextById(id){return (qView.texts||[]).find(function(t){return t.id===id})||null}
+function qTextFontCss(key){return (QFONTS[key]||QFONTS.sans).css}
+function qTextFontString(t){return (t.weight||400)+" "+(t.size||40)+"px "+qTextFontCss(t.font)}
+function drawTextItem(ctx,t,selected){
+ if(!t||!String(t.text||"").length)return;
+ ctx.save();ctx.translate(t.x||0,t.y||0);ctx.rotate((t.angle||0)*Math.PI/180);
+ ctx.font=qTextFontString(t);ctx.fillStyle=t.color||"#e53935";ctx.textAlign="center";ctx.textBaseline="middle";
+ ctx.fillText(String(t.text),0,0);
+ if(selected){
+  var w=ctx.measureText(String(t.text)).width,hs=t.size||40;
+  ctx.strokeStyle="#5FB4D1";ctx.lineWidth=Math.max(1,hs*0.04);ctx.setLineDash([hs*0.18,hs*0.14]);
+  ctx.strokeRect(-w/2-8,-hs*0.72,w+16,hs*1.44);
+ }
+ ctx.restore();
+}
+function qTextAt(pt){
+ var c=qCanvas();if(!c)return null;
+ var ctx=c.getContext("2d"),arr=qView.texts||[];
+ for(var i=arr.length-1;i>=0;i--){
+  var t=arr[i];if(!t||!String(t.text||"").length)continue;
+  ctx.save();ctx.font=qTextFontString(t);var w=ctx.measureText(String(t.text)).width;ctx.restore();
+  var dx=pt.x-(t.x||0),dy=pt.y-(t.y||0),a=-(t.angle||0)*Math.PI/180;
+  var lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);
+  if(Math.abs(lx)<=w/2+10&&Math.abs(ly)<=(t.size||40)*0.72+10)return t;
+ }
+ return null;
+}
+function qSyncTextPanel(){
+ var f=document.getElementById("qTextFont"),w=document.getElementById("qTextWeight");
+ if(f&&!f.options.length){Object.keys(QFONTS).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=QFONTS[k].label;f.append(o);});}
+ if(w&&!w.options.length){Object.keys(QWEIGHTS).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=QWEIGHTS[k];w.append(o);});}
+}
+function qSelectText(id){
+ qSelText=id||"";
+ var t=qTextById(qSelText),p=document.getElementById("qTextPanel");
+ if(!t){if(p)p.hidden=true;qRedraw();return;}
+ qSyncTextPanel();
+ var v=document.getElementById("qTextValue"),f=document.getElementById("qTextFont"),w=document.getElementById("qTextWeight"),sz=document.getElementById("qTextSize"),an=document.getElementById("qTextAngle"),co=document.getElementById("qTextColor");
+ if(v)v.value=t.text||"";
+ if(f)f.value=t.font||"sans";
+ if(w)w.value=String(t.weight||400);
+ if(sz)sz.value=String(t.size||40);
+ if(an)an.value=String(t.angle||0);
+ if(co)co.value=t.color||"#e53935";
+ if(p)p.hidden=false;
+ qRedraw();
+}
+function qHideTextPanel(){qSelText="";var p=document.getElementById("qTextPanel");if(p)p.hidden=true;qRedraw();}
+function qAddText(){
+ var c=qCanvas();if(!c)return;
+ qSyncTextPanel();
+ if(!Array.isArray(qView.texts))qView.texts=[];
+ var w=c.width||800,h=c.height||600,size=qTextPref.size||Math.max(20,Math.min(140,Math.round(w/22)));
+ var t={id:uid(),text:"Metin",x:Math.round(w/2),y:Math.round(h/2),font:qTextPref.font,weight:qTextPref.weight,size:size,color:qTextPref.color,angle:0};
+ qApplyTool("text");
+ qView.texts.push(t);qView.dirty=true;
+ qSelectText(t.id);
+ var hint=document.getElementById("qViewMsg");if(hint)hint.textContent="Metni sürükleyerek taşıyabilirsin.";
+ var input=document.getElementById("qTextValue");
+ if(input){try{input.focus();input.select();}catch(e){}}
+}
 function qFit(){var stage=document.getElementById("qStage"),img=document.getElementById("qImg"),c=qCanvas();if(!stage||!img||!c||!img.naturalWidth)return;var sw=stage.clientWidth,sh=stage.clientHeight,iw=img.naturalWidth,ih=img.naturalHeight,scale=Math.min(sw/iw,sh/ih,1),w=Math.round(iw*scale),h=Math.round(ih*scale),left=Math.round((sw-w)/2),top=Math.round((sh-h)/2);img.style.position="absolute";img.style.width=w+"px";img.style.height=h+"px";img.style.left=left+"px";img.style.top=top+"px";c.width=iw;c.height=ih;c.style.width=w+"px";c.style.height=h+"px";c.style.left=left+"px";c.style.top=top+"px";qView.scale=1;qView.tx=0;qView.ty=0;qApplyTransform();qRedraw();}
 function drawPath(ctx,p){if(!p||!p.pts||!p.pts.length)return;ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=p.size||3;if(p.tool==="eraser"){ctx.globalCompositeOperation="destination-out";ctx.strokeStyle="rgba(0,0,0,1)"}else{ctx.globalCompositeOperation="source-over";ctx.strokeStyle=p.color||"#e53935"}ctx.beginPath();ctx.moveTo(p.pts[0].x,p.pts[0].y);for(var i=1;i<p.pts.length;i++)ctx.lineTo(p.pts[i].x,p.pts[i].y);ctx.stroke();ctx.restore()}
-function qRedraw(){var c=qCanvas();if(!c)return;var ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);if(qView._baseImage)ctx.drawImage(qView._baseImage,0,0,c.width,c.height);(qView.paths||[]).forEach(function(p){drawPath(ctx,p)});if(qView.current)drawPath(ctx,qView.current)}
+function qRedraw(){var c=qCanvas();if(!c)return;var ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);if(qView._baseImage)ctx.drawImage(qView._baseImage,0,0,c.width,c.height);(qView.paths||[]).forEach(function(p){drawPath(ctx,p)});if(qView.current)drawPath(ctx,qView.current);(qView.texts||[]).forEach(function(t){drawTextItem(ctx,t,t.id===qSelText)});}
 function qPos(ev){var c=qCanvas(),r=c.getBoundingClientRect();return{x:(ev.clientX-r.left)*(c.width/r.width),y:(ev.clientY-r.top)*(c.height/r.height)}}
-function qPointerDown(ev){if(ev.button!==undefined&&ev.button!==0)return;ev.preventDefault();var c=qCanvas();try{c.setPointerCapture(ev.pointerId)}catch(e){}qActivePointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};var keys=Object.keys(qActivePointers);if(ev.pointerType==="touch"&&keys.length===2){qView.drawing=false;qView.current=null;var a=qActivePointers[keys[0]],b=qActivePointers[keys[1]];qPinch={dist:Math.hypot(a.x-b.x,a.y-b.y)||1,scale:qView.scale||1,tx:qView.tx||0,ty:qView.ty||0,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};qRedraw();return;}if(keys.length>1)return;qView.drawing=true;qView.current={tool:qView.tool,color:qView.color,size:(qView.tool==="eraser"?(qView.eraserSize||14):(qView.penSize||3)),pts:[qPos(ev)]};}
-function qPointerMove(ev){if(qActivePointers[ev.pointerId])qActivePointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};var keys=Object.keys(qActivePointers);if(qPinch&&keys.length>=2){if(ev.cancelable)ev.preventDefault();var a=qActivePointers[keys[0]],b=qActivePointers[keys[1]],dist=Math.hypot(a.x-b.x,a.y-b.y)||1,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,factor=dist/(qPinch.dist||1);qView.scale=Math.max(1,Math.min(4,(qPinch.scale||1)*factor));qView.tx=(qPinch.tx||0)+(mx-(qPinch.mx||0));qView.ty=(qPinch.ty||0)+(my-(qPinch.my||0));qApplyTransform();qRedraw();return;}if(!qView.drawing||!qView.current)return;if(ev.cancelable)ev.preventDefault();qView.current.pts.push(qPos(ev));qRedraw();}
-function qPointerUp(ev){if(ev&&ev.pointerId!==undefined)delete qActivePointers[ev.pointerId];if(Object.keys(qActivePointers).length<2)qPinch=null;if(!qView.drawing)return;qView.drawing=false;if(qView.current&&qView.current.pts.length)qView.paths.push(qView.current);qView.current=null;qView.dirty=true;qRedraw();}
+function qPointerDown(ev){
+ if(ev.button!==undefined&&ev.button!==0)return;
+ var c=qCanvas();if(!c)return;
+ if(ev.cancelable)ev.preventDefault();
+ try{c.setPointerCapture(ev.pointerId)}catch(e){}
+ qActivePointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};
+ var keys=Object.keys(qActivePointers);
+ if(ev.pointerType==="touch"&&keys.length===2){
+  qView.drawing=false;qView.current=null;qPan=null;
+  var a=qActivePointers[keys[0]],b=qActivePointers[keys[1]];
+  qPinch={dist:Math.hypot(a.x-b.x,a.y-b.y)||1,scale:qView.scale||1,tx:qView.tx||0,ty:qView.ty||0,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};
+  qRedraw();return;
+ }
+ if(keys.length>1)return;
+ if(qView.tool==="move"){
+  qView.drawing=false;qView.current=null;
+  qPan={id:ev.pointerId,x:ev.clientX,y:ev.clientY,tx:qView.tx||0,ty:qView.ty||0};
+  return;
+ }
+ if(qView.tool==="text"){
+  qView.drawing=false;qView.current=null;
+  var hit=qTextAt(qPos(ev));
+  if(hit){qSelectText(hit.id);var pt=qPos(ev);qDragText={id:hit.id,dx:pt.x-(hit.x||0),dy:pt.y-(hit.y||0)};}
+  else qSelectText("");
+  return;
+ }
+ qView.drawing=true;
+ qView.current={tool:qView.tool,color:qView.color,size:(qView.tool==="eraser"?(qView.eraserSize||14):(qView.penSize||3)),pts:[qPos(ev)]};
+}
+function qPointerMove(ev){
+ if(qActivePointers[ev.pointerId])qActivePointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};
+ var keys=Object.keys(qActivePointers);
+ if(qPinch&&keys.length>=2){
+  if(ev.cancelable)ev.preventDefault();
+  var a=qActivePointers[keys[0]],b=qActivePointers[keys[1]],dist=Math.hypot(a.x-b.x,a.y-b.y)||1,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,factor=dist/(qPinch.dist||1);
+  qView.scale=Math.max(1,Math.min(6,(qPinch.scale||1)*factor));
+  qView.tx=(qPinch.tx||0)+(mx-(qPinch.mx||0));
+  qView.ty=(qPinch.ty||0)+(my-(qPinch.my||0));
+  qApplyTransform();qRedraw();return;
+ }
+ if(qPan&&qPan.id===ev.pointerId){
+  if(ev.cancelable)ev.preventDefault();
+  qView.tx=qPan.tx+(ev.clientX-qPan.x);
+  qView.ty=qPan.ty+(ev.clientY-qPan.y);
+  qApplyTransform();qRedraw();return;
+ }
+ if(qDragText&&qView.tool==="text"){
+  if(ev.cancelable)ev.preventDefault();
+  var dt=qTextById(qDragText.id);
+  if(dt){var dpt=qPos(ev);dt.x=dpt.x-qDragText.dx;dt.y=dpt.y-qDragText.dy;qView.dirty=true;qRedraw();}
+  return;
+ }
+ if(!qView.drawing||!qView.current)return;
+ if(ev.cancelable)ev.preventDefault();
+ qView.current.pts.push(qPos(ev));qRedraw();
+}
+function qPointerUp(ev){
+ if(ev&&ev.pointerId!==undefined){
+  delete qActivePointers[ev.pointerId];
+  if(qPan&&qPan.id===ev.pointerId)qPan=null;
+ }
+ if(Object.keys(qActivePointers).length<2)qPinch=null;
+ qDragText=null;
+ if(!qView.drawing)return;
+ qView.drawing=false;
+ if(qView.current&&qView.current.pts.length)qView.paths.push(qView.current);
+ qView.current=null;qView.dirty=true;qRedraw();
+}
 function qApplyTool(tool){
- var isEraser=(tool==="eraser");
- qView.tool=isEraser?"eraser":"pen";
+ var isEraser=(tool==="eraser"),isMove=(tool==="move"),isText=(tool==="text");
+ qView.tool=isText?"text":(isMove?"move":(isEraser?"eraser":"pen"));
  qView.penSize=Math.max(1,parseInt(qView.penSize,10)||3);
  qView.eraserSize=Math.max(1,parseInt(qView.eraserSize,10)||14);
  qView.size=isEraser?qView.eraserSize:qView.penSize;
- var pen=document.getElementById("qPen"),er=document.getElementById("qEraser");
+ var pen=document.getElementById("qPen"),er=document.getElementById("qEraser"),mv=document.getElementById("qMove");
  var ps=document.getElementById("qPenSize"),es=document.getElementById("qEraserSize");
  var psw=document.getElementById("qPenSizeWrap"),esw=document.getElementById("qEraserSizeWrap");
- if(pen){pen.classList.toggle("active",!isEraser);pen.classList.toggle("is-active",!isEraser);pen.setAttribute("aria-pressed",!isEraser?"true":"false");}
- if(er){er.classList.toggle("active",isEraser);er.classList.toggle("is-active",isEraser);er.setAttribute("aria-pressed",isEraser?"true":"false");}
- if(ps){ps.value=String(qView.penSize); ps.disabled=isEraser; ps.style.opacity=isEraser?"0.45":"1";}
- if(es){es.value=String(qView.eraserSize); es.disabled=!isEraser; es.style.opacity=!isEraser?"0.45":"1";}
- if(psw){psw.style.opacity=isEraser?"0.55":"1";}
- if(esw){esw.style.opacity=!isEraser?"0.55":"1";}
+ var penOn=!isEraser&&!isMove&&!isText,erOn=isEraser,moveOn=isMove;
+ if(pen){pen.classList.toggle("active",penOn);pen.classList.toggle("is-active",penOn);pen.setAttribute("aria-pressed",penOn?"true":"false");}
+ if(er){er.classList.toggle("active",erOn);er.classList.toggle("is-active",erOn);er.setAttribute("aria-pressed",erOn?"true":"false");}
+ if(mv){mv.classList.toggle("active",moveOn);mv.classList.toggle("is-active",moveOn);mv.setAttribute("aria-pressed",moveOn?"true":"false");}
+ if(ps){ps.value=String(qView.penSize);ps.disabled=isEraser||isMove||isText;ps.style.opacity=(isEraser||isMove||isText)?"0.45":"1";}
+ if(es){es.value=String(qView.eraserSize);es.disabled=!isEraser||isMove||isText;es.style.opacity=(!isEraser||isMove||isText)?"0.45":"1";}
+ if(psw)psw.style.opacity=(isEraser||isMove||isText)?"0.55":"1";
+ if(esw)esw.style.opacity=(!isEraser||isMove||isText)?"0.55":"1";
+ var stage=document.getElementById("qStage");if(stage){stage.classList.toggle("qmove",isMove);stage.classList.toggle("qtext",isText);}
+ var more=document.getElementById("qMore");if(more)more.classList.toggle("on",isText);
+ if(!isText)qHideTextPanel();
+ qSyncColorSwatches();
 }
 function qSetPenSize(v){
  qView.penSize=Math.max(1,parseInt(v,10)||3);
- if(qView.tool!=="eraser"){ qView.tool="pen"; qView.size=qView.penSize; }
- var ps=document.getElementById("qPenSize"); if(ps) ps.value=String(qView.penSize);
+ if(qView.tool!=="eraser"&&qView.tool!=="move"&&qView.tool!=="text"){qView.tool="pen";qView.size=qView.penSize;}
+ var ps=document.getElementById("qPenSize");if(ps)ps.value=String(qView.penSize);
 }
 function qSetEraserSize(v){
  qView.eraserSize=Math.max(1,parseInt(v,10)||14);
- if(qView.tool==="eraser"){ qView.size=qView.eraserSize; }
- var es=document.getElementById("qEraserSize"); if(es) es.value=String(qView.eraserSize);
+ if(qView.tool==="eraser"){qView.size=qView.eraserSize;}
+ var es=document.getElementById("qEraserSize");if(es)es.value=String(qView.eraserSize);
 }
 function qLoadDrawing(data,cb){qView._baseImage=null;qRedraw();if(!data){cb&&cb();return}var img=new Image();img.onload=function(){qView._baseImage=img;qRedraw();cb&&cb()};img.onerror=function(){cb&&cb()};img.src=data}
 function openQuestion(id){
@@ -3558,8 +3733,9 @@ function openQuestion(id){
  var prevPen=(qView && qView.penSize)?qView.penSize:3;
  var prevEraser=(qView && qView.eraserSize)?qView.eraserSize:14;
  var prevColor=(qView && qView.color)?qView.color:"#e53935";
- qView={id:id,paths:[],current:null,drawing:false,dirty:false,tool:"pen",color:prevColor,penSize:prevPen,eraserSize:prevEraser,size:prevPen,_baseImage:null,scale:1,tx:0,ty:0};
- qActivePointers={};qPinch=null;
+ qView={id:id,paths:[],texts:(q.texts||[]).map(function(t){return Object.assign({},t)}),current:null,drawing:false,dirty:false,tool:"pen",color:prevColor,penSize:prevPen,eraserSize:prevEraser,size:prevPen,_baseImage:null,scale:1,tx:0,ty:0};
+ qActivePointers={};qPinch=null;qPan=null;qSelText="";qDragText=null;
+ var qtp=document.getElementById("qTextPanel");if(qtp)qtp.hidden=true;
  document.getElementById("qViewTitle").textContent=q.name||"Soru";
  var msg=document.getElementById("qViewMsg"); if(msg) msg.textContent="";
  var ps=document.getElementById("qPenSize"); if(ps) ps.value=String(prevPen);
@@ -3576,13 +3752,14 @@ function qFlatten(){
  var c=qCanvas(),out=document.createElement("canvas");out.width=c.width;out.height=c.height;
  var ctx=out.getContext("2d");
  if(qView._baseImage)ctx.drawImage(qView._baseImage,0,0,out.width,out.height);
- ctx.drawImage(c,0,0);
+ (qView.paths||[]).forEach(function(p){drawPath(ctx,p)});
  return out.toDataURL("image/png");
 }
 function saveQuestionDrawing(closeAfter){
  var q=qById(ksQId);
  if(q){
   q.draw=(qView._baseImage||qView.paths.length)?qFlatten():"";
+  q.texts=(qView.texts||[]).map(function(t){return {id:t.id,text:t.text,x:t.x,y:t.y,font:t.font,weight:t.weight,size:t.size,color:t.color,angle:t.angle};});
   save();
   qView.dirty=false;
   var msg=document.getElementById("qViewMsg"); if(msg) msg.textContent="Kaydedildi.";
@@ -3595,16 +3772,18 @@ function closeQuestion(force){
  ksQId="";
  qView.dirty=false;
  qView.paths=[];
+ qView.texts=[];
  qView.current=null;
  qView.drawing=false;
  qView._baseImage=null;
  qActivePointers={};
- qPinch=null;
+ qPinch=null;qSelText="";qDragText=null;
+ var qtp=document.getElementById("qTextPanel");if(qtp)qtp.hidden=true;
  ksRender();
 }
-function deleteQuestion(){var q=qById(ksQId);if(!q)return;if(!confirm("Bu soru silinsin mi?"))return;S.qbank=S.qbank.filter(function(x){return x.id!==ksQId});save();document.getElementById("qviewm").hidden=true;ksQId="";qView.paths=[];qView.current=null;qView._baseImage=null;qActivePointers={};qPinch=null;ksRender();document.getElementById("note").textContent="Soru silindi."}
+function deleteQuestion(){var q=qById(ksQId);if(!q)return;if(!confirm("Bu soru silinsin mi?"))return;S.qbank=S.qbank.filter(function(x){return x.id!==ksQId});save();document.getElementById("qviewm").hidden=true;ksQId="";qView.paths=[];qView.texts=[];qView.current=null;qView._baseImage=null;qActivePointers={};qPinch=null;qSelText="";qDragText=null;ksRender();document.getElementById("note").textContent="Soru silindi."}
 
-function qSetTool(tool){ return qApplyTool(tool==="eraser"?"eraser":"pen"); }
+function qSetTool(tool){ return qApplyTool(tool==="eraser"?"eraser":(tool==="move"?"move":(tool==="text"?"text":"pen"))); }
 
 document.addEventListener("DOMContentLoaded",function(){
  document.getElementById("qPick").onclick=function(){document.getElementById("qPhoto").click()};
@@ -3617,11 +3796,33 @@ document.addEventListener("DOMContentLoaded",function(){
  var qSaveBtn=document.getElementById("qSaveDraw"); if(qSaveBtn) qSaveBtn.onclick=function(){ saveQuestionDrawing(false); };
  document.getElementById("qPen").onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();} qSetTool("pen");};
  document.getElementById("qEraser").onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();} qSetTool("eraser");};
- document.getElementById("qPenColor").oninput=function(){qView.color=this.value||"#e53935"};
+ document.getElementById("qPenColor").oninput=function(){qSetPenColor(this.value);};
+ var qColors=document.getElementById("qColors");if(qColors)qColors.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".qcolor"):null;if(!b)return;qSetPenColor(b.dataset.color||"#e53935");});
+ document.getElementById("qMove").onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();}qSetTool("move");};
+ document.getElementById("qZoomIn").onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();}qZoomBy(1.25);};
+ document.getElementById("qZoomOut").onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();}qZoomBy(1/1.25);};
+ var qStage=document.getElementById("qStage");if(qStage)qStage.addEventListener("wheel",function(e){var m=document.getElementById("qviewm");if(!m||m.hidden)return;e.preventDefault();qZoomBy(e.deltaY<0?1.12:1/1.12);},{passive:false});
  document.getElementById("qPenSize").oninput=function(){qSetPenSize(this.value);};
  var qes=document.getElementById("qEraserSize"); if(qes) qes.oninput=function(){qSetEraserSize(this.value);};
- document.getElementById("qUndo").onclick=function(){if(qView.paths.length){qView.paths.pop();qView.dirty=true;qRedraw();}};
- document.getElementById("qClearDraw").onclick=function(){if(!qView.paths.length&&!qView._baseImage)return;if(!confirm("Çizim temizlensin mi?"))return;qView.paths=[];qView.current=null;qView.dirty=true;qRedraw();};
+ document.getElementById("qUndo").onclick=function(){if(qView.paths.length){qView.paths.pop();}else if((qView.texts||[]).length){qView.texts.pop();qHideTextPanel();}else return;qView.dirty=true;qRedraw();};
+ document.getElementById("qClearDraw").onclick=function(){if(!qView.paths.length&&!qView._baseImage&&!(qView.texts||[]).length)return;if(!confirm("Tüm çizim ve metinler temizlensin mi?"))return;qView.paths=[];qView.texts=[];qView.current=null;qView._baseImage=null;qSelText="";var qtp=document.getElementById("qTextPanel");if(qtp)qtp.hidden=true;qView.dirty=true;qRedraw();};
+ // text annotation tools
+ qSyncTextPanel();
+ var qMoreBtn=document.getElementById("qMore"),qMoreMenu=document.getElementById("qMoreMenu");
+ function qCloseMore(){if(qMoreMenu)qMoreMenu.hidden=true;if(qMoreBtn)qMoreBtn.setAttribute("aria-expanded","false");}
+ if(qMoreBtn)qMoreBtn.onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();}if(!qMoreMenu)return;qMoreMenu.hidden=!qMoreMenu.hidden;qMoreBtn.setAttribute("aria-expanded",qMoreMenu.hidden?"false":"true");};
+ if(qMoreMenu)qMoreMenu.addEventListener("click",function(ev){ev.stopPropagation();});
+ document.addEventListener("click",function(){qCloseMore();});
+ var qAddTextBtn=document.getElementById("qAddText");if(qAddTextBtn)qAddTextBtn.onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();}qCloseMore();qAddText();};
+ var qTextValue=document.getElementById("qTextValue");if(qTextValue)qTextValue.oninput=function(){var t=qTextById(qSelText);if(!t)return;t.text=this.value;qView.dirty=true;qRedraw();};
+ var qTextFont=document.getElementById("qTextFont");if(qTextFont)qTextFont.onchange=function(){var t=qTextById(qSelText);if(!t)return;t.font=this.value;qTextPref.font=this.value;qSaveTextPref();qView.dirty=true;qRedraw();};
+ var qTextWeight=document.getElementById("qTextWeight");if(qTextWeight)qTextWeight.onchange=function(){var t=qTextById(qSelText);if(!t)return;t.weight=parseInt(this.value,10)||400;qTextPref.weight=t.weight;qSaveTextPref();qView.dirty=true;qRedraw();};
+ var qTextSize=document.getElementById("qTextSize");if(qTextSize)qTextSize.oninput=function(){var t=qTextById(qSelText);if(!t)return;t.size=Math.max(10,parseInt(this.value,10)||40);qTextPref.size=t.size;qSaveTextPref();qView.dirty=true;qRedraw();};
+ var qTextAngle=document.getElementById("qTextAngle");if(qTextAngle)qTextAngle.oninput=function(){var t=qTextById(qSelText);if(!t)return;t.angle=parseInt(this.value,10)||0;qView.dirty=true;qRedraw();};
+ var qTextColor=document.getElementById("qTextColor");if(qTextColor)qTextColor.oninput=function(){var t=qTextById(qSelText);if(!t)return;t.color=this.value;qTextPref.color=this.value;qSaveTextPref();qView.dirty=true;qRedraw();};
+ var qTextDone=document.getElementById("qTextDone");if(qTextDone)qTextDone.onclick=function(){var t=qTextById(qSelText);if(t&&!String(t.text||"").trim())qView.texts=(qView.texts||[]).filter(function(x){return x.id!==qSelText});qView.dirty=true;qHideTextPanel();};
+ var qTextDeleteBtn=document.getElementById("qTextDelete");if(qTextDeleteBtn)qTextDeleteBtn.onclick=function(){if(!qSelText)return;qView.texts=(qView.texts||[]).filter(function(x){return x.id!==qSelText});qView.dirty=true;qHideTextPanel();};
+ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var m=document.getElementById("qviewm");if(!m||m.hidden)return;var tp=document.getElementById("qTextPanel");if(tp&&!tp.hidden){qHideTextPanel();}else if(qMoreMenu&&!qMoreMenu.hidden){qCloseMore();}});
  document.getElementById("qviewm").addEventListener("click",function(e){if(e.target===this)closeQuestion(true)});
  var qDraw=qCanvas();
  qDraw.addEventListener("pointerdown",qPointerDown);
@@ -3634,7 +3835,7 @@ window.addEventListener("resize",function(){var m=document.getElementById("qview
 })();
 </script>
 <div class="modal" id="qaddm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Soru ekle"><h2>Soru ekle</h2><div class="stack"><label>Soru adı (isteğe bağlı)<input id="qName" type="text" maxlength="80" placeholder="Örn. Soru 1 / Deneme sorusu"></label><input id="qPhoto" type="file" accept="image/*" hidden><button type="button" class="ghost" id="qPick">Soruyu yükle</button><div id="qPickName" class="note">Fotoğraf seçilmedi.</div><img id="qPickPreview" class="pprev" alt="Seçilen fotoğraf önizlemesi" hidden style="max-width:100%;max-height:180px;border-radius:10px;display:block"></div><p class="note" id="qAddMsg"></p><div class="row"><button class="add" id="qAddSave" type="button">Kaydet</button><button class="ghost" id="qAddCancel" type="button">Vazgeç</button></div></div></div>
-<div class="modal" id="qviewm" hidden><div class="box qview-box" role="dialog" aria-modal="true" aria-label="Soru" style="max-width:min(1100px,96vw);width:min(1100px,96vw);height:min(92vh,920px);display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="qViewTitle" style="margin:0;font-size:18px">Soru</h2><div class="row" style="gap:8px"><button class="ghost danger" id="qDelete" type="button">Sil</button><button class="ghost" id="qClose" type="button">Kapat</button></div></div><div class="qtools" id="qTools"><label>Renk <input id="qPenColor" type="color" value="#e53935"></label><label id="qPenSizeWrap">Kalem kalınlığı <input id="qPenSize" type="range" min="1" max="18" value="3"></label><label id="qEraserSizeWrap">Silgi kalınlığı <input id="qEraserSize" type="range" min="1" max="40" value="14"></label><button type="button" class="ghost active" id="qPen" aria-pressed="true" title="Kalem">&#x270F;&#xFE0F; Kalem</button><button type="button" class="ghost" id="qEraser" aria-pressed="false" title="Silgi">&#x1F9F9; Silgi</button><button type="button" class="ghost" id="qUndo" title="Geri al">&#8634; Geri al</button><button type="button" class="ghost" id="qClearDraw">Çizimi temizle</button></div><div class="qstage" id="qStage"><img id="qImg" alt="Soru" draggable="false"><canvas id="qDraw"></canvas></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><p class="note" id="qViewMsg" style="margin:0;flex:1"></p><button class="add" id="qSaveDraw" type="button">Kaydet</button></div></div></div>
+<div class="modal" id="qviewm" hidden><div class="box qview-box" role="dialog" aria-modal="true" aria-label="Soru" style="max-width:min(1100px,96vw);width:min(1100px,96vw);height:min(92vh,920px);display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="qViewTitle" style="margin:0;font-size:18px">Soru</h2><div class="row" style="gap:8px"><button class="ghost danger" id="qDelete" type="button">Sil</button><button class="ghost" id="qClose" type="button">Kapat</button></div></div><div class="qtools" id="qTools"><div class="qcolors" id="qColors" aria-label="Hazır renkler"><button type="button" class="qcolor on" data-color="#e53935" style="background:#e53935" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" class="qcolor" data-color="#1565c0" style="background:#1565c0" title="Mavi" aria-label="Mavi"></button><button type="button" class="qcolor" data-color="#2e7d32" style="background:#2e7d32" title="Yeşil" aria-label="Yeşil"></button><button type="button" class="qcolor" data-color="#111111" style="background:#111111" title="Siyah" aria-label="Siyah"></button><button type="button" class="qcolor" data-color="#f9a825" style="background:#f9a825" title="Sarı" aria-label="Sarı"></button></div><label>Renk <input id="qPenColor" type="color" value="#e53935"></label><button type="button" class="ghost" id="qZoomOut" title="Uzaklaştır">−</button><button type="button" class="ghost" id="qZoomIn" title="Yakınlaştır">+</button><label id="qPenSizeWrap">Kalem kalınlığı <input id="qPenSize" type="range" min="1" max="18" value="3"></label><label id="qEraserSizeWrap">Silgi kalınlığı <input id="qEraserSize" type="range" min="1" max="40" value="14"></label><button type="button" class="ghost active" id="qPen" aria-pressed="true" title="Kalem">&#x270F;&#xFE0F; Kalem</button><button type="button" class="ghost" id="qEraser" aria-pressed="false" title="Silgi">&#x1F9F9; Silgi</button><button type="button" class="ghost" id="qMove" aria-pressed="false" title="Hareket">🖐 Hareket</button><button type="button" class="ghost" id="qUndo" title="Geri al">&#8634; Geri al</button><button type="button" class="ghost" id="qClearDraw">Çizimi temizle</button><div class="qmorewrap"><button type="button" class="ghost qmore-btn" id="qMore" aria-haspopup="true" aria-expanded="false" aria-controls="qMoreMenu" title="Diğer araçlar">&#8942;</button><div class="qmore" id="qMoreMenu" hidden><button type="button" id="qAddText">&#10133; Metin ekle</button></div></div></div><div class="qtextpanel" id="qTextPanel" hidden><label>Metin <input id="qTextValue" type="text" maxlength="140" placeholder="Metin yaz..."></label><label>Yazı tipi <select id="qTextFont"></select></label><label>Kalınlık <select id="qTextWeight"></select></label><label>Boyut <input id="qTextSize" type="range" min="10" max="300" value="40"></label><label>Açı <input id="qTextAngle" type="range" min="-180" max="180" value="0"></label><label>Renk <input id="qTextColor" type="color" value="#e53935"></label><button type="button" class="ghost danger" id="qTextDelete">Sil</button><button type="button" class="add" id="qTextDone">Tamam</button></div><div class="qstage" id="qStage"><img id="qImg" alt="Soru" draggable="false"><canvas id="qDraw"></canvas></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><p class="note" id="qViewMsg" style="margin:0;flex:1"></p><button class="add" id="qSaveDraw" type="button">Kaydet</button></div></div></div>
 
 </body>
 </html>
