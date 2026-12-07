@@ -2635,9 +2635,9 @@ function renderDersPlan(){
  root.textContent="";
  var days=weekDays(studyWeek),today=dkey(new Date());
  // week nav
- var hd=el("div","wkhd"),pv=el("button","ghost","< önceki hafta"),nx=el("button","ghost","Sonraki hafta >"),wb=el("button","add","Hafta seç");
+ var hd=el("div","wkhd"),pv=el("button","ghost","? önceki hafta"),nx=el("button","ghost","Sonraki hafta ›"),wb=el("button","add","Hafta seç");
  pv.onclick=function(){studyWeek--;renderDersPlan()};nx.onclick=function(){studyWeek++;renderDersPlan()};wb.onclick=function(){ if(typeof openWeeks==='function') openWeeks(); };
- hd.append(pv,wb,el("b",null,fmtDate(days[0].key)+" - "+fmtDate(days[6].key)),nx);
+ hd.append(pv,wb,el("b",null,fmtDate(days[0].key)+" ? "+fmtDate(days[6].key)),nx);
  if(studyWeek!==0){var bw=el("button","ghost","Bu hafta");bw.onclick=function(){studyWeek=0;renderDersPlan()};hd.append(bw)}
   root.append(hd);
  renderSchedulePlanner(root,days);
@@ -3526,48 +3526,115 @@ function qPointerDown(ev){if(ev.button!==undefined&&ev.button!==0)return;ev.prev
 function qPointerMove(ev){if(qActivePointers[ev.pointerId])qActivePointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};var keys=Object.keys(qActivePointers);if(qPinch&&keys.length>=2){if(ev.cancelable)ev.preventDefault();var a=qActivePointers[keys[0]],b=qActivePointers[keys[1]],dist=Math.hypot(a.x-b.x,a.y-b.y)||1,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,factor=dist/(qPinch.dist||1);qView.scale=Math.max(1,Math.min(4,(qPinch.scale||1)*factor));qView.tx=(qPinch.tx||0)+(mx-(qPinch.mx||0));qView.ty=(qPinch.ty||0)+(my-(qPinch.my||0));qApplyTransform();qRedraw();return;}if(!qView.drawing||!qView.current)return;if(ev.cancelable)ev.preventDefault();qView.current.pts.push(qPos(ev));qRedraw();}
 function qPointerUp(ev){if(ev&&ev.pointerId!==undefined)delete qActivePointers[ev.pointerId];if(Object.keys(qActivePointers).length<2)qPinch=null;if(!qView.drawing)return;qView.drawing=false;if(qView.current&&qView.current.pts.length)qView.paths.push(qView.current);qView.current=null;qView.dirty=true;qRedraw();}
 function qApplyTool(tool){
- var isEraser=tool==="eraser"; qView.tool=isEraser?"eraser":"pen"; qView.size=isEraser?(qView.eraserSize||14):(qView.penSize||3);
- var pen=document.getElementById("qPen"),er=document.getElementById("qEraser"),ps=document.getElementById("qPenSize"),es=document.getElementById("qEraserSize");
+ var isEraser=(tool==="eraser");
+ qView.tool=isEraser?"eraser":"pen";
+ qView.penSize=Math.max(1,parseInt(qView.penSize,10)||3);
+ qView.eraserSize=Math.max(1,parseInt(qView.eraserSize,10)||14);
+ qView.size=isEraser?qView.eraserSize:qView.penSize;
+ var pen=document.getElementById("qPen"),er=document.getElementById("qEraser");
+ var ps=document.getElementById("qPenSize"),es=document.getElementById("qEraserSize");
+ var psw=document.getElementById("qPenSizeWrap"),esw=document.getElementById("qEraserSizeWrap");
  if(pen){pen.classList.toggle("active",!isEraser);pen.classList.toggle("is-active",!isEraser);pen.setAttribute("aria-pressed",!isEraser?"true":"false");}
  if(er){er.classList.toggle("active",isEraser);er.classList.toggle("is-active",isEraser);er.setAttribute("aria-pressed",isEraser?"true":"false");}
- if(ps)ps.value=String(qView.penSize||3);if(es)es.value=String(qView.eraserSize||14);
+ if(ps){ps.value=String(qView.penSize); ps.disabled=isEraser; ps.style.opacity=isEraser?"0.45":"1";}
+ if(es){es.value=String(qView.eraserSize); es.disabled=!isEraser; es.style.opacity=!isEraser?"0.45":"1";}
+ if(psw){psw.style.opacity=isEraser?"0.55":"1";}
+ if(esw){esw.style.opacity=!isEraser?"0.55":"1";}
 }
-function qSetPenSize(v){qView.penSize=Math.max(1,parseInt(v,10)||3);if(qView.tool==="pen")qView.size=qView.penSize;qApplyTool(qView.tool);}function qSetEraserSize(v){qView.eraserSize=Math.max(1,parseInt(v,10)||14);if(qView.tool==="eraser")qView.size=qView.eraserSize;qApplyTool(qView.tool);}
+function qSetPenSize(v){
+ qView.penSize=Math.max(1,parseInt(v,10)||3);
+ if(qView.tool!=="eraser"){ qView.tool="pen"; qView.size=qView.penSize; }
+ var ps=document.getElementById("qPenSize"); if(ps) ps.value=String(qView.penSize);
+}
+function qSetEraserSize(v){
+ qView.eraserSize=Math.max(1,parseInt(v,10)||14);
+ if(qView.tool==="eraser"){ qView.size=qView.eraserSize; }
+ var es=document.getElementById("qEraserSize"); if(es) es.value=String(qView.eraserSize);
+}
 function qLoadDrawing(data,cb){qView._baseImage=null;qRedraw();if(!data){cb&&cb();return}var img=new Image();img.onload=function(){qView._baseImage=img;qRedraw();cb&&cb()};img.onerror=function(){cb&&cb()};img.src=data}
-function openQuestion(id){var q=qById(id);if(!q)return;ksQId=id;qView={id:id,paths:[],current:null,drawing:false,dirty:false,tool:"pen",color:"#e53935",penSize:3,eraserSize:14,size:3,_baseImage:null,scale:1,tx:0,ty:0};document.getElementById("qViewTitle").textContent=q.name||"Soru";document.getElementById("qViewMsg").textContent="";document.getElementById("qviewm").hidden=false;var img=document.getElementById("qImg");img.onload=function(){qFit();qLoadDrawing(q.draw||"")};img.src=q.img;document.getElementById("qPenSize").value="3";if(document.getElementById("qEraserSize"))document.getElementById("qEraserSize").value="14";document.getElementById("qPenColor").value="#e53935";qApplyTool("pen");}
-function qFlatten(){var c=qCanvas(),out=document.createElement("canvas");out.width=c.width;out.height=c.height;var ctx=out.getContext("2d");if(qView._baseImage)ctx.drawImage(qView._baseImage,0,0,out.width,out.height);ctx.drawImage(c,0,0);return out.toDataURL("image/png")}
-function saveQuestionDrawing(closeAfter){var q=qById(ksQId);if(q){q.draw=(qView._baseImage||qView.paths.length)?qFlatten():"";save();qView.dirty=false;document.getElementById("note").textContent="Soru kaydedildi."}if(closeAfter)closeQuestion(true)}
-function closeQuestion(force){document.getElementById("qviewm").hidden=true;ksQId="";qView.dirty=false;qView.paths=[];qView.current=null;qView._baseImage=null;qActivePointers={};qPinch=null;ksRender()}
-function deleteQuestion(){var q=qById(ksQId);if(!q)return;if(!confirm("Bu soru silinsin mi?"))return;S.qbank=S.qbank.filter(function(x){return x.id!==ksQId});save();document.getElementById("qviewm").hidden=true;ksQId="";ksRender();document.getElementById("note").textContent="Soru silindi."}
-
-document.addEventListener("DOMContentLoaded",function(){
- document.getElementById("qPick").onclick=function(){document.getElementById("qPhoto").click()};
- document.getElementById("qPhoto").onchange=function(){var f=document.getElementById("qPhoto").files&&document.getElementById("qPhoto").files[0];if(!f){ksPickData="";return}document.getElementById("qPickName").textContent="Foto\u011fraf okunuyor...";readPhoto(f,function(data){if(!data){ksPickData="";document.getElementById("qPickName").textContent="Foto\u011fraf okunamad\u0131.";var prev=document.getElementById("qPickPreview");if(prev)prev.hidden=true;return}ksPickData=data;document.getElementById("qPickName").textContent="Foto\u011fraf se\u00e7ildi.";var prev=document.getElementById("qPickPreview");if(prev){prev.src=data;prev.hidden=false;}},1280)};
- document.getElementById("qAddSave").onclick=saveQAdd;document.getElementById("qAddCancel").onclick=closeQAdd;document.getElementById("qaddm").addEventListener("click",function(e){if(e.target===this)closeQAdd()});
- document.getElementById("qClose").onclick=function(){closeQuestion(true)};document.getElementById("qDelete").onclick=deleteQuestion;document.getElementById("qPen").onclick=function(ev){if(ev)ev.stopPropagation();qApplyTool("pen");};
-document.getElementById("qEraser").onclick=function(ev){if(ev)ev.stopPropagation();qApplyTool("eraser");};
-document.getElementById("qPenColor").oninput=function(){qView.color=this.value||"#e53935"};
-document.getElementById("qPenSize").oninput=function(){qSetPenSize(this.value);};
-if(document.getElementById("qEraserSize"))document.getElementById("qEraserSize").oninput=function(){qSetEraserSize(this.value);};document.getElementById("qUndo").onclick=function(){if(qView.paths.length){qView.paths.pop();qView.dirty=true;qRedraw();document.getElementById("note").textContent="Geri alındı.";}};document.getElementById("qClearDraw").onclick=function(){if(!qView.paths.length&&!qView._baseImage)return;if(!confirm("\u00c7izim temizlensin mi?"))return;qView.paths=[];qView._baseImage=null;qView.dirty=true;qRedraw()};document.getElementById("qviewm").addEventListener("click",function(e){if(e.target===this)closeQuestion(true)});
- var qDraw=qCanvas();qDraw.addEventListener("pointerdown",qPointerDown);qDraw.addEventListener("pointermove",qPointerMove);qDraw.addEventListener("pointerup",qPointerUp);qDraw.addEventListener("pointercancel",qPointerUp);
-});
-window.addEventListener("resize",function(){if(!document.getElementById("qviewm").hidden)qFit()});
-
-document.addEventListener("DOMContentLoaded",function(){
- document.getElementById("qPick").onclick=function(){document.getElementById("qPhoto").click()};
- document.getElementById("qPhoto").onchange=function(){var f=document.getElementById("qPhoto").files&&document.getElementById("qPhoto").files[0];if(!f){ksPickData="";return}document.getElementById("qPickName").textContent="Foto\u011fraf okunuyor...";readPhoto(f,function(data){if(!data){ksPickData="";document.getElementById("qPickName").textContent="Foto\u011fraf okunamad\u0131.";return}ksPickData=data;document.getElementById("qPickName").textContent="Foto\u011fraf se\u00e7ildi."},1280)};
- document.getElementById("qAddSave").onclick=saveQAdd;document.getElementById("qAddCancel").onclick=closeQAdd;document.getElementById("qaddm").addEventListener("click",function(e){if(e.target===this)closeQAdd()});
- document.getElementById("qClose").onclick=function(){closeQuestion(false)};document.getElementById("qDelete").onclick=deleteQuestion;document.getElementById("qPen").onclick=function(){qView.tool="pen"};document.getElementById("qEraser").onclick=function(){qView.tool="eraser"};document.getElementById("qPenColor").oninput=function(){qView.color=this.value||"#e53935"};document.getElementById("qPenSize").oninput=function(){qView.size=parseInt(this.value,10)||3};document.getElementById("qUndo").onclick=function(){if(qView.paths.length){qView.paths.pop();qView.dirty=true;qRedraw()}};document.getElementById("qClearDraw").onclick=function(){if(!qView.paths.length&&!qView._baseImage)return;if(!confirm("\u00c7izim temizlensin mi?"))return;qView.paths=[];qView._baseImage=null;qView.dirty=true;qRedraw()};document.getElementById("qviewm").addEventListener("click",function(e){if(e.target===this)closeQuestion(false)});
- var qDraw=qCanvas();qDraw.addEventListener("pointerdown",qPointerDown);qDraw.addEventListener("pointermove",qPointerMove);qDraw.addEventListener("pointerup",qPointerUp);qDraw.addEventListener("pointercancel",qPointerUp);
-});
-window.addEventListener("resize",function(){if(!document.getElementById("qviewm").hidden)qFit()});
+function openQuestion(id){
+ var q=qById(id);if(!q)return;
+ ksQId=id;
+ var prevPen=(qView && qView.penSize)?qView.penSize:3;
+ var prevEraser=(qView && qView.eraserSize)?qView.eraserSize:14;
+ var prevColor=(qView && qView.color)?qView.color:"#e53935";
+ qView={id:id,paths:[],current:null,drawing:false,dirty:false,tool:"pen",color:prevColor,penSize:prevPen,eraserSize:prevEraser,size:prevPen,_baseImage:null,scale:1,tx:0,ty:0};
+ qActivePointers={};qPinch=null;
+ document.getElementById("qViewTitle").textContent=q.name||"Soru";
+ var msg=document.getElementById("qViewMsg"); if(msg) msg.textContent="";
+ var ps=document.getElementById("qPenSize"); if(ps) ps.value=String(prevPen);
+ var es=document.getElementById("qEraserSize"); if(es) es.value=String(prevEraser);
+ var pc=document.getElementById("qPenColor"); if(pc) pc.value=prevColor;
+ document.getElementById("qviewm").hidden=false;
+ var img=document.getElementById("qImg");
+ img.onload=function(){qFit();qLoadDrawing(q.draw||"", function(){ qApplyTool("pen"); qRedraw(); });};
+ img.onerror=function(){qFit();qApplyTool("pen");qRedraw();};
+ img.src=q.img;
+ qApplyTool("pen");
+}
+function qFlatten(){
+ var c=qCanvas(),out=document.createElement("canvas");out.width=c.width;out.height=c.height;
+ var ctx=out.getContext("2d");
+ if(qView._baseImage)ctx.drawImage(qView._baseImage,0,0,out.width,out.height);
+ ctx.drawImage(c,0,0);
+ return out.toDataURL("image/png");
+}
+function saveQuestionDrawing(closeAfter){
+ var q=qById(ksQId);
+ if(q){
+  q.draw=(qView._baseImage||qView.paths.length)?qFlatten():"";
+  save();
+  qView.dirty=false;
+  var msg=document.getElementById("qViewMsg"); if(msg) msg.textContent="Kaydedildi.";
+  var note=document.getElementById("note"); if(note) note.textContent="Soru kaydedildi.";
+ }
+ if(closeAfter)closeQuestion(true);
+}
+function closeQuestion(force){
+ var m=document.getElementById("qviewm"); if(m) m.hidden=true;
+ ksQId="";
+ qView.dirty=false;
+ qView.paths=[];
+ qView.current=null;
+ qView.drawing=false;
+ qView._baseImage=null;
+ qActivePointers={};
+ qPinch=null;
+ ksRender();
+}
+function deleteQuestion(){var q=qById(ksQId);if(!q)return;if(!confirm("Bu soru silinsin mi?"))return;S.qbank=S.qbank.filter(function(x){return x.id!==ksQId});save();document.getElementById("qviewm").hidden=true;ksQId="";qView.paths=[];qView.current=null;qView._baseImage=null;qActivePointers={};qPinch=null;ksRender();document.getElementById("note").textContent="Soru silindi."}
 
 function qSetTool(tool){ return qApplyTool(tool==="eraser"?"eraser":"pen"); }
+
+document.addEventListener("DOMContentLoaded",function(){
+ document.getElementById("qPick").onclick=function(){document.getElementById("qPhoto").click()};
+ document.getElementById("qPhoto").onchange=function(){var f=document.getElementById("qPhoto").files&&document.getElementById("qPhoto").files[0];if(!f){ksPickData="";return}document.getElementById("qPickName").textContent="Foto\u011fraf okunuyor...";readPhoto(f,function(data){if(!data){ksPickData="";document.getElementById("qPickName").textContent="Foto\u011fraf okunamad\u0131.";var prev=document.getElementById("qPickPreview");if(prev){prev.src="";prev.hidden=true;}return}ksPickData=data;document.getElementById("qPickName").textContent="Foto\u011fraf se\u00e7ildi.";var prev=document.getElementById("qPickPreview");if(prev){prev.src=data;prev.hidden=false;}},1280)};
+ document.getElementById("qAddSave").onclick=saveQAdd;document.getElementById("qAddCancel").onclick=closeQAdd;document.getElementById("qaddm").addEventListener("click",function(e){if(e.target===this)closeQAdd()});
+
+ // question viewer
+ document.getElementById("qClose").onclick=function(){closeQuestion(true)};
+ document.getElementById("qDelete").onclick=deleteQuestion;
+ var qSaveBtn=document.getElementById("qSaveDraw"); if(qSaveBtn) qSaveBtn.onclick=function(){ saveQuestionDrawing(false); };
+ document.getElementById("qPen").onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();} qSetTool("pen");};
+ document.getElementById("qEraser").onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();} qSetTool("eraser");};
+ document.getElementById("qPenColor").oninput=function(){qView.color=this.value||"#e53935"};
+ document.getElementById("qPenSize").oninput=function(){qSetPenSize(this.value);};
+ var qes=document.getElementById("qEraserSize"); if(qes) qes.oninput=function(){qSetEraserSize(this.value);};
+ document.getElementById("qUndo").onclick=function(){if(qView.paths.length){qView.paths.pop();qView.dirty=true;qRedraw();}};
+ document.getElementById("qClearDraw").onclick=function(){if(!qView.paths.length&&!qView._baseImage)return;if(!confirm("Çizim temizlensin mi?"))return;qView.paths=[];qView.current=null;qView.dirty=true;qRedraw();};
+ document.getElementById("qviewm").addEventListener("click",function(e){if(e.target===this)closeQuestion(true)});
+ var qDraw=qCanvas();
+ qDraw.addEventListener("pointerdown",qPointerDown);
+ qDraw.addEventListener("pointermove",qPointerMove);
+ qDraw.addEventListener("pointerup",qPointerUp);
+ qDraw.addEventListener("pointercancel",qPointerUp);
+});
+window.addEventListener("resize",function(){var m=document.getElementById("qviewm"); if(m && !m.hidden) qFit();});
 
 })();
 </script>
 <div class="modal" id="qaddm" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Soru ekle"><h2>Soru ekle</h2><div class="stack"><label>Soru adı (isteğe bağlı)<input id="qName" type="text" maxlength="80" placeholder="Örn. Soru 1 / Deneme sorusu"></label><input id="qPhoto" type="file" accept="image/*" hidden><button type="button" class="ghost" id="qPick">Soruyu yükle</button><div id="qPickName" class="note">Fotoğraf seçilmedi.</div><img id="qPickPreview" class="pprev" alt="Seçilen fotoğraf önizlemesi" hidden style="max-width:100%;max-height:180px;border-radius:10px;display:block"></div><p class="note" id="qAddMsg"></p><div class="row"><button class="add" id="qAddSave" type="button">Kaydet</button><button class="ghost" id="qAddCancel" type="button">Vazgeç</button></div></div></div>
-<div class="modal" id="qviewm" hidden><div class="box qview-box" role="dialog" aria-modal="true" aria-label="Soru" style="max-width:min(1100px,96vw);width:min(1100px,96vw);height:min(92vh,920px);display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="qViewTitle" style="margin:0;font-size:18px">Soru</h2><div class="row" style="gap:8px"><button class="ghost danger" id="qDelete" type="button">Sil</button><button class="ghost" id="qClose" type="button">Kapat</button></div></div><div class="qtools" id="qTools"><label>Renk <input id="qPenColor" type="color" value="#e53935"></label><label>Kalem kal?nl??? <input id="qPenSize" type="range" min="1" max="18" value="3"></label><label>Silgi kal?nl??? <input id="qEraserSize" type="range" min="1" max="40" value="14"></label><button type="button" class="ghost active" id="qPen" aria-pressed="true" title="Kalem">&#x270F;&#xFE0F; Kalem</button><button type="button" class="ghost" id="qEraser" aria-pressed="false" title="Silgi">&#x1F9F9; Silgi</button><button type="button" class="ghost" id="qUndo" title="Geri al">&#8634; Geri al</button><button type="button" class="ghost" id="qClearDraw">?izimi temizle</button></div><div class="qstage" id="qStage"><img id="qImg" alt="Soru" draggable="false"><canvas id="qDraw"></canvas></div><p class="note" id="qViewMsg" style="margin:0"></p></div></div>
+<div class="modal" id="qviewm" hidden><div class="box qview-box" role="dialog" aria-modal="true" aria-label="Soru" style="max-width:min(1100px,96vw);width:min(1100px,96vw);height:min(92vh,920px);display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="qViewTitle" style="margin:0;font-size:18px">Soru</h2><div class="row" style="gap:8px"><button class="ghost danger" id="qDelete" type="button">Sil</button><button class="ghost" id="qClose" type="button">Kapat</button></div></div><div class="qtools" id="qTools"><label>Renk <input id="qPenColor" type="color" value="#e53935"></label><label id="qPenSizeWrap">Kalem kalınlığı <input id="qPenSize" type="range" min="1" max="18" value="3"></label><label id="qEraserSizeWrap">Silgi kalınlığı <input id="qEraserSize" type="range" min="1" max="40" value="14"></label><button type="button" class="ghost active" id="qPen" aria-pressed="true" title="Kalem">&#x270F;&#xFE0F; Kalem</button><button type="button" class="ghost" id="qEraser" aria-pressed="false" title="Silgi">&#x1F9F9; Silgi</button><button type="button" class="ghost" id="qUndo" title="Geri al">&#8634; Geri al</button><button type="button" class="ghost" id="qClearDraw">Çizimi temizle</button></div><div class="qstage" id="qStage"><img id="qImg" alt="Soru" draggable="false"><canvas id="qDraw"></canvas></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><p class="note" id="qViewMsg" style="margin:0;flex:1"></p><button class="add" id="qSaveDraw" type="button">Kaydet</button></div></div></div>
 
 </body>
 </html>
