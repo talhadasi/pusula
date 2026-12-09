@@ -1706,7 +1706,7 @@ function saveReport(){
 function renderReportChart(){
  var p=el("div","panel report-panel");
  var top=el("div"); top.style.display="flex"; top.style.justifyContent="space-between"; top.style.alignItems="flex-start"; top.style.gap="10px"; top.style.flexWrap="wrap";
- var left=el("div"); left.append(el("h2",null,"Çalışma raporu"),el("p","empty","Bu hafta kaç saat çalıştığını gir. Grafik 7 güne sabittir."));
+ var left=el("div"); left.append(el("h2",null,"Çalışma raporu"),el("p","empty",""));
  var add=el("button","add report-open-btn","+ Rapor ekle"); add.onclick=function(){openReportModal()};
  top.append(left,add); p.append(top);
 
@@ -2709,7 +2709,7 @@ function renderDersPlan(){
  root.textContent="";
  var days=weekDays(studyWeek),today=dkey(new Date());
  // week nav
- var hd=el("div","wkhd"),pv=el("button","ghost","? önceki hafta"),nx=el("button","ghost","Sonraki hafta ›"),wb=el("button","add","Hafta seç");
+ var hd=el("div","wkhd"),pv=el("button","ghost","< önceki hafta"),nx=el("button","ghost","Sonraki hafta >"),wb=el("button","add","Hafta seç");
  pv.onclick=function(){studyWeek--;renderDersPlan()};nx.onclick=function(){studyWeek++;renderDersPlan()};wb.onclick=function(){ if(typeof openWeeks==='function') openWeeks(); };
  hd.append(pv,wb,el("b",null,fmtDate(days[0].key)+" ? "+fmtDate(days[6].key)),nx);
  if(studyWeek!==0){var bw=el("button","ghost","Bu hafta");bw.onclick=function(){studyWeek=0;renderDersPlan()};hd.append(bw)}
