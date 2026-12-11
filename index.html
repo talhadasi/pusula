@@ -1489,6 +1489,27 @@ var schEditId="";
 var schDraft=null;
 var schDrag=null;
 var schSelId="";
+var schClipboard=null;
+var schUndo=[];
+function schPushUndo(){
+  try{ schUndo.push(JSON.stringify((S&&S.schedule)||[])); if(schUndo.length>60) schUndo.shift(); }catch(_){ }
+}
+function schUndoLast(){
+  if(!schUndo.length){ if(typeof nn!=='undefined'){ nn.textContent='Geri alınacak işlem yok.'; setTimeout(function(){ if(nn&&nn.textContent==='Geri alınacak işlem yok.') nn.textContent=''; },1200);} return false; }
+  try{
+    var prev = JSON.parse(schUndo.pop()||'[]');
+    if(!Array.isArray(prev)) prev=[];
+    S.schedule = prev;
+    // keep selection only if still exists
+    if(typeof schSelId!=='undefined' && schSelId && !(S.schedule||[]).some(function(x){return x.id===schSelId;})) schSelId="";
+    save();
+    if(typeof closeScheduleModal==='function') closeScheduleModal();
+    if(typeof cur!=='undefined' && cur==='dersplan'){ if(typeof renderDersPlan==='function') renderDersPlan(); }
+    else { if(typeof renderPlanlayici==='function') renderPlanlayici(); }
+    if(typeof nn!=='undefined'){ nn.textContent='Geri alındı.'; setTimeout(function(){ if(nn&&nn.textContent==='Geri alındı.') nn.textContent=''; },1200); }
+    return true;
+  }catch(_){ return false; }
+}
 function schSnap(min){return Math.max(0,Math.min(1440,Math.round(min/15)*15));}
 function schFloor(min){return Math.max(0,Math.min(1425,Math.floor(min/15)*15));}
 function schNearest(min){return Math.max(0,Math.min(1440,Math.round(min/15)*15));}
@@ -1522,6 +1543,7 @@ function saveScheduleModal(){
  if(!isFinite(st)||!isFinite(en)){ if(schMsg)schMsg.textContent="Saatleri seç."; return; }
  if(en<=st){ if(schMsg)schMsg.textContent="Bitiş, başlangıçtan sonra olmalı."; return; }
  var b = schEditId ? schById(schEditId) : null;
+ if(typeof schPushUndo==='function') schPushUndo();
  if(b){
    b.title=title; b.color=color; b.start=st; b.end=en; b.ts=Date.now();
  } else {
@@ -1529,14 +1551,105 @@ function saveScheduleModal(){
    if(!Array.isArray(S.schedule)) S.schedule=[];
    S.schedule.push({id:uid(),date:schDraft.date,start:st,end:en,title:title,color:color,note:"",ts:Date.now()});
  }
- save(); closeScheduleModal(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent = (schEditId?"Blok güncellendi.":"Blok eklendi.");
+ var _id = schEditId || (S.schedule[S.schedule.length-1]&&S.schedule[S.schedule.length-1].id) || "";
+ var _wasEdit = !!schEditId;
+ save(); closeScheduleModal(); if(_id) schSelId=_id; if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent = (_wasEdit?"Blok güncellendi.":"Blok eklendi.");
 }
 function deleteScheduleModal(){
  if(!schEditId) return;
- if(!confirm("Bu Çalışma bloğu silinsin mi?")) return;
- S.schedule=(S.schedule||[]).filter(function(x){return x.id!==schEditId;});
- save(); closeScheduleModal(); if(cur==='dersplan'){renderDersPlan()} else {renderPlanlayici()} nn.textContent="Blok silindi.";
+ schDeleteById(schEditId);
 }
+
+function schDeleteById(id, opts){
+  opts=opts||{};
+  if(!id) return false;
+  var b = (typeof schById==='function') ? schById(id) : null;
+  if(!b) return false;
+  // no confirm dialog (user requested)
+  if(typeof schPushUndo==='function') schPushUndo();
+  S.schedule=(S.schedule||[]).filter(function(x){return x.id!==id;});
+  if(typeof schSelId!=='undefined' && schSelId===id) schSelId="";
+  if(typeof schEditId!=='undefined' && schEditId===id) schEditId="";
+  save();
+  if(typeof closeScheduleModal==='function') closeScheduleModal();
+  if(typeof cur!=='undefined' && cur==='dersplan'){ if(typeof renderDersPlan==='function') renderDersPlan(); }
+  else { if(typeof renderPlanlayici==='function') renderPlanlayici(); }
+  if(typeof nn!=='undefined'){ nn.textContent="Blok silindi. (Ctrl+Z geri al)"; setTimeout(function(){ if(nn&&nn.textContent==="Blok silindi. (Ctrl+Z geri al)") nn.textContent=""; },1800); }
+  return true;
+}
+
+document.addEventListener('keydown', function(e){
+  var tag=(e.target && e.target.tagName || '').toLowerCase();
+  if(tag==='input' || tag==='textarea' || tag==='select' || (e.target && e.target.isContentEditable)) return;
+  // don't interfere when any modal is open
+  var modalOpen = !!document.querySelector('.modal.show');
+  var qOpen = document.getElementById('qviewm');
+  if(qOpen && qOpen.classList && qOpen.classList.contains('show')) return;
+  if(modalOpen) return;
+  // only when schedule planner is the active screen
+  if(typeof cur==='undefined' || (cur!=='planlayici' && cur!=='dersplan')) return;
+
+  var hasSel = (typeof schSelId!=='undefined' && !!schSelId);
+  var b = (hasSel && typeof schById==='function') ? schById(schSelId) : null;
+
+  // Ctrl/Cmd + Z => undo last schedule change
+  if((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key==='z' || e.key==='Z')){
+    if(typeof schUndo!=='undefined' && schUndo && schUndo.length){
+      e.preventDefault();
+      if(typeof schUndoLast==='function') schUndoLast();
+    }
+    return;
+  }
+
+  if(!b) return;
+
+  // Ctrl/Cmd + D => edit selected schedule block
+  if((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key==='d' || e.key==='D')){
+    e.preventDefault();
+    if(typeof openScheduleModal==='function') openScheduleModal(null, schSelId);
+    return;
+  }
+
+  // Ctrl/Cmd + C => copy selected schedule block
+  if((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key==='c' || e.key==='C')){
+    e.preventDefault();
+    schClipboard = {date:b.date, start:b.start, end:b.end, title:b.title||'Çalışma', color:b.color||'#4f8cff', note:b.note||''};
+    if(typeof nn!=='undefined'){ nn.textContent='Blok kopyalandı.'; setTimeout(function(){ if(nn&&nn.textContent==='Blok kopyalandı.') nn.textContent=''; },1200); }
+    return;
+  }
+
+  // Ctrl/Cmd + V => paste copied block (selected block's day, else same day)
+  if((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key==='v' || e.key==='V')){
+    e.preventDefault();
+    if(!schClipboard){ if(typeof nn!=='undefined'){ nn.textContent='Önce bir blok kopyala (Ctrl+C).'; setTimeout(function(){ if(nn&&nn.textContent==='Önce bir blok kopyala (Ctrl+C).') nn.textContent=''; },1400);} return; }
+    var targetDate = b.date || schClipboard.date;
+    var ns = Number(schClipboard.start)||0;
+    var ne = Number(schClipboard.end)|| (ns+60);
+    var dur = Math.max(15, ne-ns);
+    // if pasting on same day and same time, offset a bit so it's visible
+    if(targetDate === schClipboard.date && ns === (Number(b.start)||0) && ne === (Number(b.end)||0)){
+      ns = Math.min(1440-dur, ns + 30);
+      ne = ns + dur;
+    }
+    if(typeof schPushUndo==='function') schPushUndo();
+    if(!Array.isArray(S.schedule)) S.schedule=[];
+    var nb = {id:uid(), date:targetDate, start:ns, end:ne, title:schClipboard.title||'Çalışma', color:schClipboard.color||'#4f8cff', note:schClipboard.note||'', ts:Date.now()};
+    S.schedule.push(nb);
+    schSelId = nb.id;
+    save();
+    if(typeof cur!=='undefined' && cur==='dersplan'){ if(typeof renderDersPlan==='function') renderDersPlan(); }
+    else { if(typeof renderPlanlayici==='function') renderPlanlayici(); }
+    if(typeof nn!=='undefined'){ nn.textContent='Blok yapıştırıldı.'; setTimeout(function(){ if(nn&&nn.textContent==='Blok yapıştırıldı.') nn.textContent=''; },1200); }
+    return;
+  }
+
+  // Delete => delete selected schedule block (no confirmation)
+  if((e.key==='Delete' || e.key==='Backspace') && !e.ctrlKey && !e.metaKey && !e.altKey){
+    e.preventDefault();
+    schDeleteById(schSelId);
+    return;
+  }
+});
 function schMinuteFromPointer(dayEl, clientY){
  var r=dayEl.getBoundingClientRect();
  var y=Math.max(0, Math.min(r.height, clientY - r.top));
@@ -1582,7 +1695,7 @@ function schStartDrag(ev, b, dayEl){
    targetEl.style.top="calc("+(ns/1440*100)+"% + 1px)"; targetEl.style.height="calc("+((ne-ns)/1440*100)+"% - 2px)";
    var sp=targetEl.querySelector('span'); if(sp) sp.textContent=schTimeStr(ns)+" - "+schTimeStr(ne); targetEl._schNext={start:ns,end:ne,date:curDate};
  }
- function onUp(e){ if(holdTimer){clearTimeout(holdTimer);holdTimer=null;} if(!active){cleanup();return;} var next=targetEl._schNext; cleanup(); if(next&&(next.start!==originStart||next.end!==originEnd||(next.date||originDate)!==originDate)){ b.start=next.start;b.end=next.end;b.date=next.date||originDate;b.ts=Date.now();save();if(cur==='dersplan'){renderDersPlan()}else{renderPlanlayici();}nn.textContent='Blok güncellendi.'; } else { if(cur==='dersplan'){renderDersPlan()}else{renderPlanlayici();} } }
+  function onUp(e){ if(holdTimer){clearTimeout(holdTimer);holdTimer=null;} if(!active){cleanup();return;} var next=targetEl._schNext; cleanup(); if(next&&(next.start!==originStart||next.end!==originEnd||(next.date||originDate)!==originDate)){ if(typeof schPushUndo==='function') schPushUndo(); b.start=next.start; b.end=next.end; b.date=next.date||originDate; b.ts=Date.now(); save(); } render(); }
  function cleanup(){ if(holdTimer){clearTimeout(holdTimer);holdTimer=null;} active=false; targetEl.classList.remove('dragging'); try{targetEl.releasePointerCapture(pointerId);}catch(e){} window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',onUp);window.removeEventListener('pointercancel',onUp); }
  window.addEventListener('pointermove',onMove,{passive:false}); window.addEventListener('pointerup',onUp,{passive:false}); window.addEventListener('pointercancel',onUp,{passive:false});
 }
@@ -1610,7 +1723,11 @@ function schStartCreate(ev,col,date){
   var m=schNearest(schMinuteFromPointer(col,e.clientY)),a=Math.min(d.start,m),b=Math.max(d.start,m);
   b=Math.max(b,a+15);
   var ns=schSnap(a),ne=schSnap(Math.max(b,ns+15));
-  S.schedule.push({id:uid(),date:d.date,start:ns,end:ne,title:"Çalışma",color:"#4f8cff",note:"",ts:Date.now()});
+  if(typeof schPushUndo==='function') schPushUndo();
+   if(!Array.isArray(S.schedule)) S.schedule=[];
+   var _nb={id:uid(),date:d.date,start:ns,end:ne,title:"Çalışma",color:"#4f8cff",note:"",ts:Date.now()};
+   S.schedule.push(_nb);
+   schSelId=_nb.id;
   save();render();
  }
  function onCancel(e){if(e.pointerId!==id)return;down=null;cleanup();schClearPreview(col);}
@@ -1706,7 +1823,7 @@ function saveReport(){
 function renderReportChart(){
  var p=el("div","panel report-panel");
  var top=el("div"); top.style.display="flex"; top.style.justifyContent="space-between"; top.style.alignItems="flex-start"; top.style.gap="10px"; top.style.flexWrap="wrap";
- var left=el("div"); left.append(el("h2",null,"Çalışma raporu"),el("p","empty",""));
+ var left=el("div"); left.append(el("h2",null,"Çalışma raporu"),el("p","empty","Bu hafta kaç saat çalıştığını gir. Grafik 7 güne sabittir."));
  var add=el("button","add report-open-btn","+ Rapor ekle"); add.onclick=function(){openReportModal()};
  top.append(left,add); p.append(top);
 
@@ -2709,7 +2826,7 @@ function renderDersPlan(){
  root.textContent="";
  var days=weekDays(studyWeek),today=dkey(new Date());
  // week nav
- var hd=el("div","wkhd"),pv=el("button","ghost","< önceki hafta"),nx=el("button","ghost","Sonraki hafta >"),wb=el("button","add","Hafta seç");
+ var hd=el("div","wkhd"),pv=el("button","ghost","? önceki hafta"),nx=el("button","ghost","Sonraki hafta ›"),wb=el("button","add","Hafta seç");
  pv.onclick=function(){studyWeek--;renderDersPlan()};nx.onclick=function(){studyWeek++;renderDersPlan()};wb.onclick=function(){ if(typeof openWeeks==='function') openWeeks(); };
  hd.append(pv,wb,el("b",null,fmtDate(days[0].key)+" ? "+fmtDate(days[6].key)),nx);
  if(studyWeek!==0){var bw=el("button","ghost","Bu hafta");bw.onclick=function(){studyWeek=0;renderDersPlan()};hd.append(bw)}
